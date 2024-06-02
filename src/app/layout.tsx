@@ -42,7 +42,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-bg-900">
+      <body className="bg-bg-900 flex flex-col min-h-screen">
         <div className="fixed h-full w-full -z-10 ">
           <div className="bg-black bg-opacity-50 absolute h-full w-full z-10"></div>
           <FloatingCubes
@@ -56,17 +56,17 @@ export default function RootLayout({
         </div>
         <div className="bg-bg-900 bg-opacity-30 h-full w-full fixed -z-10"></div>
         <header className="bg-transparent w-full">
-          <div className="flex p-5 py-10 items-center max-w-4xl w-full m-auto h-2 ">
+          <div className="flex py-10 items-center max-w-7xl w-full m-auto h-2 px-5">
             <div className="w-full sm:block hidden">
               <a href="/" className="text-3xl">
-                Blake Puls
+                blake.puls@outlook.com
               </a>
             </div>
-            <nav className="flex gap-5 w-full sm:justify-center items-center">
+            {/* <nav className="flex gap-5 w-full sm:justify-center items-center">
               <NavItem href="/" label="About" newTab={false} />
               <NavItem href="/projects" label="Projects" newTab={false} />
               <NavItem href="/blog" label="Blog" newTab={false} />
-            </nav>
+            </nav> */}
             <nav className="flex items-center w-full justify-end gap-3 ">
               <NavItem
                 href="https://www.linkedin.com/in/blake-puls-752a37272/"
@@ -80,10 +80,25 @@ export default function RootLayout({
           </div>
         </header>
 
-        <div className="max-w-4xl w-full m-auto flex flex-col px-5 pb-5 mt-10">
+        <div className="w-full m-auto flex flex-col items-center mt-10 500 flex-1">
+          {/* <div className="w-full h-full bg-blue-500 flex-1">a</div> */}
           {children}
         </div>
       </body>
     </html>
   );
 }
+
+// <html lang="en">
+//   <body className="bg-bg-900 flex flex-col min-h-screen">
+//     {" "}
+//     {/* Ensure full screen height and flex column layout */}
+//     <div className="flex flex-col flex-1 bg-blue-500 w-full">
+//       {" "}
+//       {/* Flex container to fill available space */}
+//       <div className="w-full flex-1">
+//         Content or children components go here
+//       </div>
+//     </div>
+//   </body>
+// </html>;

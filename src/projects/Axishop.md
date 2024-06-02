@@ -13,10 +13,35 @@ techUsed:
   - Prisma
   - Redis
   - tailwindcss
+year: "2023"
 ---
 
-Visit the dashboard at [https://axishop.gg](https://axishop.gg)
+Axishop is a SaaS application with a frontend for customers, and a backend Discord bot that adds an economy and shop system that links to game servers like Minecraft, CS:GO, any many others. This bot has taken nearly 18,000 lines of code to create, supported by detailed documentation using Docusaurus. Axishop is nearly complete and combines a variety of technologies and strategies to operate efficiently.
 
-Axishop is an innovative Discord bot that introduces an engaging economy and gaming system. Users can interact with the bot to participate in games and earn virtual money. This earned currency can then be used to purchase items from an integrated shop.
+## Monorepo Design
 
-The unique selling point of this bot is the ability of these shop items to execute commands on the associated game server. This feature adds an extra layer of interactivity and engagement, bridging the gap between the Discord platform and the game server.
+Axishop is structured as a monorepo, containing distinct packages for the bot, API, frontend, docs, and a shared library. This setup simplifies managing the project's various components under a unified codebase.
+
+## Backend Deployment: DigitalOcean Droplet
+
+The bot and internal API are hosted on a DigitalOcean droplet, while the frontend is deployed on Vercel.
+
+## Continuous Integration: CircleCI
+
+CircleCI manages the backend's build and deployment processes, ensuring updates are seamlessly pushed to the DigitalOcean droplet.
+
+## Database and ORM: Postgres and Prisma
+
+Postgres serves as the primary database, with Prisma as the ORM, which simplifies database schema management and operations.
+
+## Caching: Redis
+
+Redis is used for caching to enhance performance and speed up response times by storing frequently accessed data in memory.
+
+## Documentation: Docusaurus
+
+The entire project is documented with Docusaurus, helping keep the project details clear and well-organized.
+
+## Dockerized for Easy Deployment
+
+The whole project is dockerized using Docker and docker-compose, allowing for straightforward and consistent setup and deployment across all stages of the development lifecycle.

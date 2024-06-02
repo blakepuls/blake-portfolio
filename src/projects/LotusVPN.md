@@ -8,8 +8,18 @@ techUsed:
   - C#
   - .NET
   - WPF
+year: "2020"
 ---
+This freelance project involved creating a custom VPN application using the .NET WPF framework to meet a client's specific design and functionality requirements. The application is tailored to integrate seamlessly with SoftEther VPN, allowing it to execute VPN-related commands through a user-friendly interface.
 
-(Made for client)
+## Custom User Interface and Installer
 
-This project is a VPN application built using the Windows Presentation Foundation (WPF) framework. The design of the application was chosen by the client and it was built to work in conjunction with SoftEther VPN. The application utilizes lower level functions to interact with the SoftEther VPN software, as it typically requires terminal input. This allows for a more user-friendly interface and streamlined VPN connection experience for the end user. Overall, this project aims to provide a convenient and easy-to-use VPN solution for the client.
+Developed with WPF, the application features a custom user interface and installer, designed to match the client's aesthetic and operational specifications.
+
+## SoftEther VPN Integration
+
+The application interacts with the SoftEther VPN's command-line. This integration allows users to perform essential VPN actions easily and efficiently.
+
+## Remote Configuration Capability
+
+The client also needed access to configure the system easily and in real time, which was implemented to enhance operational flexibility.

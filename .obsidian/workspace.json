@@ -1,0 +1,195 @@
+{
+  "main": {
+    "id": "5c2bb696e915ff98",
+    "type": "split",
+    "children": [
+      {
+        "id": "76a315d4d6dc8142",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f4888bfaf1e898d1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "src/projects/Portfolio.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6a04c910a85e21d8",
+    "type": "split",
+    "children": [
+      {
+        "id": "48e51613807100fe",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8643c370579762ec",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "e9ba593c67309b16",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "c18b4f57e16403e5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "5003a2a20d772a38",
+    "type": "split",
+    "children": [
+      {
+        "id": "5bcb95ee54afb839",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ecdbf7578313d679",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "src/projects/Portfolio.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "3a519d3704329391",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "src/projects/Portfolio.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "61dadbe7af870f9c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "a8e5a32ea1e45b04",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "src/projects/Portfolio.md"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "f4888bfaf1e898d1",
+  "lastOpenFiles": [
+    "src/projects/LotusVPN.md",
+    "src/projects/KarmaBot.md",
+    "src/projects/Axishop.md",
+    "src/projects/Portfolio.md",
+    "src/projects/MyMediaList.md",
+    "src/posts/axishop_prerelease.md",
+    "src/writeups/SolarLab.md",
+    "src/writeups/Analytics.md",
+    "src/writeups/Monitored.md",
+    "src/writeups/Surveillance.md",
+    "src/writeups/Skyfall.md",
+    "public/images/htb/surveillance/craftCMSLogin.png",
+    "public/images/htb/surveillance/zmPanel.png",
+    "public/images/htb/surveillance/image.png",
+    "public/images/htb/surveillance/zmLogin.png",
+    "public/images/htb/surveillance/surveillance_zmLogin.png",
+    "public/images/htb/surveillance",
+    "public/images/htb/New folder",
+    "src/writeups/images/surveillance_zmLogin.png",
+    "src/writeups/images/Screenshot 2024-05-29 071328.png",
+    "src/writeups/images",
+    "src/writeups/New folder",
+    "src/writeups/FormulaX.md",
+    "README.md",
+    "src/writeups/Headless.md",
+    "src/writeups/IClean.md",
+    "src/writeups/Intuition.md",
+    "node_modules/remark-gfm/node_modules/@types/unist/index.d.ts",
+    "node_modules/remark-gfm/node_modules/unified/lib/index.js",
+    "node_modules/remark-gfm/node_modules/unified/lib/index.d.ts.map",
+    "node_modules/remark-gfm/node_modules/unified/lib/index.d.ts",
+    "node_modules/remark-gfm/node_modules/unified/lib/callable-instance.js",
+    "node_modules/remark-gfm/node_modules/unified/lib/callable-instance.d.ts.map",
+    "node_modules/devlop/readme.md",
+    "node_modules/remark-gfm/node_modules/unified/readme.md",
+    "node_modules/remark-gfm/node_modules/micromark-util-normalize-identifier/readme.md",
+    "node_modules/remark-gfm/node_modules/micromark-factory-space/readme.md",
+    "node_modules/remark-gfm/node_modules/mdast-util-phrasing/readme.md",
+    "node_modules/remark-gfm/node_modules/micromark-factory-destination/readme.md",
+    "node_modules/mdast-util-gfm/node_modules/mdast-util-to-string/readme.md",
+    "node_modules/micromark-extension-gfm-strikethrough/node_modules/micromark-util-classify-character/readme.md",
+    "node_modules/mdast-util-gfm-task-list-item/readme.md",
+    "node_modules/remark-gfm/readme.md"
+  ]
+}

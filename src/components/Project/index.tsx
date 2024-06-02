@@ -1,14 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LuArrowRight } from "react-icons/lu";
+import Markdown from "../Markdown";
+import { AiFillGithub } from "react-icons/ai";
 
 export type ProjectData = {
   id: string;
   title: string;
   thumbnail: string;
   sourceCodeLink: string;
-  blogPostLink: string;
+  year: string;
   techUsed: string[];
   private: boolean;
   description: string;
@@ -20,74 +23,119 @@ interface ProjectProps {
 }
 
 export function Project({ project }: ProjectProps) {
+  const [showModal, setShowModal] = useState(false);
   const [showPrivate, setShowPrivate] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLDivElement>(null);
 
-  function handleShowPrivate() {
-    setShowPrivate(true);
+  const handleMouseEnter = () => {
+    if (contentRef.current && !showModal) {
+      contentRef.current.style.maxHeight = `${50}px`; // Add 20 pixels
+    }
+  };
 
-    setTimeout(() => {
-      setShowPrivate(false);
-    }, 3000);
+  const handleMouseLeave = () => {
+    if (contentRef.current && !showModal) {
+      contentRef.current.style.maxHeight = `${0}`;
+    }
+  };
+
+  function handleClick() {
+    if (showModal) {
+      contentRef.current!.style.maxHeight = "0";
+      setTimeout(() => setShowModal(false), 800);
+    } else {
+      setShowModal(true);
+    }
+  }
+
+  useEffect(() => {
+    if (showModal && contentRef.current) {
+      const contentHeight = contentRef.current.scrollHeight;
+      contentRef.current.style.maxHeight = `${contentHeight}px`;
+    }
+  }, [showModal]);
+
+  function repoClick(event: any, url: string) {
+    event.stopPropagation();
+    if (project.private) {
+      setShowPrivate(true);
+      setTimeout(() => {
+        setShowPrivate(false);
+      }, 2000);
+      return;
+    }
+
+    window.open(url, "_blank");
+  }
+
+  function elipseText(text: string, wordCount: number) {
+    return text.split(" ").slice(0, wordCount).join(" ") + "...";
   }
 
   return (
-    <div className="w-96 h-[45.25rem] relative ">
-      <div
-        className={`flex items-center justify-center overflow-hidden bg-red-500 transition-all duration-500 w-full shadow-md text-xl absolute rounded-t-md z-10 ${
-          showPrivate ? "h-10 " : "h-0 "
-        }`}
-      >
-        Private Source
-      </div>
-      <div className="flex flex-col p-3 gap-3 bg-bg-800 rounded-md shadow-md bg-opacity-50 items-center h-full backdrop-blur-lg">
-        <Image
-          src={project.thumbnail}
-          alt={project.title}
-          width={500}
-          height={500}
-          className="rounded-md w-full h-44 shadow-md "
-        />
-        <div className="flex items-center w-full">
-          <span className="text-3xl mr-auto text-neutral-200">
-            {project.title}
-          </span>
-
-          <button
-            className="btn-secondary ml-auto"
-            onClick={() => {
-              if (project.private) return handleShowPrivate();
-
-              window.open(project.sourceCodeLink, "_blank");
+    <div
+      className="flex w-full p-3 bg-bg-800 rounded-md group cursor-pointer transition-all duration-500"
+      ref={mainRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onClick={handleClick}
+    >
+      <section className="flex flex-col w-full transition-all duration-500">
+        <div className="flex items-center gap-3">
+          <section
+            className={`flex gap-3 items-center group transition-colors duration-300 ${
+              showPrivate ? "text-red-500" : "hover:text-primary-500"
+            }`}
+            onClick={(e) => {
+              repoClick(e, project.sourceCodeLink);
             }}
           >
-            Source Code
-          </button>
-        </div>
+            {showPrivate ? (
+              <>
+                <AiFillGithub className={`text-red-500 text-3xl`} />
+                <h1 className="text-2xl text-red-500">Private Source</h1>
+              </>
+            ) : (
+              <>
+                <AiFillGithub className={`text-3xl`} />
+                <h1 className="text-2xl">
+                  {`${project.title} • ${project.year}`}
+                </h1>
+              </>
+            )}
+          </section>
 
+          <LuArrowRight
+            className={`ml-auto text-3xl transition-transform duration-300 ease-in-out group-hover:text-primary-500 ${
+              showModal ? "rotate-90" : "group-hover:rotate-45"
+            }`}
+          />
+        </div>
+        <div className="flex gap-2 flex-wrap mt-3">
+          {project.techUsed.map((tech) => (
+            <Tech key={tech} tech={tech} />
+          ))}
+        </div>
         <div
-          className="markdown overflow-y-auto"
-          dangerouslySetInnerHTML={{
-            __html: project.description,
+          ref={contentRef}
+          style={{
+            maxHeight: "0",
+            transition: "max-height 0.5s ease-in-out",
+            overflow: "hidden",
           }}
-        />
-
-        <div className="flex flex-wrap gap-3 items-center justify-center w-full mt-auto ">
-          {project.techUsed.map((tech) => {
-            let imgSrc = tech;
-
-            switch (tech) {
-              case "C#":
-                imgSrc = "csharp";
-                break;
-              case ".NET":
-                imgSrc = "dotnet";
-                break;
-            }
-
-            return <Tech key={tech} tech={tech} />;
-          })}
+        >
+          <section className="flex flex-col items-center gap-3 mt-3 h-full">
+            <section className="flex flex-col gap-3 w-full">
+              <Markdown>
+                {!showModal
+                  ? elipseText(project.description, 5)
+                  : project.description}
+              </Markdown>
+            </section>
+          </section>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

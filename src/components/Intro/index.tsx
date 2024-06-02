@@ -13,9 +13,9 @@ export default function Intro() {
         </h1>
 
         <h1 className="text-2xl w-full  text-neutral-200">
-          and I'm an{" "}
+          and I'm a{" "}
           <span className="bg-gradient-to-r from-primary-600 to-primary-500 font-bold text-transparent bg-clip-text whitespace-nowrap">
-            IT Professional
+            Software Engineer
           </span>
         </h1>
 
@@ -33,14 +33,16 @@ export default function Intro() {
           </button>
         </section>
       </div>
-      <Image
-        src="/images/profile.png"
+      {/* <div className="rounded-full h-[50px] w-[50px] sm:h-52 sm:w-52 shadow-primary bg-gradient-to-r from-primary-600 to-primary-500"></div> */}
+      {/* <Image
+        // src="/images/profile.png"
+        src="/"
         alt="Profile Picture"
         width={200}
         height={200}
         style={{ objectFit: "cover" }}
         className="rounded-full h-20 w-20  sm:h-52 sm:w-52 shadow-primary "
-      />
+      /> */}
     </div>
   );
 }

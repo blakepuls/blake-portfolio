@@ -12,9 +12,9 @@
   @apply text-primary-500;
 }
 
-.markdown code {
+/* .markdown code {
   @apply bg-bg-950 rounded-md px-1;
-}
+} */
 
 .markdown a:hover {
   @apply text-primary-600;

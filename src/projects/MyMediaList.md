@@ -9,10 +9,20 @@ techUsed:
   - Tailwind CSS
   - React
   - supabase
+year: "2023"
 ---
+MyMediaList is a comprehensive multimedia tracking platform developed for enthusiasts who wish to easily track and rank their favorite TV shows, movies, anime, and books. It provides users with the ability to add series to their watchlist, categorize them as `watching`, `watchlist`, or `dropped`, and rank them upon completion using a detailed rating system. The platform also fosters community interaction through social features that allow users to share profiles and engage in discussions about their favorite series.
+## Multimedia Tracking
 
-Explore MyMediaList at [https://mymedialist.blakepuls.dev](https://mymedialist.blakepuls.dev)
+Users can manage their media consumption by adding titles to their watchlists, marking them as watching, completed, or dropped, and categorizing them accordingly.
+## User Authentication
 
-MyMediaList is a multimedia tracking platform that allows enthusiasts to easily keep track and rank their favorite TV shows, movies, anime, and books. Users can add series to a watchlist, categorize them as `watching`, `watchlist`, or `dropped`, and even rank them upon completion using a detailed rating system. The platform also includes social features, letting users share their profiles and engage in discussions about their favorite series.
+MyMediaList supports user authentication, enabling login and signup via OAuth providers like Google, ensuring a secure and seamless user experience.
+## Rich Metadata Querying
 
-This project was built using a mix of modern technologies, including `Next.js`, `Tailwind CSS`, `React`, and `Supabase`. It allowed me to implement features such as robust backend operations, user authentication with OAuth support, rich metadata querying via APIs, and an interactive user interface with a drag-and-drop system.
+Through integration with various APIs, MyMediaList fetches rich metadata for the different media, allowing users to access detailed information and ratings.
+## Dynamic User Interface
+
+Utilizing `Next.js` and `Tailwind CSS`, the platform offers a responsive and aesthetically pleasing user interface. It includes a drag-and-drop system that enhances the interactivity when ranking items.
+
+This project leverages modern technologies such as `Next.js`, `Tailwind CSS`, `React`, and `Supabase` to offer a robust backend, advanced user authentication, and an interactive user interface, making MyMediaList a standout platform for multimedia tracking.
