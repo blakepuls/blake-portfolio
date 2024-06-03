@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { dracula } from "react-syntax-highlighter/dist/cjs/styles/prism";
+import { atomDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
 
 interface MarkdownProps {
   children: string;
@@ -10,7 +10,7 @@ interface MarkdownProps {
 export default function Markdown(props: MarkdownProps) {
   return (
     <ReactMarkdown
-      className={`markdown overflow-y-auto overflow-x-hidden flex flex-col ${props.className}`}
+      className={`markdown overflow-y-auto rounded-md overflow-x-hidden flex flex-col ${props.className}`}
       components={{
         code({ node, inline, className, children, ...props }: any) {
           const match = /language-(\w+)/.exec(className || "");
@@ -25,7 +25,7 @@ export default function Markdown(props: MarkdownProps) {
 
           return !inline && match ? (
             <SyntaxHighlighter
-              style={dracula}
+              style={atomDark}
               PreTag="div"
               language={match[1]}
               customStyle={{
