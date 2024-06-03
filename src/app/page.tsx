@@ -35,7 +35,7 @@ async function getSortedProjectsData(): Promise<ProjectData[]> {
   return allProjectsData.sort((a, b) => a.order - b.order);
 }
 
-export async function getSortedHTBData(): Promise<HTBData[]> {
+async function getSortedHTBData(): Promise<HTBData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/writeups");
   const fileNames = fs.readdirSync(projectsDirectory);
 

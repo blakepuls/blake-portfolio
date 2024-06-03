@@ -17,24 +17,6 @@ export const metadata = {
   },
 };
 
-interface NavItem {
-  href: string;
-  label?: string;
-  icon?: IconType;
-  newTab?: boolean;
-}
-
-export function NavItem({ newTab, href, label, icon: Icon }: NavItem) {
-  return (
-    <a href={href} target={newTab ? "_blank" : undefined}>
-      <div className="flex items-center gap-1 transition-colors hover:text-primary-500">
-        {Icon && <Icon className="text-4xl" />}
-        {label && <span className="text-2xl">{label}</span>}
-      </div>
-    </a>
-  );
-}
-
 export default function RootLayout({
   children,
 }: {
@@ -62,43 +44,28 @@ export default function RootLayout({
                 blake.puls@outlook.com
               </a>
             </div>
-            {/* <nav className="flex gap-5 w-full sm:justify-center items-center">
-              <NavItem href="/" label="About" newTab={false} />
-              <NavItem href="/projects" label="Projects" newTab={false} />
-              <NavItem href="/blog" label="Blog" newTab={false} />
-            </nav> */}
             <nav className="flex items-center w-full justify-end gap-3 ">
-              <NavItem
+              <a
                 href="https://www.linkedin.com/in/blake-puls-752a37272/"
-                icon={AiFillLinkedin}
-              />
-              <NavItem
-                href="https://github.com/blakepuls"
-                icon={AiFillGithub}
-              />
+                target="_blank"
+              >
+                <div className="flex items-center gap-1 transition-colors hover:text-primary-500">
+                  <AiFillLinkedin className="text-4xl" />
+                </div>
+              </a>
+              <a href="https://github.com/blakepuls" target="_blank">
+                <div className="flex items-center gap-1 transition-colors hover:text-primary-500">
+                  <AiFillGithub className="text-4xl" />
+                </div>
+              </a>
             </nav>
           </div>
         </header>
 
         <div className="w-full m-auto flex flex-col items-center mt-10 500 flex-1">
-          {/* <div className="w-full h-full bg-blue-500 flex-1">a</div> */}
           {children}
         </div>
       </body>
     </html>
   );
 }
-
-// <html lang="en">
-//   <body className="bg-bg-900 flex flex-col min-h-screen">
-//     {" "}
-//     {/* Ensure full screen height and flex column layout */}
-//     <div className="flex flex-col flex-1 bg-blue-500 w-full">
-//       {" "}
-//       {/* Flex container to fill available space */}
-//       <div className="w-full flex-1">
-//         Content or children components go here
-//       </div>
-//     </div>
-//   </body>
-// </html>;
