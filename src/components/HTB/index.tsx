@@ -1,18 +1,11 @@
 "use client";
 
-import matter from "gray-matter";
-import path from "path";
-import { remark } from "remark";
-import html from "remark-html";
 import Image from "next/image";
-import { LuArrowUpRight } from "react-icons/lu";
 import Modal from "@/components/Modal";
 import { useState } from "react";
-import clsx from "clsx";
-import { VscTerminalLinux } from "react-icons/vsc";
-import { SiWindowsxp } from "react-icons/si";
 import Markdown from "../Markdown";
 import { FaLock, FaUnlock } from "react-icons/fa";
+
 export type HTBData = {
   id: string;
   name: string;
@@ -26,7 +19,6 @@ export type HTBData = {
 export function HTB({
   name,
   difficulty,
-  id,
   thumbnail,
   os,
   writeup,
@@ -87,7 +79,7 @@ export function HTB({
           alt={name}
           width={70}
           height={70}
-          className="rounded-full shadow-md w-32 h-32 p-3"
+          className="rounded-full w-32 h-32 p-3"
         />
         <div className="flex flex-col h-full gap-2 p-2 w-96">
           <h1 className="text-xl text-left font-bold w-full text-ellipsis">
@@ -135,34 +127,35 @@ interface WriteupPasswordProps {
 function WriteupModal(props: WriteupPasswordProps) {
   return (
     <Modal onClose={props.onClose} isOpen={props.isOpen}>
-      <section className="max-w-xl md:max-w-3xl xl:max-w-7xl bg-bg-800 rounded-md overflow-y-auto overflow-x-hidden">
-        <section className="flex items-center p-3">
-          <Image
-            src={props.thumbnail}
-            alt={props.name}
-            width={70}
-            height={70}
-            className="rounded-full shadow-md w-32 h-32 p-3"
-          />
-          <div className="flex flex-col h-full gap-2 p-2 w-96">
-            <h1 className="text-xl text-left font-bold w-full text-ellipsis">
-              {props.name}
-            </h1>
-            <div className="flex gap-5">
-              <div className="flex flex-col">
-                <span className="text-gray-400">OS</span>
-                <span>{props.os}</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-gray-400">Difficulty</span>
-                <Difficulty difficulty={props.difficulty} />
+      <section className="max-w-xl md:max-w-3xl xl:max-w-7xl bg-bg-800 rounded-md">
+        <section className="flex flex-col overflow-y-auto overflow-x-hidden">
+          <section className="flex items-center p-3">
+            <Image
+              src={props.thumbnail}
+              alt={props.name}
+              width={70}
+              height={70}
+              className="rounded-full w-32 h-32 p-3"
+            />
+            <div className="flex flex-col h-full gap-2 p-2 w-96">
+              <h1 className="text-xl text-left font-bold w-full text-ellipsis">
+                {props.name}
+              </h1>
+              <div className="flex gap-5">
+                <div className="flex flex-col">
+                  <span className="text-gray-400">OS</span>
+                  <span>{props.os}</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-gray-400">Difficulty</span>
+                  <Difficulty difficulty={props.difficulty} />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-        <div className="">
+          </section>
           <Markdown className="p-3 lg:h-[80vh]">{props.writeup}</Markdown>
-        </div>
+        </section>
+        <div className=""></div>
       </section>
     </Modal>
   );

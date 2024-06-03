@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "76a315d4d6dc8142",
+        "id": "ddae06853e2ea16a",
         "type": "tabs",
         "children": [
           {
-            "id": "f4888bfaf1e898d1",
+            "id": "f921c1452881e670",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "src/projects/Portfolio.md",
+                "file": "src/writeups/Monitored.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "src/projects/Portfolio.md",
+                "file": "src/writeups/Monitored.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "src/projects/Portfolio.md",
+                "file": "src/writeups/Monitored.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "src/projects/Portfolio.md"
+                "file": "src/writeups/Monitored.md"
               }
             }
           }
@@ -146,28 +146,35 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "f4888bfaf1e898d1",
+  "active": "f921c1452881e670",
   "lastOpenFiles": [
-    "src/projects/LotusVPN.md",
-    "src/projects/KarmaBot.md",
     "src/projects/Axishop.md",
+    "src/projects/KarmaBot.md",
+    "src/writeups/Codify.md",
+    "src/writeups/Devvortex.md",
+    "src/writeups/Bizness.md",
+    "src/writeups/Analytics.md",
     "src/projects/Portfolio.md",
     "src/projects/MyMediaList.md",
+    "src/projects/LotusVPN.md",
+    "src/writeups/Surveillance.md",
+    "src/writeups/Monitored.md",
+    "public/images/htb/monitored/nagiosRCE.png",
+    "public/images/htb/monitored/Screenshot 2024-06-03 053005.png",
+    "public/images/htb/monitored/nagiosPayload.png",
+    "public/images/htb/monitored/Screenshot 2024-06-03 052813.png",
+    "public/images/htb/monitored/Screenshot 2024-06-03 051706.png",
+    "Pasted image 20240603042112.png",
+    "public/images/htb/monitored/nagiosAccount.png",
+    "public/images/htb/monitored/Screenshot 2024-06-03 041259.png",
+    "public/images/htb/monitored",
+    "public/images/htb/New folder",
     "src/posts/axishop_prerelease.md",
     "src/writeups/SolarLab.md",
-    "src/writeups/Analytics.md",
-    "src/writeups/Monitored.md",
-    "src/writeups/Surveillance.md",
     "src/writeups/Skyfall.md",
     "public/images/htb/surveillance/craftCMSLogin.png",
     "public/images/htb/surveillance/zmPanel.png",
-    "public/images/htb/surveillance/image.png",
-    "public/images/htb/surveillance/zmLogin.png",
-    "public/images/htb/surveillance/surveillance_zmLogin.png",
     "public/images/htb/surveillance",
-    "public/images/htb/New folder",
-    "src/writeups/images/surveillance_zmLogin.png",
-    "src/writeups/images/Screenshot 2024-05-29 071328.png",
     "src/writeups/images",
     "src/writeups/New folder",
     "src/writeups/FormulaX.md",
@@ -180,16 +187,12 @@
     "node_modules/remark-gfm/node_modules/unified/lib/index.d.ts.map",
     "node_modules/remark-gfm/node_modules/unified/lib/index.d.ts",
     "node_modules/remark-gfm/node_modules/unified/lib/callable-instance.js",
-    "node_modules/remark-gfm/node_modules/unified/lib/callable-instance.d.ts.map",
     "node_modules/devlop/readme.md",
     "node_modules/remark-gfm/node_modules/unified/readme.md",
     "node_modules/remark-gfm/node_modules/micromark-util-normalize-identifier/readme.md",
     "node_modules/remark-gfm/node_modules/micromark-factory-space/readme.md",
     "node_modules/remark-gfm/node_modules/mdast-util-phrasing/readme.md",
     "node_modules/remark-gfm/node_modules/micromark-factory-destination/readme.md",
-    "node_modules/mdast-util-gfm/node_modules/mdast-util-to-string/readme.md",
-    "node_modules/micromark-extension-gfm-strikethrough/node_modules/micromark-util-classify-character/readme.md",
-    "node_modules/mdast-util-gfm-task-list-item/readme.md",
-    "node_modules/remark-gfm/readme.md"
+    "node_modules/mdast-util-gfm/node_modules/mdast-util-to-string/readme.md"
   ]
 }
