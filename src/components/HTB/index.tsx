@@ -153,7 +153,9 @@ function WriteupModal(props: WriteupPasswordProps) {
               </div>
             </div>
           </section>
-          <Markdown className="p-3 lg:h-[80vh]">{props.writeup}</Markdown>
+          <Markdown className="p-3 h-[75vh] lg:h-[75vh]">
+            {props.writeup}
+          </Markdown>
         </section>
         <div className=""></div>
       </section>

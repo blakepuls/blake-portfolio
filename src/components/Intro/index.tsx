@@ -33,16 +33,6 @@ export default function Intro() {
           </button>
         </section>
       </div>
-      {/* <div className="rounded-full h-[50px] w-[50px] sm:h-52 sm:w-52 shadow-primary bg-gradient-to-r from-primary-600 to-primary-500"></div> */}
-      {/* <Image
-        // src="/images/profile.png"
-        src="/"
-        alt="Profile Picture"
-        width={200}
-        height={200}
-        style={{ objectFit: "cover" }}
-        className="rounded-full h-20 w-20  sm:h-52 sm:w-52 shadow-primary "
-      /> */}
     </div>
   );
 }

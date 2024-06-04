@@ -6,7 +6,6 @@ blogPostLink: /blog/myproject
 private: true
 techUsed:
   - C#
-  - .NET
   - WPF
 year: "2020"
 ---

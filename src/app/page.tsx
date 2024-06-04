@@ -4,8 +4,8 @@ import path from "path";
 import fs from "fs";
 import About from "@/components/About";
 import Intro from "@/components/Intro";
-import Technology from "@/components/Technology";
 import { HTB, HTBData } from "@/components/HTB";
+import { MdInfoOutline } from "react-icons/md";
 
 async function getSortedProjectsData(): Promise<ProjectData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/projects");
@@ -32,7 +32,22 @@ async function getSortedProjectsData(): Promise<ProjectData[]> {
     })
   );
 
-  return allProjectsData.sort((a, b) => a.order - b.order);
+  // Sort by year, if it's "Current" then it's at the top, then by order. So current - 2024 - 2023 - 2022 - 2021
+  return allProjectsData.sort((a, b) => {
+    if (a.year === "Current" && b.year !== "Current") {
+      return -1;
+    } else if (a.year !== "Current" && b.year === "Current") {
+      return 1;
+    }
+
+    if (a.year < b.year) {
+      return 1;
+    } else if (a.year > b.year) {
+      return -1;
+    }
+
+    return a.order - b.order;
+  });
 }
 
 async function getSortedHTBData(): Promise<HTBData[]> {
@@ -104,8 +119,28 @@ export default async function Home() {
 
       <section className="flex flex-col items-center w-full h-full flex-1 bg-bg-950 p-5">
         <section className="max-w-xl md:max-w-3xl xl:max-w-7xl">
-          <section className="flex flex-col w-full gap-3">
-            <h1 className="text-3xl">Projects</h1>
+          <section className="mt-3 flex flex-col w-full gap-3">
+            <h1 className="text-3xl font-bold">HackTheBox Writeups</h1>
+            {/* <div className="flex gap-3 overflow-x-auto pb-3 w-full "> */}
+            <div className="flex gap-3 overflow-x-auto pb-3 w-full overflow-y-auto xl:grid xl:grid-cols-4 xl:gap-6 xl:h-96 xl:overflow-y-auto xl:overflow-x-hidden">
+              {writeups.map((writeup) => {
+                return (
+                  <HTB
+                    os={writeup.os}
+                    difficulty={writeup.difficulty}
+                    id={writeup.id}
+                    name={writeup.name}
+                    thumbnail={writeup.thumbnail}
+                    writeup={writeup.writeup}
+                    active={writeup.active}
+                  />
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="mt-5 flex flex-col w-full gap-3">
+            <h1 className="text-3xl font-bold">Projects</h1>
             {posts.map((post) => {
               return (
                 <Project
@@ -124,26 +159,6 @@ export default async function Home() {
                 />
               );
             })}
-          </section>
-
-          <section className="mt-3 flex flex-col w-full gap-3">
-            <h1 className="text-3xl">HackTheBox Writeups</h1>
-            {/* <div className="flex gap-3 overflow-x-auto pb-3 w-full "> */}
-            <div className="flex gap-3 overflow-x-auto pb-3 w-full overflow-y-auto lg:grid lg:grid-cols-4 lg:gap-6 lg:h-96 lg:overflow-y-auto overflow-x-hidden">
-              {writeups.map((writeup) => {
-                return (
-                  <HTB
-                    os={writeup.os}
-                    difficulty={writeup.difficulty}
-                    id={writeup.id}
-                    name={writeup.name}
-                    thumbnail={writeup.thumbnail}
-                    writeup={writeup.writeup}
-                    active={writeup.active}
-                  />
-                );
-              })}
-            </div>
           </section>
 
           {/* <section className="max-w-xl md:max-w-3xl xl:max-w-7xl mt-10 flex flex-col items-center gap-5 h-full max-h-full">

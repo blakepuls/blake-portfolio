@@ -29,15 +29,19 @@ export function Project({ project }: ProjectProps) {
   const mainRef = useRef<HTMLDivElement>(null);
 
   const handleMouseEnter = () => {
-    if (contentRef.current && !showModal) {
-      contentRef.current.style.maxHeight = `${50}px`; // Add 20 pixels
-    }
+    setTimeout(() => {
+      if (contentRef.current && !showModal) {
+        contentRef.current.style.maxHeight = `${50}px`; // Add 20 pixels
+      }
+    }, 10);
   };
 
   const handleMouseLeave = () => {
-    if (contentRef.current && !showModal) {
-      contentRef.current.style.maxHeight = `${0}`;
-    }
+    setTimeout(() => {
+      if (contentRef.current && !showModal) {
+        contentRef.current.style.maxHeight = `${0}`;
+      }
+    }, 750);
   };
 
   function handleClick() {
@@ -69,7 +73,7 @@ export function Project({ project }: ProjectProps) {
     window.open(url, "_blank");
   }
 
-  function elipseText(text: string, wordCount: number) {
+  function ellipsisText(text: string, wordCount: number) {
     return text.split(" ").slice(0, wordCount).join(" ") + "...";
   }
 
@@ -121,7 +125,7 @@ export function Project({ project }: ProjectProps) {
           ref={contentRef}
           style={{
             maxHeight: "0",
-            transition: "max-height 0.5s ease-in-out",
+            transition: "max-height 0.2s ease-in-out",
             overflow: "hidden",
           }}
         >
@@ -129,7 +133,7 @@ export function Project({ project }: ProjectProps) {
             <section className="flex flex-col gap-3 w-full">
               <Markdown>
                 {!showModal
-                  ? elipseText(project.description, 5)
+                  ? ellipsisText(project.description, 5)
                   : project.description}
               </Markdown>
             </section>

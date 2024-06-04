@@ -5,7 +5,7 @@ os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/d4988810825d26acb2e84ca0ac9feaf4.png
 active: false
 ---
-Starting off with the nmap:
+Starting off with an nmap to see what's open:
 ```bash
 PORT     STATE SERVICE    VERSION
 22/tcp   open  ssh        OpenSSH 8.4p1 Debian 5+deb11u3 (protocol 2.0)
@@ -31,6 +31,7 @@ Service Info: Hosts: nagios.monitored.htb, 127.0.0.1; OS: Linux; CPE: cpe:/o:lin
 ```
 
 If we navigate to [http://monitored.htb/](http://monitored.htb/) we won't find anything too interesting. We can also visit [http://nagios.monitored.htb/](http://nagios.monitored.htb/), Nagios is a log and monitoring solution. We don't have credentials to sign in though.
+![](/images/htb/monitored/nagiosLogin.png)
 
 After spending a lot of time researching ldap and nagios, we need to enumerate further. We can nmap scan for UDP ports:
 ```bash

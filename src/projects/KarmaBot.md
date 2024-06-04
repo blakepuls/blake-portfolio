@@ -8,7 +8,7 @@ techUsed:
   - TypeScript
   - Node.js
   - MySQL
-year: "2020"
+year: "2021"
 ---
 Karma Bot is a multifaceted Discord bot developed for the [Karma Gaming](https://karma-gaming.net/) community, a gaming server of over **8,000 players**. It serves to enhance user engagement across various gaming servers and boasts a wide array of functionalities:
 ## User Verification
