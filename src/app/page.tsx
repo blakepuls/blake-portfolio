@@ -6,6 +6,7 @@ import About from "@/components/About";
 import Intro from "@/components/Intro";
 import { HTB, HTBData } from "@/components/HTB";
 import { MdInfoOutline } from "react-icons/md";
+import { useRef } from "react";
 
 async function getSortedProjectsData(): Promise<ProjectData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/projects");
@@ -53,7 +54,6 @@ async function getSortedProjectsData(): Promise<ProjectData[]> {
 async function getSortedHTBData(): Promise<HTBData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/writeups");
   const fileNames = fs.readdirSync(projectsDirectory);
-
   const allProjectsData = await Promise.all(
     fileNames.map(async (fileName) => {
       const id = fileName.replace(/\.md$/, "");
@@ -121,7 +121,6 @@ export default async function Home() {
         <section className="max-w-xl md:max-w-3xl xl:max-w-7xl">
           <section className="mt-3 flex flex-col w-full gap-3">
             <h1 className="text-3xl font-bold">HackTheBox Writeups</h1>
-            {/* <div className="flex gap-3 overflow-x-auto pb-3 w-full "> */}
             <div className="flex gap-3 overflow-x-auto pb-3 w-full overflow-y-auto xl:grid xl:grid-cols-4 xl:gap-6 xl:h-96 xl:overflow-y-auto xl:overflow-x-hidden">
               {writeups.map((writeup) => {
                 return (

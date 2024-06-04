@@ -1,7 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import { BsFileEarmarkText } from "react-icons/bs";
 
 export default function Intro() {
+  function scrollToBottom() {
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <div className="flex justify-center w-full ">
       <div className="flex flex-col items-center gap-5 w-full">
@@ -28,8 +37,11 @@ export default function Intro() {
             <BsFileEarmarkText />
           </a>
 
-          <button className="btn-secondary h-12 mr-auto mt-auto">
-            <a href="/projects">View Projects</a>
+          <button
+            className="btn-secondary h-12 mr-auto mt-auto"
+            onClick={scrollToBottom}
+          >
+            View Projects
           </button>
         </section>
       </div>
