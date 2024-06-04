@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "4dc05938d8cd5114",
+        "id": "aa6d8c78717b8685",
         "type": "tabs",
         "children": [
           {
-            "id": "a226d6b4aa05ce4d",
+            "id": "bf6dd31ea5652b4e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "README.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "README.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "src/writeups/Monitored.md"
+                "file": "README.md"
               }
             }
           }
@@ -146,8 +146,10 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "a226d6b4aa05ce4d",
+  "active": "bf6dd31ea5652b4e",
   "lastOpenFiles": [
+    "src/projects/Portfolio.md",
+    "src/writeups/Monitored.md",
     "node_modules/@react-stately/utils/src/useControlledState.ts",
     "node_modules/@react-stately/utils/src/index.ts",
     "node_modules/@react-stately/utils/src/number.ts",
@@ -158,14 +160,12 @@
     "node_modules/@react-aria/focus/src/useFocusable.tsx",
     "node_modules/@react-aria/focus/src/isElementVisible.ts",
     "node_modules/@react-aria/focus/src/index.ts",
-    "node_modules/@react-aria/focus/src/FocusScope.tsx",
     "node_modules/@floating-ui/core/README.md",
     "node_modules/tabbable/CHANGELOG.md",
     "public/images/htb/monitored/nagiosLogin.png",
     "public/images/htb/monitored/Screenshot 2024-06-04 054717.png",
     "src/writeups/Analytics.md",
     "src/projects/MyMediaList.md",
-    "src/projects/Portfolio.md",
     "src/projects/SML.md",
     "src/writeups/Skyfall.md",
     "src/projects/KarmaBot.md",
@@ -179,7 +179,6 @@
     "public/images/technology/tailwindcss.svg",
     "public/images/technology/Tailwind_CSS_Logo.svg",
     "src/projects/Axishop.md",
-    "src/writeups/Monitored.md",
     "src/writeups/Codify.md",
     "src/writeups/Devvortex.md",
     "src/writeups/Bizness.md",
