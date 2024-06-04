@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "src/projects/Portfolio.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "src/projects/Portfolio.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "src/writeups/Monitored.md",
+                "file": "src/projects/Portfolio.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "src/writeups/Monitored.md"
+                "file": "src/projects/Portfolio.md"
               }
             }
           }
@@ -148,17 +148,17 @@
   },
   "active": "f921c1452881e670",
   "lastOpenFiles": [
-    "src/projects/Axishop.md",
+    "src/projects/MyMediaList.md",
+    "src/projects/Portfolio.md",
+    "src/projects/LotusVPN.md",
     "src/projects/KarmaBot.md",
+    "src/projects/Axishop.md",
+    "src/writeups/Monitored.md",
     "src/writeups/Codify.md",
     "src/writeups/Devvortex.md",
     "src/writeups/Bizness.md",
     "src/writeups/Analytics.md",
-    "src/projects/Portfolio.md",
-    "src/projects/MyMediaList.md",
-    "src/projects/LotusVPN.md",
     "src/writeups/Surveillance.md",
-    "src/writeups/Monitored.md",
     "public/images/htb/monitored/nagiosRCE.png",
     "public/images/htb/monitored/Screenshot 2024-06-03 053005.png",
     "public/images/htb/monitored/nagiosPayload.png",

@@ -12,7 +12,7 @@ year: "2020"
 ---
 Karma Bot is a multifaceted Discord bot developed for the [Karma Gaming](https://karma-gaming.net/) community, a gaming server of over **8,000 players**. It serves to enhance user engagement across various gaming servers and boasts a wide array of functionalities:
 ## User Verification
-Karma Bot is equipped to link a user's Discord account with their in-game accounts, enabling a seamless integration and data tracking across platforms.
+Karma Bot is equipped to link a user's Discord account with their in-game accounts through a Captcha protected website, enabling a seamless integration and data tracking across platforms.
 ## Ticket System
 Users can create support tickets directly from Discord. These tickets are then accessible via a web interface, enhancing the customer service experience within the community.
 ## Moderation System

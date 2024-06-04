@@ -21,7 +21,7 @@ export default function Intro() {
 
         <section className="flex mr-auto gap-3">
           <a
-            href="https://docs.google.com/document/d/1gj6wUn5BLLsS5FUJmnsgd1IXbXVhms_1LPMMeFSXQ4M/export?format=pdf"
+            href="https://docs.google.com/document/d/1qraTguTjcw2sCoa9v0ebkUv0iGFVW3HRQYVhmkbmNcQ/export?format=pdf"
             className="btn-primary h-12 mr-auto mt-auto"
           >
             View Resume
