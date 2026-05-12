@@ -36,7 +36,7 @@ export function HTB({ name, difficulty, thumbnail, os, active, onOpen }: HTBProp
   }
 
   return (
-    <article className="surface-panel relative overflow-hidden rounded-md text-white transition hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#211130]">
+    <article className="surface-panel relative overflow-hidden rounded-md text-white transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#211130]">
       {showPrivate && (
         <div className="absolute inset-x-0 top-0 z-10 bg-[#8423d9] px-3 py-2 text-center text-sm font-bold text-white">
           Still active, notes stay private for now.

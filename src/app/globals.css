@@ -378,7 +378,15 @@
   }
 
   .nav-link {
-    @apply rounded-md px-2 py-1 text-sm font-medium text-[#b7abc9] transition hover:bg-[#211130] hover:text-[#f4f0ff];
+    @apply relative px-1 py-1 text-sm font-medium text-[#b7abc9] transition hover:text-[#f4f0ff];
+  }
+
+  .nav-link::after {
+    @apply absolute inset-x-1 -bottom-0.5 h-px origin-left scale-x-0 bg-[#b777ff] transition-transform content-[''];
+  }
+
+  .nav-link:hover::after {
+    @apply scale-x-100;
   }
 
   .icon-link {
@@ -423,12 +431,15 @@
   }
 
   .project-date-badge {
-    @apply inline-flex items-center rounded-md bg-[#8423d9] px-3 py-1.5 text-sm font-black leading-none text-white sm:text-base;
-    box-shadow:
-      0 0 0 1px rgba(9, 7, 13, 0.72),
-      0 0 28px -8px rgba(132, 35, 217, 1),
-      0 14px 28px -18px rgba(0, 0, 0, 0.95);
-    text-shadow: 0 1px 8px rgba(9, 7, 13, 0.72);
+    @apply inline-flex items-center rounded-md px-3.5 py-1.5 text-base font-semibold leading-none sm:text-lg;
+    border: 1px solid rgba(183, 119, 255, 0.3);
+    background:
+      linear-gradient(180deg, rgba(24, 19, 33, 0.78), rgba(9, 7, 13, 0.72)),
+      rgba(132, 35, 217, 0.16);
+    color: #e9ddff;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px -20px rgba(197, 138, 255, 0.8);
+    text-shadow: 0 1px 10px rgba(9, 7, 13, 0.65);
   }
 
   .eyebrow {

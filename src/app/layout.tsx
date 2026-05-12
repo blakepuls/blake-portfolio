@@ -30,7 +30,7 @@ export default function RootLayout({
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 text-sm font-semibold tracking-wide"
+              className="group inline-flex items-center gap-2 text-base font-semibold tracking-wide sm:text-lg"
             >
               <span className="h-2 w-2 rounded-full bg-[#8423d9] shadow-[0_0_18px_rgba(183,119,255,0.9)]" />
               Blake Puls
@@ -40,10 +40,10 @@ export default function RootLayout({
               className="flex items-center gap-2 sm:gap-4"
             >
               <a className="nav-link hidden sm:inline-flex" href="#work">
-                Work
+                Projects
               </a>
               <a className="nav-link hidden sm:inline-flex" href="#security">
-                Security
+                HTB
               </a>
               <a className="nav-link hidden sm:inline-flex" href="#contact">
                 Contact

@@ -54,7 +54,7 @@ export function Project({ project, onOpen }: ProjectProps) {
 
   return (
     <article
-      className="group flex flex-col hover:bg-[#171121] hover:border-[color:var(--line-strong)] rounded-md min-h-full overflow-hidden transition hover:-translate-y-1 cursor-pointer surface-panel"
+      className="group flex min-h-full cursor-pointer flex-col overflow-hidden rounded-md transition duration-300 ease-out hover:-translate-y-1 hover:border-[color:var(--line-strong)] hover:bg-[#171121] surface-panel"
       role="button"
       tabIndex={0}
       onClick={onOpen}

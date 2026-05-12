@@ -93,7 +93,7 @@ export default function ProjectsShowcase({
                 <button
                   key={project.id}
                   type="button"
-                  className="surface-panel flex items-center gap-3 rounded-md p-3 text-left transition hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#171121]"
+                  className="surface-panel flex items-center gap-3 rounded-md p-3 text-left transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#171121]"
                   onClick={() => openProject(project.id)}
                 >
                   <span className="min-w-0 flex-1">

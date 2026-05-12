@@ -34,15 +34,16 @@ export default function Intro() {
 
       <div className="relative items-center gap-10 grid lg:grid-cols-[0.9fr_1.1fr] py-12 min-h-[calc(100svh-4rem)] section-shell">
         <div className="max-w-3xl">
-          <p className="eyebrow">Blake Puls</p>
+          <p className="text-sm sm:text-base eyebrow">Blake Puls</p>
           <h1 className="mt-5 font-black text-[#f4f0ff] text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-normal">
             Software Engineer
           </h1>
           <p className="mt-6 max-w-2xl text-[#c9bed8] text-lg sm:text-xl leading-8">
-            I started coding in 2018 and kept following the problems that made
-            me want to learn more. This is my portfolio showcasing projects,
-            writeups, and systems from the years I have spent learning by
-            building.
+            I started coding in 2018 by building whatever interested me and not
+            stopping until it worked. What began as a hobby became my
+            profession, and I'll never run out of new things to learn. Here I
+            showcase the projects, writeups, and systems from the years I've
+            spent building.
           </p>
 
           <div className="flex sm:flex-row flex-col gap-3 mt-8">
