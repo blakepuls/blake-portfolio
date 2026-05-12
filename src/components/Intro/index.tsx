@@ -39,11 +39,11 @@ export default function Intro() {
             Software Engineer
           </h1>
           <p className="mt-6 max-w-2xl text-[#c9bed8] text-lg sm:text-xl leading-8">
-            I started coding in 2018 by building whatever interested me and not
-            stopping until it worked. What began as a hobby became my
-            profession, and I'll never run out of new things to learn. Here I
-            showcase the projects, writeups, and systems from the years I've
-            spent building.
+            I've been building software since 2018, chasing hard problems from
+            first sketch to working system. What began as curiosity became my
+            profession, and the habit stuck: learn quickly, build carefully, and
+            keep pushing until the thing works. Here I showcase the projects,
+            writeups, and systems from the years I've spent building.
           </p>
 
           <div className="flex sm:flex-row flex-col gap-3 mt-8">
@@ -61,17 +61,19 @@ export default function Intro() {
             </button>
           </div>
 
-          <dl className="gap-3 grid grid-cols-2 sm:grid-cols-4 mt-10 max-w-2xl">
+          <dl className="gap-3 grid grid-cols-2 sm:grid-cols-3 mt-10 max-w-2xl">
             {[
-              ["2018", "started coding"],
-              ["2 yrs", "professional"],
+              ["Since 2018", "building software"],
+              ["Full-stack", "systems shipped"],
               ["8k+", "players supported"],
             ].map(([value, label]) => (
               <div
                 className="bg-[#09070d]/78 shadow-[0_16px_50px_-38px_rgba(132,35,217,0.9),inset_0_1px_0_rgba(183,119,255,0.08)] backdrop-blur-md p-3 border border-[color:var(--line)] rounded-md"
                 key={label}
               >
-                <dt className="font-black text-[#f4f0ff] text-2xl">{value}</dt>
+                <dt className="font-black text-[#f4f0ff] text-xl sm:text-2xl">
+                  {value}
+                </dt>
                 <dd className="font-semibold text-[#81758f] text-xs uppercase tracking-wide">
                   {label}
                 </dd>
