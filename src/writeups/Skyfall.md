@@ -1,9 +1,12 @@
 ---
+---
+
 name: Skyfall
 difficulty: Insane
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/e43c6cdfe71e56188e5c2c4f39f5c180.png
 active: true
+
 ---
 
 # Enumeration

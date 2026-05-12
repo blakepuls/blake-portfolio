@@ -9,10 +9,10 @@ techUsed:
   - WPF
 year: "2020"
 ---
-This freelance project involved creating a custom VPN application using the .NET WPF framework to meet a client's specific design and functionality requirements. The application is tailored to integrate seamlessly with SoftEther VPN, allowing it to execute VPN-related commands through a user-friendly interface.
+LotusVPN was a freelance desktop app built with .NET WPF. The client needed a custom interface for SoftEther VPN so users could connect and manage VPN actions without touching the command line.
 ## Custom User Interface and Installer
-Developed with WPF, the application features a custom user interface and installer, designed to match the client's aesthetic and operational specifications.
+The app included a custom WPF interface and installer built around the client's design requirements.
 ## SoftEther VPN Integration
-The application interacts with the SoftEther VPN's command-line. This integration allows users to perform essential VPN actions easily and efficiently.
+The app wraps SoftEther's command-line tools and exposes the important VPN actions through the interface.
 ## Remote Configuration Capability
-The client also needed access to configure the system easily and in real time, which was implemented to enhance operational flexibility.
+The client could update configuration remotely so changes did not require rebuilding the installer.

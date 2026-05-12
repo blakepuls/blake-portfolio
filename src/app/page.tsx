@@ -1,12 +1,10 @@
-import { Project, ProjectData } from "@/components/Project";
+import { ProjectData } from "@/components/Project";
 import matter from "gray-matter";
 import path from "path";
 import fs from "fs";
-import About from "@/components/About";
 import Intro from "@/components/Intro";
 import { HTB, HTBData } from "@/components/HTB";
-import { MdInfoOutline } from "react-icons/md";
-import { useRef } from "react";
+import ProjectsShowcase from "@/components/ProjectsShowcase";
 
 async function getSortedProjectsData(): Promise<ProjectData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/projects");
@@ -111,78 +109,69 @@ export default async function Home() {
   const writeups = await getSortedHTBData();
 
   return (
-    <main className="flex flex-col items-center w-full h-full flex-1">
-      <section className="w-full max-w-xl md:max-w-3xl xl:max-w-7xl flex flex-col gap-10 pb-14 px-5">
-        <Intro />
-        <About />
+    <main className="w-full">
+      <Intro />
+
+      <section id="work" className="section-band">
+        <div className="section-shell pt-12 sm:pt-16">
+          <div className="section-heading">
+            <h2>Projects</h2>
+            <p>
+              Selected builds across web apps, community tools, infrastructure,
+              and automation.
+            </p>
+          </div>
+
+          <ProjectsShowcase projects={posts} />
+        </div>
       </section>
 
-      <section className="flex flex-col items-center w-full h-full flex-1 bg-bg-950 p-5">
-        <section className="max-w-xl md:max-w-3xl xl:max-w-7xl">
-          <section className="mt-3 flex flex-col w-full gap-3">
-            <h1 className="text-3xl font-bold">HackTheBox Writeups</h1>
-            <div className="flex gap-3 overflow-x-auto pb-3 w-full overflow-y-auto xl:grid xl:grid-cols-4 xl:gap-6 xl:h-96 xl:overflow-y-auto xl:overflow-x-hidden">
-              {writeups.map((writeup) => {
-                return (
-                  <HTB
-                    os={writeup.os}
-                    difficulty={writeup.difficulty}
-                    id={writeup.id}
-                    name={writeup.name}
-                    thumbnail={writeup.thumbnail}
-                    writeup={writeup.writeup}
-                    active={writeup.active}
-                  />
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="mt-5 flex flex-col w-full gap-3">
-            <h1 className="text-3xl font-bold">Projects</h1>
-            {posts.map((post) => {
+      <section id="security" className="section-band-muted text-white">
+        <div className="section-shell">
+          <div className="section-heading">
+            <h2>HackTheBox</h2>
+            <p>
+              Retired machine notes from security practice, kept public when the
+              path is worth documenting.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {writeups.map((writeup) => {
               return (
-                <Project
-                  key={post.id}
-                  project={{
-                    id: post.id,
-                    title: post.title,
-                    thumbnail: post.thumbnail,
-                    sourceCodeLink: post.sourceCodeLink,
-                    year: post.year,
-                    techUsed: post.techUsed,
-                    private: post.private,
-                    description: post.description,
-                    order: post.order,
-                  }}
+                <HTB
+                  key={writeup.id}
+                  os={writeup.os}
+                  difficulty={writeup.difficulty}
+                  id={writeup.id}
+                  name={writeup.name}
+                  thumbnail={writeup.thumbnail}
+                  writeup={writeup.writeup}
+                  active={writeup.active}
                 />
               );
             })}
-          </section>
+          </div>
+        </div>
+      </section>
 
-          {/* <section className="max-w-xl md:max-w-3xl xl:max-w-7xl mt-10 flex flex-col items-center gap-5 h-full max-h-full">
-            <div className="flex flex-wrap gap-3 items-center justify-center w-full backdrop-blur-lg p-3 bg-bg-900 rounded-lg shadow-md bg-opacity-50">
-              <Technology name="TypeScript" />
-              <Technology name="JavaScript" />
-              <Technology name="Node.js" />
-              <Technology name="CSharp" src="csharp" />
-              <Technology name=".NET" src="dotnet" />
-              <Technology name="Python" src="python" />
-              <Technology name="PowerShell" rounded={false} />
-              <Technology name="MySQL" />
-              <Technology name="Postgres" />
-              <Technology name="MongoDB" />
-              <Technology name="Redis" rounded={false} />
-              <Technology name="AWS" />
-              <Technology name="GCP" />
-              <Technology name="Firebase" />
-              <Technology name="Linux" />
-              <Technology name="Proxmox" />
-              <Technology name="Windows Server" src="windows" rounded={false} />
-              <Technology name="Docker" />
+      <section id="contact" className="section-band">
+        <div className="section-shell">
+          <div className="surface-panel grid gap-6 rounded-md p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="section-heading mb-0">
+              <h2>Contact</h2>
+              <p className="max-w-2xl">
+                If one of these projects is close to what you need, or you want
+                to hear how I approach the work, reach out.
+              </p>
             </div>
-          </section> */}
-        </section>
+            <a
+              className="btn-primary w-full sm:w-auto"
+              href="mailto:blake.puls@outlook.com"
+            >
+              blake.puls@outlook.com
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   );

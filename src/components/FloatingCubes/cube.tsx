@@ -1,10 +1,10 @@
 // Cube.tsx
-import { useRef, forwardRef, useImperativeHandle } from "react";
+import { useRef, forwardRef, useImperativeHandle, type Ref } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
 import { Edges } from "@react-three/drei";
 import * as THREE from "three";
 
-interface Cube {
+interface CubeConfig {
   position?: THREE.Vector3 | [number, number, number];
   rotation: number;
   reverse: boolean;
@@ -14,7 +14,16 @@ interface Cube {
   speed: number;
 }
 
-function Cube(props: { config: Cube; onClick?: () => void }, ref: any) {
+export interface CubeHandle {
+  takeScreenshot: () => string;
+}
+
+interface CubeProps {
+  config: CubeConfig;
+  onClick?: () => void;
+}
+
+function Cube(props: CubeProps, ref: Ref<CubeHandle>) {
   const config = props.config;
   const meshRef = useRef<THREE.Mesh>(null!);
 
@@ -59,4 +68,4 @@ function Cube(props: { config: Cube; onClick?: () => void }, ref: any) {
   );
 }
 
-export default forwardRef(Cube);
+export default forwardRef<CubeHandle, CubeProps>(Cube);

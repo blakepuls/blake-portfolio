@@ -1,8 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Add hostname "labs.hackthebox.com"
   images: {
-    domains: ["labs.hackthebox.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "labs.hackthebox.com",
+      },
+    ],
+  },
+  turbopack: {
+    root: __dirname,
   },
 };
 

@@ -2,14 +2,15 @@
 
 import { useRef } from "react";
 import { Canvas } from "@react-three/fiber";
-import Cube from "../cube";
+import Cube, { type CubeHandle } from "../cube";
 
-export default function Generator(props: { className?: string }) {
-  const cubeRef = useRef();
+export default function Generator({ className }: { className?: string }) {
+  const cubeRef = useRef<CubeHandle>(null);
 
   const saveScreenshot = () => {
-    // @ts-ignore
-    const dataUrl = cubeRef.current.takeScreenshot();
+    const dataUrl = cubeRef.current?.takeScreenshot();
+    if (!dataUrl) return;
+
     const link = document.createElement("a");
     link.href = dataUrl;
     link.download = "cube.png";
@@ -17,7 +18,7 @@ export default function Generator(props: { className?: string }) {
   };
 
   return (
-    <div className={``}>
+    <div className={className}>
       <Canvas color="#FFF" className={`w-20 h-20 bg-red-500`}>
         <ambientLight />
         <Cube

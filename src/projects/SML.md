@@ -10,12 +10,12 @@ techUsed:
   - Wails
 year: Current
 ---
-I've been modding Skyrim since I was a kid, and each time I play, I create a new modpack. To automate mod configurations, tools like Wabbajack come in handy. Wabbajack, utilizing the Nexus API, automates the replication of mod setups, streamlining the installation process for complex modpacks.
+I've been modding Skyrim since I was a kid, and every return to the game usually turns into a new modpack. Tools like Wabbajack help reproduce a mod setup through the Nexus API, but I wanted to understand that space more deeply and build something closer to the workflow I wanted.
 #
-However, I saw room to improve Wabbajack by adding features I'd personally like, and decided to create my own mod loader instead of using Mod Organizer 2 (MO2) for building modpacks.
+The project is my attempt at a custom mod loader and modpack builder instead of relying only on Mod Organizer 2.
 #
-To create a mod loader like MO2, I’m developing a custom virtual file system (VFS) in C++ that is deployed via a DLL that's injected directly into Skyrim to load files from a separate directory. This method maintains the integrity of the game’s installation while loading an entire modpack.
+To make that work, I am building a virtual file system in C++. It is loaded through a DLL injected into Skyrim, letting the game read modded files from a separate directory while leaving the game install itself alone.
 #
-For the user interface, I’m experimenting with Wails, a new framework that combines Go for backend operations with a WebView2 frontend. This setup is ideal for rapidly developing a responsive and user-friendly interface. Specifically, this part of the codebase will handle modpack creation and configuration, similar to Wabbajack, replicating modpacks via the Nexus API.
+For the interface, I am using Wails with Go and WebView2. That part of the project handles modpack creation, configuration, and replication through the Nexus API.
 #
-The project is still in its early stages, with the repository remaining private as I refine the VFS and start developing the frontend. I plan to make it public once it has matured.
+The repository is private while the VFS and frontend are still taking shape.

@@ -1,14 +1,15 @@
 import "./globals.css";
 import { AiFillLinkedin, AiFillGithub } from "react-icons/ai";
-import { IconType } from "react-icons";
-import FloatingCubes from "@/components/FloatingCubes";
+import Link from "next/link";
 
 export const metadata = {
-  title: "Blake Puls's Portfolio",
-  description: "Explore my projects and posts about software development.",
+  title: "Blake Puls | Software Engineer",
+  description:
+    "Portfolio for Blake Puls: full-stack projects, community tools, infrastructure, and security writeups.",
   openGraph: {
-    title: "Blake Puls's Portfolio",
-    description: "Explore my projects and posts about software development.",
+    title: "Blake Puls | Software Engineer",
+    description:
+      "Full-stack projects, community tools, infrastructure, and security writeups by Blake Puls.",
     url: "https://blakepuls.dev",
     siteName: "Blake Puls",
     locale: "en-US",
@@ -24,47 +25,51 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-bg-900 flex flex-col min-h-screen">
-        <div className="fixed h-full w-full -z-10 ">
-          <div className="bg-black bg-opacity-50 absolute h-full w-full z-10"></div>
-          <FloatingCubes
-            background="#000"
-            config={{
-              amount: 100,
-              speed: 0.5,
-              color: "#8423d9",
-            }}
-          />
-        </div>
-        <div className="bg-bg-900 bg-opacity-30 h-full w-full fixed -z-10"></div>
-        <header className="bg-transparent w-full">
-          <div className="flex py-10 items-center max-w-7xl w-full m-auto h-2 px-5">
-            <div className="w-full sm:block hidden">
-              <a href="/" className="text-3xl">
-                blake.puls@outlook.com
+      <body className="min-h-screen antialiased">
+        <header className="sticky top-0 z-40 w-full border-b border-[color:var(--line)] bg-[#09070d]/82 backdrop-blur-xl">
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <Link
+              href="/"
+              className="group inline-flex items-center gap-2 text-sm font-semibold tracking-wide"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#8423d9] shadow-[0_0_18px_rgba(183,119,255,0.9)]" />
+              Blake Puls
+            </Link>
+            <nav
+              aria-label="Primary navigation"
+              className="flex items-center gap-2 sm:gap-4"
+            >
+              <a className="nav-link hidden sm:inline-flex" href="#work">
+                Work
               </a>
-            </div>
-            <nav className="flex items-center w-full justify-end gap-3 ">
+              <a className="nav-link hidden sm:inline-flex" href="#security">
+                Security
+              </a>
+              <a className="nav-link hidden sm:inline-flex" href="#contact">
+                Contact
+              </a>
               <a
                 href="https://www.linkedin.com/in/blake-puls-752a37272/"
                 target="_blank"
+                rel="noreferrer"
+                aria-label="Blake Puls on LinkedIn"
+                className="icon-link"
               >
-                <div className="flex items-center gap-1 transition-colors hover:text-primary-500">
-                  <AiFillLinkedin className="text-4xl" />
-                </div>
+                <AiFillLinkedin />
               </a>
-              <a href="https://github.com/blakepuls" target="_blank">
-                <div className="flex items-center gap-1 transition-colors hover:text-primary-500">
-                  <AiFillGithub className="text-4xl" />
-                </div>
+              <a
+                href="https://github.com/blakepuls"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Blake Puls on GitHub"
+                className="icon-link"
+              >
+                <AiFillGithub />
               </a>
             </nav>
           </div>
         </header>
-
-        <div className="w-full m-auto flex flex-col items-center mt-10 500 flex-1">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );

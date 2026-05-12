@@ -15,20 +15,22 @@ techUsed:
   - tailwindcss
 year: "2023"
 ---
-Axishop is a SaaS application with a frontend for customers, and a backend Discord bot. The bot adds an economy and shop system that links to game servers like Minecraft, CS:GO, any many others, allowing for in game purchases through Discord. This bot has taken nearly 18,000 lines of code to create, supported by detailed documentation using Docusaurus. Axishop is nearly complete and combines a variety of technologies and strategies to operate efficiently.
+Axishop is a SaaS project built around a Discord bot for game communities. It connects Discord to game servers like Minecraft and CS:GO so communities can run an economy, manage a shop, and handle in-game purchases from one place.
+
+The project includes a customer-facing frontend, the bot, an API, shared packages, deployment tooling, and documentation. I treated it as a full product instead of a single bot command file, which meant spending time on the boring parts too: configuration, database design, deployment, caching, and maintenance.
 ## Monorepo Design
-Axishop is structured as a monorepo, containing distinct packages for the bot, API, frontend, docs, and a shared library. This setup simplifies managing the project's various components under a unified codebase.
+Axishop is structured as a monorepo with separate packages for the bot, API, frontend, docs, and shared library. Keeping those pieces together made it easier to work across the product without duplicating types or drifting between services.
 ## Backend Deployment
 The bot and internal API are hosted on a DigitalOcean droplet, while the frontend is deployed on Vercel.
 ## CI/CD
-CircleCI manages the backend's build and deployment processes, ensuring updates are seamlessly pushed to the DigitalOcean droplet.
+CircleCI handles backend builds and deployment to the DigitalOcean droplet.
 ## Database and ORM
-Postgres serves as the primary database, with Prisma as the ORM, which simplifies database schema management and operations.
+Postgres is the primary database, with Prisma handling schema management and application queries.
 ## Caching
-Redis is used for caching to enhance performance and speed up response times by storing frequently accessed data in memory.
+Redis is used for caching frequently accessed data and keeping bot interactions responsive.
 ## Dockerized for Easy Deployment
-The whole project is dockerized using Docker and docker-compose, allowing for straightforward and consistent setup and deployment across all stages of the development lifecycle.
+The backend stack runs with Docker and docker-compose so local setup and server deployment stay consistent.
 ## Frontend
-A website for customers to purchase the service through Stripe API, as well as a dashboard to configure the bot to fit their desires. Created in Next.js (react) with TailwindCSS for a modern style.
+A Next.js frontend gives customers a place to purchase through Stripe and configure the bot from a dashboard.
 ## Documentation
-The entire project is documented with Docusaurus, helping keep the project details clear and well-organized.
+The project is documented with Docusaurus so setup, configuration, and product behavior are easier to maintain over time.

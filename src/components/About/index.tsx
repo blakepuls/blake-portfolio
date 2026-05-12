@@ -1,11 +1,7 @@
-import Image from "next/image";
-
-interface AboutProps {}
-
-export default function About({}: AboutProps) {
+export default function About() {
   return (
-    <div className="">
-      <p className="text-2xl text-neutral-200">
+    <div className="max-w-3xl">
+      <p className="text-lg leading-8 text-[#b7abc9]">
         I'm a self-driven enthusiast with a passion for IT and programming. For
         the past 6 years, I've been learning and working with various
         technologies as a freelancer and hobbyist. I'm not afraid of challenges

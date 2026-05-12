@@ -11,12 +11,12 @@ techUsed:
   - tailwindcss
 year: "2023"
 ---
-MyMediaList is a comprehensive multimedia tracking platform developed for enthusiasts who wish to easily track and rank their favorite TV shows, movies, anime, and books. It provides users with the ability to add series to their watchlist, categorize them as `watching`, `watchlist`, or `dropped`, and rank them upon completion using a detailed rating system. The platform also fosters community interaction through social features that allow users to share profiles and engage in discussions about their favorite series.
+MyMediaList is a media tracker for TV, movies, anime, and books. Users can keep a watchlist, mark titles as `watching`, `watchlist`, or `dropped`, and rank finished media with a more detailed rating system than a simple star score.
 ## Multimedia Tracking
-Users can manage their media consumption by adding titles to their watchlists, marking them as watching, completed, or dropped, and categorizing them accordingly.
+Users can add titles, organize their lists, and move items between statuses as they watch or read.
 ## User Authentication
-MyMediaList supports user authentication, enabling login and signup via OAuth providers like Google, ensuring a secure and seamless user experience.
+Authentication supports OAuth providers like Google.
 ## Rich Metadata Querying
-Through integration with various APIs, MyMediaList fetches rich metadata for the different media, allowing users to access detailed information and ratings.
+The app pulls metadata from external APIs so titles have useful details, images, and ratings attached.
 ## Dynamic User Interface
-Utilizing `Next.js` and `Tailwind CSS`, the platform offers a responsive and aesthetically pleasing user interface. It includes a drag-and-drop system that enhances the interactivity when ranking items.
+The frontend is built with Next.js and Tailwind CSS. Ranking uses drag-and-drop so ordering a list feels natural instead of form-heavy.

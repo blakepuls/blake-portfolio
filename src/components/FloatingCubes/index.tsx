@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, type ReactElement } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 // import { EffectComposer } from "./three"
@@ -9,7 +10,7 @@ import Cube from "./cube";
 interface Cube {
   position: THREE.Vector3;
   scale: number;
-  component: JSX.Element;
+  component: ReactElement;
 }
 
 interface FloatingCubesConfig {
@@ -18,6 +19,9 @@ interface FloatingCubesConfig {
   color: string;
   amount: number;
   range: number;
+  xRange?: number;
+  yRange?: number;
+  zRange?: [number, number];
   minScale: number;
   maxScale: number;
 }
@@ -40,6 +44,10 @@ function isValidPosition(position: THREE.Vector3, cubes: Cube[]): boolean {
   });
 }
 
+function randomBetween(min: number, max: number) {
+  return Math.random() * (max - min) + min;
+}
+
 export default function FloatingCubes(props: {
   config?: Partial<FloatingCubesConfig>;
   camera?: number[];
@@ -47,39 +55,58 @@ export default function FloatingCubes(props: {
   background?: string;
 }) {
   const config = { ...DefaultConfig, ...props.config };
-  const cubes: Cube[] = [];
+  const cubes = useMemo(() => {
+    const generatedCubes: Cube[] = [];
+    const xRange = config.xRange ?? config.range;
+    const yRange = config.yRange ?? config.range;
+    const zRange = config.zRange ?? [-config.range, config.range];
 
-  for (let i = 0; i < config.amount; i++) {
-    let scale =
-      Math.random() * (config.maxScale - config.minScale) + config.minScale;
-    let position = new THREE.Vector3(
-      Math.random() * (config.range - -config.range) + -config.range,
-      Math.random() * (config.range - -config.range) + -config.range,
-      Math.random() * (config.range - -config.range) + -config.range
-    );
+    for (let i = 0; i < config.amount; i++) {
+      const scale =
+        Math.random() * (config.maxScale - config.minScale) + config.minScale;
+      const position = new THREE.Vector3(
+        randomBetween(-xRange, xRange),
+        randomBetween(-yRange, yRange),
+        randomBetween(zRange[0], zRange[1])
+      );
 
-    if (isValidPosition(position, cubes)) {
-      cubes.push({
-        position: position,
-        scale: scale,
-        component: (
-          <Cube
-            key={i}
-            config={{
-              position: position,
-              scale: scale,
-              reverse: cubes.length % 2 == 0 ? true : false,
-              rotation:
-                Math.random() * (0.0025 - -0.0025) + -0.0025 * config.rotation,
-              range: config.range,
-              color: config.color,
-              speed: config.speed,
-            }}
-          />
-        ),
-      });
+      if (isValidPosition(position, generatedCubes)) {
+        generatedCubes.push({
+          position: position,
+          scale: scale,
+          component: (
+            <Cube
+              key={i}
+              config={{
+                position: position,
+                scale: scale,
+                reverse: generatedCubes.length % 2 == 0 ? true : false,
+                rotation:
+                  Math.random() * (0.0025 - -0.0025) +
+                  -0.0025 * config.rotation,
+                range: config.range,
+                color: config.color,
+                speed: config.speed,
+              }}
+            />
+          ),
+        });
+      }
     }
-  }
+
+    return generatedCubes;
+  }, [
+    config.amount,
+    config.color,
+    config.maxScale,
+    config.minScale,
+    config.range,
+    config.rotation,
+    config.speed,
+    config.xRange,
+    config.yRange,
+    config.zRange,
+  ]);
 
   return (
     <Canvas color={props.background || "transparent"}>

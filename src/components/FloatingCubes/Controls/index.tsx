@@ -9,8 +9,9 @@ export default function Controls(props: {
   config: any;
   onChange: (config: any) => void;
 }) {
+  const { className, config, onChange } = props;
   const [open, setOpen] = useState(false);
-  const [amount, setAmount] = useState(props.config.amount);
+  const [amount, setAmount] = useState(config.amount);
   const [range, setRange] = useState(25);
   const [minScale, setMinScale] = useState(1);
   const [maxScale, setMaxScale] = useState(2);
@@ -22,7 +23,7 @@ export default function Controls(props: {
   }
 
   useEffect(() => {
-    props.onChange({
+    onChange({
       amount,
       range,
       minScale,
@@ -30,10 +31,10 @@ export default function Controls(props: {
       speed,
       rotation,
     });
-  }, [amount, range, minScale, maxScale, speed, rotation]);
+  }, [amount, range, minScale, maxScale, onChange, speed, rotation]);
 
   return (
-    <div className={`${style.container} ${props.className}`}>
+    <div className={`${style.container} ${className}`}>
       <div className={style.header} onClick={toggleMenu}>
         <Canvas color="#FFF" className={style.canvas}>
           <ambientLight />

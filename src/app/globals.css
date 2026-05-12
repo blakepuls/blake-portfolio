@@ -3,9 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: dark;
+  --page: #09070d;
+  --panel: #121018;
+  --panel-soft: #181321;
+  --line: rgba(170, 135, 247, 0.18);
+  --line-strong: rgba(170, 135, 247, 0.28);
+  --text: #f4f0ff;
+  --muted: #b7abc9;
+  --dim: #81758f;
+  --primary: #8423d9;
+  --primary-soft: rgba(132, 35, 217, 0.22);
+  --primary-bright: #b777ff;
 }
 
 .animate-grow {
@@ -35,8 +44,52 @@
   }
 }
 
+@keyframes spotlight-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tray-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grid-return {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes project-card-return {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .markdown a {
-  @apply text-primary-500;
+  @apply text-[#b777ff] underline underline-offset-4;
 }
 
 /* .markdown code {
@@ -44,19 +97,19 @@
 } */
 
 .markdown a:hover {
-  @apply text-primary-600;
+  @apply text-[#d8b6ff];
 }
 
 .markdown h1 {
-  @apply text-3xl font-bold my-4;
+  @apply my-4 text-3xl font-bold text-[#f4f0ff];
 }
 
 .markdown h2 {
-  @apply text-2xl font-semibold my-3;
+  @apply my-3 text-2xl font-semibold text-[#f4f0ff];
 }
 
 .markdown h3 {
-  @apply text-xl font-medium my-2;
+  @apply my-2 text-xl font-medium text-[#f4f0ff];
 }
 
 .markdown img {
@@ -64,62 +117,98 @@
 }
 
 .markdown p {
-  @apply text-base my-1 text-gray-400;
+  @apply my-2 text-base leading-7 text-[#c9bed8];
 }
 
 .markdown ul,
 .markdown ol {
-  @apply list-disc pl-5 text-gray-400;
+  @apply list-disc pl-5 text-[#c9bed8];
 }
 
 .markdown li {
-  @apply my-1 text-gray-400;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+  @apply my-1 text-[#c9bed8];
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-gradient-to-r shadow-primary-sm from-primary-900 rounded-md to-primary-500 text-white py-2 px-4 flex items-center gap-2;
-    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 hover:translate-y-0.5 transition hover:shadow-primary-sm;
-    @apply active:translate-y-1 active:shadow-none;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md bg-[#8423d9] px-4 py-2 text-sm font-semibold text-white shadow-[0_18px_40px_-22px_rgba(183,119,255,0.9)] transition hover:bg-[#9b42eb] focus:outline-none focus:ring-2 focus:ring-[#b777ff] focus:ring-offset-2 focus:ring-offset-[#09070d];
   }
 
   .btn-secondary {
-    @apply bg-gradient-to-r shadow-md from-bg-800 rounded-md to-bg-700 text-white py-2 px-4 flex items-center gap-2;
-    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 hover:translate-y-0.5 transition hover:shadow-sm;
-    @apply active:translate-y-1 active:shadow-none;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md border border-[#2b203a] bg-[#181321] px-4 py-2 text-sm font-semibold text-[#f4f0ff] transition hover:border-[#5e3d86] hover:bg-[#211130] focus:outline-none focus:ring-2 focus:ring-[#b777ff] focus:ring-offset-2 focus:ring-offset-[#09070d];
   }
 
-  .shadow-primary {
-    box-shadow: 0 20px 30px -5px rgba(84, 61, 255, 0.5),
-      0 10px 10px -5px rgba(84, 61, 255, 0.1);
+  .nav-link {
+    @apply rounded-md px-2 py-1 text-sm font-medium text-[#b7abc9] transition hover:bg-[#211130] hover:text-[#f4f0ff];
   }
 
-  .shadow-primary-md {
-    box-shadow: 0 17.5px 17.5px -5px rgba(84, 61, 255, 0.5),
-      0 5px 5px -5px rgba(84, 61, 255, 0.1);
+  .icon-link {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md text-2xl text-[#f4f0ff] transition hover:bg-[#211130] hover:text-[#d8b6ff];
   }
 
-  .shadow-primary-sm {
-    box-shadow: 0 15px 20px -5px rgba(84, 61, 255, 0.5),
-      0 5px 5px -5px rgba(84, 61, 255, 0.1);
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8;
+  }
+
+  .section-band {
+    border-top: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(18, 16, 24, 0.78), rgba(9, 7, 13, 0.94)),
+      radial-gradient(circle at 12% 0%, rgba(132, 35, 217, 0.13), transparent 28rem);
+  }
+
+  .section-band-muted {
+    border-top: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(16, 11, 24, 0.96), rgba(13, 10, 18, 0.96)),
+      radial-gradient(circle at 88% 18%, rgba(132, 35, 217, 0.12), transparent 30rem);
+  }
+
+  .section-heading {
+    @apply mb-7 max-w-3xl;
+  }
+
+  .section-heading h2 {
+    @apply text-3xl font-bold text-[#f4f0ff] sm:text-4xl;
+  }
+
+  .section-heading p {
+    @apply mt-3 text-base leading-7 text-[#b7abc9];
+  }
+
+  .surface-panel {
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(24, 19, 33, 0.78), rgba(18, 16, 24, 0.96));
+    box-shadow: 0 24px 80px -64px rgba(132, 35, 217, 0.9);
+  }
+
+  .project-date-badge {
+    @apply inline-flex items-center rounded-md bg-[#8423d9] px-3 py-1.5 text-sm font-black leading-none text-white sm:text-base;
+    box-shadow:
+      0 0 0 1px rgba(9, 7, 13, 0.72),
+      0 0 28px -8px rgba(132, 35, 217, 1),
+      0 14px 28px -18px rgba(0, 0, 0, 0.95);
+    text-shadow: 0 1px 8px rgba(9, 7, 13, 0.72);
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.22em] text-[#b777ff];
   }
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(132, 35, 217, 0.3), transparent 28rem),
+    radial-gradient(circle at 84% 18%, rgba(91, 53, 172, 0.2), transparent 24rem),
+    var(--page);
+  color: var(--text);
 }
 
 * {
   scrollbar-width: auto;
-  scrollbar-color: transparent;
+  scrollbar-color: #8423d9 transparent;
 }
 
 /* Chrome, Edge, and Safari */
@@ -132,7 +221,6 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #621aa1;
+  background-color: #8423d9;
   border-radius: 10px;
-  /* border: 3px solid #ffffff; */
 }

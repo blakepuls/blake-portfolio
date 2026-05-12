@@ -14,8 +14,12 @@ const Modal: React.FC<Props> = ({ children, isOpen, onClose }) => {
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    isOpen && (document.body.style.overflow = "hidden");
-    !isOpen && (document.body.style.overflow = "unset");
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+      return;
+    }
+
+    document.body.style.overflow = "unset";
   }, [isOpen]);
 
   useEffect(() => {
@@ -48,18 +52,18 @@ const Modal: React.FC<Props> = ({ children, isOpen, onClose }) => {
   return (
     <ReactModal
       className="outline-none"
-      overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center outline-none transition-opacity"
+      overlayClassName="fixed inset-0 bg-black/55 flex items-center justify-center outline-none transition-opacity z-50 p-4"
       ariaHideApp={false}
-      shouldCloseOnOverlayClick={false} // Prevent closing on overlay click
+      shouldCloseOnOverlayClick={false}
       isOpen={isOpen}
     >
       {(showModal || isClosing) && (
         <div
-          className="fixed inset-0 bg-opacity-50 flex items-center justify-center outline-none z-10 w-full h-full"
+          className="fixed inset-0 flex h-full w-full items-center justify-center outline-none"
           onClick={handleOverlayClick}
         >
           <section
-            className={`bg-bg-800 rounded-md ${
+            className={`rounded-md ${
               isClosing
                 ? "animate-shrink transition-transform duration-300"
                 : "animate-grow transition-transform duration-300"

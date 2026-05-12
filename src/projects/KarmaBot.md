@@ -10,16 +10,16 @@ techUsed:
   - MySQL
 year: "2021"
 ---
-Karma Bot is a multifaceted Discord bot developed for the [Karma Gaming](https://karma-gaming.net/) community, a gaming server of over **8,000 players**. It serves to enhance user engagement across various gaming servers and boasts a wide array of functionalities:
+Karma Bot was built for the [Karma Gaming](https://karma-gaming.net/) community, a gaming network with over **8,000 players**. It tied Discord accounts to in-game accounts and handled the day-to-day tools the community needed in one place.
 ## User Verification
-Karma Bot is equipped to link a user's Discord account with their in-game accounts through a Captcha protected website, enabling a seamless integration and data tracking across platforms.
+Users could link their Discord account to their in-game accounts through a captcha-protected website.
 ## Ticket System
-Users can create support tickets directly from Discord. These tickets are then accessible via a web interface, enhancing the customer service experience within the community.
+Players could open support tickets from Discord, and staff could manage them from a web interface.
 ## Moderation System
-The bot incorporates message logging and a robust moderation system, facilitating community management with a warning system and various moderation commands.
+The bot handled message logging, warnings, and moderation commands for staff.
 ## Donation Processing
-Karma Bot can handle donations, deliver in-game perks to the linked accounts, and send appreciation messages, fostering a supportive community environment.
+Donation events could deliver perks to linked in-game accounts and send confirmation messages back through Discord.
 ## Log Parsing and Uploading
-This feature is dedicated to extracting data from game server logs on CS:GO and uploading this to a database for further storage and review.
+The bot parsed CS:GO server logs and uploaded useful events to the database for review.
 ## Economy System
-Mirroring similar functionality to my other project Axishop, Karma Bot introduces an engaging gaming system where users can earn virtual money through games. The earned currency can be used to purchase items from an integrated shop, further enhancing user engagement and interaction.
+Players could earn virtual currency through community games and spend it in an integrated shop.

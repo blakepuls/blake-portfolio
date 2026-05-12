@@ -1,5 +1,4 @@
 import Image from "next/image";
-import fs from "fs";
 
 interface TechnologyProps {
   name: string;
