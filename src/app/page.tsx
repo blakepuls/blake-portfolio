@@ -29,7 +29,7 @@ async function getSortedProjectsData(): Promise<ProjectData[]> {
         description: matterResult.content,
         order,
       } as ProjectData;
-    })
+    }),
   );
 
   // Sort by year, if it's "Current" then it's at the top, then by order. So current - 2024 - 2023 - 2022 - 2021
@@ -65,7 +65,7 @@ async function getSortedHTBData(): Promise<HTBData[]> {
         writeup: matterResult.data.active ? undefined : matterResult.content,
         ...matterResult.data,
       } as HTBData;
-    })
+    }),
   );
 
   // Sort by non active, then by difficulty
@@ -114,12 +114,12 @@ export default async function Home() {
       <Intro />
 
       <section id="work" className="section-band">
-        <div className="section-shell pt-12 sm:pt-16">
+        <div className="pt-12 sm:pt-16 section-shell">
           <div className="section-heading">
             <h2>Projects</h2>
             <p>
-              Selected builds across web apps, community tools, infrastructure,
-              and automation.
+              Selected projects that I've worked on, showcasing my range of
+              skills
             </p>
           </div>
 
@@ -127,13 +127,13 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="security" className="section-band-muted text-white">
+      <section id="security" className="text-white section-band-muted">
         <div className="section-shell">
           <div className="section-heading">
             <h2>HackTheBox</h2>
             <p>
-              Retired machine notes from security practice, kept public when the
-              path is worth documenting.
+              A collection of writeups for HTB, a platform for practicing
+              penetration testing and cybersecurity skills
             </p>
           </div>
           <HTBShowcase writeups={writeups} />
@@ -142,16 +142,16 @@ export default async function Home() {
 
       <section id="contact" className="section-band">
         <div className="section-shell">
-          <div className="surface-panel grid gap-6 rounded-md p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="section-heading mb-0">
+          <div className="lg:items-center gap-6 grid lg:grid-cols-[1fr_auto] p-6 sm:p-8 rounded-md surface-panel">
+            <div className="mb-0 section-heading">
               <h2>Contact</h2>
               <p className="max-w-2xl">
-                If one of these projects is close to what you need, or you want
-                to hear how I approach the work, reach out.
+                If you want to learn more about me or my workflow feel free to
+                reach out
               </p>
             </div>
             <a
-              className="btn-primary w-full sm:w-auto"
+              className="w-full sm:w-auto btn-primary"
               href="mailto:blake.puls@outlook.com"
             >
               blake.puls@outlook.com

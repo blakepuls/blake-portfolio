@@ -23,7 +23,7 @@ teamcity
 
 TeamCity is a CI/CD Tool made by JetBrains. It's running version `2023.05.3 (build 129390)`. It's weak to `CVE-2023-42793`
 
-Here's a POC we can use: https://github.com/H454NSec/CVE-2023-42793
+Here's a POC we can use: [https://github.com/H454NSec/CVE-2023-42793](https://github.com/H454NSec/CVE-2023-42793)
 
 We now have a login for the panel:
 ```shell
@@ -37,7 +37,7 @@ While digging around I found a backup section under administration, once you cre
 
 We find these hashes under `users`.
 
-```
+```csv
 ID, USERNAME, PASSWORD, NAME, EMAIL, LAST_LOGIN_TIMESTAMP, ALGORITHM
 1, admin, $2a$07$neV5T/BlEDiMQUs.gM1p4uYl8xl8kvNUo4/8Aja2sAWHAQLWqufye, John, john@runner.htb, 1714991978354, BCRYPT
 2, matthew, $2a$07$q.m8WQP8niXODv55lJVovOmxGtg6K/YPHbD48/JQsdGLulmeVo.Em, Matthew, matthew@runner.htb, 1709150421438, BCRYPT
@@ -120,7 +120,8 @@ runner
 It's running Portainer, a docker management tool.
 
 # Portainer
-Simple enough, login with matthew's credentials cracked earlier: http://portainer-administration.runner.htb/#!/auth
+
+Simple enough, login with matthew's credentials cracked earlier: [http://portainer-administration.runner.htb/#!/auth](http://portainer-administration.runner.htb/#!/auth)
 
 ```
 Username: matthew

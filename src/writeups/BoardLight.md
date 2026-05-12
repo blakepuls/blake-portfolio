@@ -26,7 +26,7 @@ PORT   STATE SERVICE REASON  VERSION
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
-If we go and visit http://boardlight.htb, perform some basic enumeration we eventually find at the bottom: `© 2020 All Rights Reserved By Board.htb`.
+If we go and visit [http://boardlight.htb](http://boardlight.htb), perform some basic enumeration we eventually find at the bottom: `© 2020 All Rights Reserved By Board.htb`.
 
 We can add this domain to our `/etc/hosts` and start doing more enumeration. If we run a vHost fuzz we can find a subdomain:
 ```bash
@@ -36,7 +36,7 @@ crm                     [Status: 200, Size: 6360, Words: 397, Lines: 150, Durati
 cig-bin                 [Status: 200, Size: 0, Words: 1, Lines: 1, Duration: 57ms]
 ```
 
-http://crm.board.htb brings us to a login panel for something called `Dolibarr v17.0.0`. The credentials are simply `admin` `admin`.
+[http://crm.board.htb](http://crm.board.htb) brings us to a login panel for something called `Dolibarr v17.0.0`. The credentials are simply `admin` `admin`.
 
 Theres not many things to interact with, but getting an RCE is pretty straight forward.
 
@@ -87,7 +87,7 @@ $ grep -i "light" ./linpeas.out
 type=EXECVE msg=audit(1716882284.112:387890): argc=3 a0="ls" a1="-lahtr" a2="/usr/lib/x86_64-linux-gnu/enlightenment/utils/enlightenment_ckpasswd"
 ```
 
-If you look up "enlightenment" you'll find CVE-2022-37706 with a POC available: https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit
+If you look up "enlightenment" you'll find CVE-2022-37706 with a POC available: [https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit](https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit)
 
 With this we can escalate our privlidges
 ```bash

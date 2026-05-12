@@ -25,7 +25,9 @@ interface ProjectProps {
 
 export function Project({ project, onOpen }: ProjectProps) {
   const [showPrivate, setShowPrivate] = useState(false);
-  const hasThumbnail = Boolean(project.thumbnail && project.thumbnail !== "N/A");
+  const hasThumbnail = Boolean(
+    project.thumbnail && project.thumbnail !== "N/A",
+  );
 
   function repoClick(event: React.MouseEvent<HTMLButtonElement>, url: string) {
     event.stopPropagation();
@@ -41,14 +43,18 @@ export function Project({ project, onOpen }: ProjectProps) {
 
   function ellipsisText(text: string, wordCount: number) {
     return (
-      text.replace(/\s+/g, " ").trim().split(" ").slice(0, wordCount).join(" ") +
-      "..."
+      text
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(" ")
+        .slice(0, wordCount)
+        .join(" ") + "..."
     );
   }
 
   return (
     <article
-      className="surface-panel group flex min-h-full cursor-pointer flex-col overflow-hidden rounded-md transition hover:-translate-y-1 hover:border-[color:var(--line-strong)] hover:bg-[#171121]"
+      className="group flex flex-col hover:bg-[#171121] hover:border-[color:var(--line-strong)] rounded-md min-h-full overflow-hidden transition hover:-translate-y-1 cursor-pointer surface-panel"
       role="button"
       tabIndex={0}
       onClick={onOpen}
@@ -60,34 +66,34 @@ export function Project({ project, onOpen }: ProjectProps) {
       }}
       aria-label={`Open ${project.title} project notes`}
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-[#1d1428]">
+      <div className="relative bg-[#1d1428] aspect-[16/9] overflow-hidden">
         {hasThumbnail ? (
           <Image
             src={project.thumbnail}
             alt={`${project.title} screenshot`}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="object-cover group-hover:scale-[1.03] transition duration-500"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[#100b18] p-8 text-center text-2xl font-black text-[#f4f0ff]">
+          <div className="flex justify-center items-center bg-[#100b18] p-8 h-full font-black text-[#f4f0ff] text-2xl text-center">
             {project.title}
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09070d]/54 via-transparent to-transparent opacity-75 transition group-hover:opacity-45" />
-        <div className="project-date-badge absolute left-4 top-4">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09070d]/54 via-transparent to-transparent opacity-75 group-hover:opacity-45 transition" />
+        <div className="top-4 left-4 absolute project-date-badge">
           {project.year}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col flex-1 gap-4 p-4 sm:p-5">
+        <div className="flex justify-between items-start gap-4">
           <div className="min-w-0">
-            <h3 className="text-2xl font-black leading-tight text-[#f4f0ff]">
+            <h3 className="font-black text-[#f4f0ff] text-2xl leading-tight">
               {project.title}
             </h3>
             {showPrivate && (
-              <p className="mt-1 text-sm font-semibold text-[#d8b6ff]">
+              <p className="mt-1 font-semibold text-[#d8b6ff] text-sm">
                 Source is private for this project.
               </p>
             )}
@@ -95,14 +101,14 @@ export function Project({ project, onOpen }: ProjectProps) {
           <button
             type="button"
             aria-label={`Open ${project.title} source`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[color:var(--line)] bg-[#181321] text-xl text-[#f4f0ff] transition hover:border-[color:var(--line-strong)] hover:bg-[#241532]"
+            className="inline-flex justify-center items-center bg-[#181321] hover:bg-[#241532] border border-[color:var(--line)] hover:border-[color:var(--line-strong)] rounded-md w-10 h-10 text-[#f4f0ff] text-xl transition shrink-0"
             onClick={(event) => repoClick(event, project.sourceCodeLink)}
           >
             {project.private ? <LuLock /> : <AiFillGithub />}
           </button>
         </div>
 
-        <p className="text-sm leading-6 text-[#b7abc9]">
+        <p className="text-[#b7abc9] text-sm leading-6">
           {ellipsisText(project.description, 34)}
         </p>
 
@@ -114,13 +120,13 @@ export function Project({ project, onOpen }: ProjectProps) {
 
         <button
           type="button"
-          className="mt-auto inline-flex w-full items-center justify-between rounded-md border border-[color:var(--line)] bg-[#1b1028] px-3 py-2 text-sm font-bold text-[#f4f0ff] transition hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#2a1240]"
+          className="inline-flex justify-between items-center bg-[#1b1028] hover:bg-[#2a1240] mt-auto px-3 py-2 border border-[color:var(--line)] hover:border-[color:var(--line-strong)] rounded-md w-full font-bold text-[#f4f0ff] text-sm transition hover:-translate-y-0.5"
           onClick={(event) => {
             event.stopPropagation();
             onOpen();
           }}
         >
-          Open project
+          Read more
           <LuArrowUpRight />
         </button>
       </div>
@@ -136,7 +142,9 @@ export function ProjectSpotlight({
   onBack: () => void;
 }) {
   const [showPrivate, setShowPrivate] = useState(false);
-  const hasThumbnail = Boolean(project.thumbnail && project.thumbnail !== "N/A");
+  const hasThumbnail = Boolean(
+    project.thumbnail && project.thumbnail !== "N/A",
+  );
 
   function openSource() {
     if (project.private) {
@@ -149,44 +157,34 @@ export function ProjectSpotlight({
   }
 
   return (
-    <section className="surface-panel animate-[spotlight-in_320ms_ease-out] overflow-hidden rounded-md text-[#f4f0ff]">
-      <div className="border-b border-[color:var(--line)] p-5 sm:p-7">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+    <section className="rounded-md overflow-hidden text-[#f4f0ff] animate-[spotlight-in_320ms_ease-out] surface-panel">
+      <div className="p-5 sm:p-7 border-[color:var(--line)] border-b">
+        <div className="flex lg:flex-row flex-col lg:justify-between lg:items-start gap-5">
           <div className="max-w-3xl">
-            <div className="project-date-badge mb-3">
-              {project.year}
-            </div>
-            <h3 className="text-4xl font-black leading-none sm:text-5xl">
+            <div className="mb-3 project-date-badge">{project.year}</div>
+            <h3 className="font-black text-4xl sm:text-5xl leading-none">
               {project.title}
             </h3>
             {showPrivate && (
-              <p className="mt-3 max-w-md rounded-md border border-[color:var(--line)] bg-[#09070d]/78 px-3 py-2 text-sm font-semibold text-[#d8b6ff]">
+              <p className="bg-[#09070d]/78 mt-3 px-3 py-2 border border-[color:var(--line)] rounded-md max-w-md font-semibold text-[#d8b6ff] text-sm">
                 Source is private for this project.
               </p>
             )}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={onBack}
-            >
+          <div className="flex sm:flex-row flex-col gap-3">
+            <button type="button" className="btn-secondary" onClick={onBack}>
               <LuArrowLeft />
               Back
             </button>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={openSource}
-            >
+            <button type="button" className="btn-primary" onClick={openSource}>
               {project.private ? "Private source" : "View source"}
               {project.private ? <LuLock /> : <AiFillGithub />}
             </button>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mt-5">
           {project.techUsed.map((tech) => (
             <Tech key={tech} tech={tech} />
           ))}
@@ -196,7 +194,7 @@ export function ProjectSpotlight({
       <div>
         <div className="min-w-0">
           <div className="relative bg-[#09070d]/60 p-4 sm:p-6">
-            <div className="relative mx-auto aspect-[16/9] max-h-[30rem] overflow-hidden rounded-md border border-[color:var(--line)] bg-[#0d0a12]">
+            <div className="relative bg-[#0d0a12] mx-auto border border-[color:var(--line)] rounded-md max-h-[30rem] aspect-[16/9] overflow-hidden">
               {hasThumbnail ? (
                 <Image
                   src={project.thumbnail}
@@ -206,14 +204,14 @@ export function ProjectSpotlight({
                   className="object-contain"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center p-8 text-center text-4xl font-black">
+                <div className="flex justify-center items-center p-8 h-full font-black text-4xl text-center">
                   {project.title}
                 </div>
               )}
             </div>
           </div>
 
-          <Markdown className="max-h-[44rem] rounded-none border-t border-[color:var(--line)] px-5 py-5 sm:px-7 lg:max-h-[48rem]">
+          <Markdown className="px-5 sm:px-7 py-5 border-[color:var(--line)] border-t rounded-none max-h-[44rem] lg:max-h-[48rem]">
             {project.description}
           </Markdown>
         </div>
@@ -241,7 +239,7 @@ export function Tech({ tech }: TechProps) {
   }
 
   return (
-    <div className="flex h-8 items-center justify-center gap-1 rounded-md border border-[color:var(--line)] bg-[#181321] px-2">
+    <div className="flex justify-center items-center gap-1 bg-[#181321] px-2 border border-[color:var(--line)] rounded-md h-8">
       {showImage && (
         <Image
           src={`/images/technology/${imgSrc}.svg`}
@@ -249,10 +247,10 @@ export function Tech({ tech }: TechProps) {
           width={20}
           height={20}
           onError={() => setShowImage(false)}
-          className="h-5 w-5 rounded-sm"
+          className="rounded-sm w-5 h-5"
         />
       )}
-      <span className="text-xs font-semibold text-[#c9bed8]">{tech}</span>
+      <span className="font-semibold text-[#c9bed8] text-xs">{tech}</span>
     </div>
   );
 }

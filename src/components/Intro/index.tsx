@@ -11,8 +11,8 @@ export default function Intro() {
   }
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden border-b border-[color:var(--line)]">
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-6svh] h-[62svh] opacity-30 [mask-image:linear-gradient(to_top,black_12%,rgba(0,0,0,0.82)_34%,rgba(0,0,0,0.42)_68%,transparent_100%)] sm:h-[64svh] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[52%] lg:opacity-100 lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.28)_14%,rgba(0,0,0,0.72)_34%,black_56%)]">
+    <section className="isolate relative border-[color:var(--line)] border-b min-h-[calc(100svh-4rem)] overflow-hidden">
+      <div className="lg:right-0 bottom-[-6svh] lg:left-auto absolute inset-x-0 lg:inset-y-0 opacity-30 lg:opacity-100 lg:w-[52%] h-[62svh] sm:h-[64svh] lg:h-auto pointer-events-none [mask-image:linear-gradient(to_top,black_12%,rgba(0,0,0,0.82)_34%,rgba(0,0,0,0.42)_68%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.28)_14%,rgba(0,0,0,0.72)_34%,black_56%)]">
         <FloatingCubes
           background="transparent"
           camera={[0, 0, 20]}
@@ -30,21 +30,22 @@ export default function Intro() {
           }}
         />
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#09070d] via-[#09070d]/70 to-transparent" />
+      <div className="bottom-0 absolute inset-x-0 bg-gradient-to-t from-[#09070d] via-[#09070d]/70 to-transparent h-64" />
 
-      <div className="section-shell relative grid min-h-[calc(100svh-4rem)] items-center gap-10 py-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative items-center gap-10 grid lg:grid-cols-[0.9fr_1.1fr] py-12 min-h-[calc(100svh-4rem)] section-shell">
         <div className="max-w-3xl">
           <p className="eyebrow">Blake Puls</p>
-          <h1 className="mt-5 text-5xl font-black leading-[0.95] tracking-normal text-[#f4f0ff] sm:text-7xl lg:text-8xl">
-            Software engineer. Builder. Still curious.
+          <h1 className="mt-5 font-black text-[#f4f0ff] text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-normal">
+            Software Engineer
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#c9bed8] sm:text-xl">
+          <p className="mt-6 max-w-2xl text-[#c9bed8] text-lg sm:text-xl leading-8">
             I started coding in 2018 and kept following the problems that made
-            me want to learn more. This is a portfolio: projects, writeups, and
-            systems from the years I have spent learning by building.
+            me want to learn more. This is my portfolio showcasing projects,
+            writeups, and systems from the years I have spent learning by
+            building.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="flex sm:flex-row flex-col gap-3 mt-8">
             <a
               href="https://docs.google.com/document/d/1qraTguTjcw2sCoa9v0ebkUv0iGFVW3HRQYVhmkbmNcQ/export?format=pdf"
               className="btn-primary"
@@ -59,19 +60,18 @@ export default function Intro() {
             </button>
           </div>
 
-          <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="gap-3 grid grid-cols-2 sm:grid-cols-4 mt-10 max-w-2xl">
             {[
               ["2018", "started coding"],
               ["2 yrs", "professional"],
               ["8k+", "players supported"],
-              ["Always", "building forward"],
             ].map(([value, label]) => (
               <div
-                className="rounded-md border border-[color:var(--line)] bg-[#09070d]/78 p-3 shadow-[0_16px_50px_-38px_rgba(132,35,217,0.9),inset_0_1px_0_rgba(183,119,255,0.08)] backdrop-blur-md"
+                className="bg-[#09070d]/78 shadow-[0_16px_50px_-38px_rgba(132,35,217,0.9),inset_0_1px_0_rgba(183,119,255,0.08)] backdrop-blur-md p-3 border border-[color:var(--line)] rounded-md"
                 key={label}
               >
-                <dt className="text-2xl font-black text-[#f4f0ff]">{value}</dt>
-                <dd className="text-xs font-semibold uppercase tracking-wide text-[#81758f]">
+                <dt className="font-black text-[#f4f0ff] text-2xl">{value}</dt>
+                <dd className="font-semibold text-[#81758f] text-xs uppercase tracking-wide">
                   {label}
                 </dd>
               </div>

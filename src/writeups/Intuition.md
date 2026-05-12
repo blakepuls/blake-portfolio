@@ -8,9 +8,9 @@ active: false
 
 # Web Enumeration
 
-Running wfuzz we can find more subdombains, go to http://dashboard.comprezzor.htb/
+Running wfuzz we can find more subdombains, go to [http://dashboard.comprezzor.htb/](http://dashboard.comprezzor.htb/)
 
-Navigating through the pages we easily find a report page: http://report.comprezzor.htb/report_bug
+Navigating through the pages we easily find a report page: [http://report.comprezzor.htb/report_bug](http://report.comprezzor.htb/report_bug)
 
 Payload, eval a decoded base64 string for multiline code
 
@@ -25,7 +25,7 @@ Set report priority to high, second cookie:
 
 # Report SSRF
 
-The generate report page is weak to SSRF: https://book.hacktricks.xyz/pentesting-web/ssrf-server-side-request-forgery
+The generate report page is weak to SSRF: [https://book.hacktricks.xyz/pentesting-web/ssrf-server-side-request-forgery](https://book.hacktricks.xyz/pentesting-web/ssrf-server-side-request-forgery)
 
 We can read files like so:
 

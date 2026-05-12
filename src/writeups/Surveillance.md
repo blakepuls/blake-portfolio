@@ -58,13 +58,13 @@ img                     [Status: 301, Size: 178, Words: 6, Lines: 8, Duration: 4
 admin                   [Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 325ms]
 ```
 
-## CraftCMS
+# CraftCMS
 
 Navigating to [http://surveillance.htb/](http://surveillance.htb/) brings us to a CraftCMS login page.
 
 ![](/images/htb/surveillance/craftCMSLogin.png)
 
-Quick Google on CraftCMS and you'll find `CVE-2023-41892`, an unauthenticated RCE: [https://blog.calif.io/p/craftcms-rce](https://blog.calif.io/p/craftcms-rce]
+Quick Google on CraftCMS and you'll find `CVE-2023-41892`, an unauthenticated RCE: [https://blog.calif.io/p/craftcms-rce](https://blog.calif.io/p/craftcms-rce)
 Here's a POC we can use, though the shell is pretty bad so I used it to make a new one: [https://gist.github.com/gmh5225/8fad5f02c2cf0334249614eb80cbf4ce](https://gist.github.com/gmh5225/8fad5f02c2cf0334249614eb80cbf4ce)
 
 ```bash
@@ -131,7 +131,7 @@ hashcat -m 1400 -a 0 '39ed84b22ddc63ab3725a1820aaa7f73a8f3f10d0848123562c9f35c67
 starcraft122490
 ```
 
-## User matthew
+# User matthew
 
 Now that we have Matthew's password we can finally ssh into the machine:
 ```bash

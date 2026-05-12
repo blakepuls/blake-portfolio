@@ -33,16 +33,12 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Upon going to [http://skyfall.htb/](http://skyfall.htb/) you'll find a link to try out the demo: [http://demo.skyfall.htb/](http://demo.skyfall.htb/)
 
-#
-
 It's a cloud file storage dashboard, theres a couple of things to interact with but we see this on the dashboard:
 
 ![](/images/htb/skyfall/dashboardHint.png)
 
 We can see that one of the tasks is assessing "Minio" storage security, MinIO is a storage bucket solution. Along with this theres also a "MinIO Metrics" page we can nav to.
 The page returns a 403, thought this was weird. After attempting common vulnerabilities on the main inputs, I went and researched into bypassing this 403.
-
-#
 
 After trying basic samples, we can move onto ffuf to fuzz common bypasses. After trying some wordlists, we can make a wordlist of out `/seclists/fuzzing/403/403.md`
 
@@ -55,15 +51,12 @@ $ ffuf -u http://demo.skyfall.htb/metricsFUZZ -request req -w /usr/share/wordlis
 
 # MinIO
 
-So now we can visit http://demo.skyfall.htb/metrics%0a, it lists off configuration details and some other MinIO nodes available.
+So now we can visit `http://demo.skyfall.htb/metrics%0a`, it lists off configuration details and some other MinIO nodes available.
 Most noteably a version number (`2023-03-13T19:46:17z`) and an api url: [http://prd23-s3-backend.skyfall.htb/minio/v2/metrics/cluster](http://prd23-s3-backend.skyfall.htb/minio/v2/metrics/cluster)
+
 ![](/images/htb/skyfall/minioMetrics.png)
 
-#
-
 With my original testing I visited the "URL Fetch" page, I wasn't able to get it to fetch any local files however we can use this input to interact with the MinIO nodes.. but there's no data leakage.
-
-#
 
 After reading the docs and looking online, we can find a `CVE-2023-28432` POC, if you post to `/minio/bootstrap/v1/verify` with empty data it'll respond with some credentials.
 
@@ -78,7 +71,7 @@ Content-Length: 0
 Content-Type: application/x-www-form-urlencoded
 ```
 
-```javascript
+```json
 {
   "MinioEnv": {
     "MINIO_ACCESS_KEY_FILE": "access_key",
