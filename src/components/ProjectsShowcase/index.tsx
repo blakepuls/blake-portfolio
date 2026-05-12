@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Project,
   ProjectData,
@@ -14,33 +14,66 @@ export default function ProjectsShowcase({
 }) {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const activeProject = projects.find((project) => project.id === activeProjectId);
+  const activePanelRef = useRef<HTMLDivElement>(null);
+  const activeTrayRef = useRef<HTMLDivElement>(null);
 
-  function scrollToProjects() {
+  const scrollToProjects = useCallback(() => {
     document.getElementById("projects-showcase")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
-  }
+  }, []);
 
-  function openProject(projectId: string) {
-    setActiveProjectId(projectId);
-    requestAnimationFrame(scrollToProjects);
-  }
+  const openProject = useCallback(
+    (projectId: string) => {
+      setActiveProjectId(projectId);
+      requestAnimationFrame(scrollToProjects);
+    },
+    [scrollToProjects]
+  );
 
-  function showGrid() {
+  const showGrid = useCallback(() => {
     setActiveProjectId(null);
     requestAnimationFrame(scrollToProjects);
-  }
+  }, [scrollToProjects]);
+
+  useEffect(() => {
+    if (!activeProject) return;
+
+    function handleOutsideClick(event: MouseEvent) {
+      const target = event.target as Node;
+
+      if (
+        activePanelRef.current?.contains(target) ||
+        activeTrayRef.current?.contains(target)
+      ) {
+        return;
+      }
+
+      showGrid();
+    }
+
+    document.addEventListener("click", handleOutsideClick);
+    return () => document.removeEventListener("click", handleOutsideClick);
+  }, [activeProject, showGrid]);
 
   if (activeProject) {
     return (
-      <div id="projects-showcase" className="scroll-mt-20 space-y-5">
-        <ProjectSpotlight
-          project={activeProject}
-          onBack={showGrid}
-        />
+      <div
+        id="projects-showcase"
+        className="scroll-mt-20 space-y-5"
+      >
+        <div ref={activePanelRef}>
+          <ProjectSpotlight
+            project={activeProject}
+            onBack={showGrid}
+          />
+        </div>
 
-        <div className="animate-[tray-in_260ms_ease-out]">
+        <div
+          ref={activeTrayRef}
+          className="animate-[tray-in_260ms_ease-out]"
+        >
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[#81758f]">
               Other projects

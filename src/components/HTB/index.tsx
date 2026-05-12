@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Modal from "@/components/Modal";
 import { useState } from "react";
 import Markdown from "../Markdown";
 import { FaLock, FaUnlock } from "react-icons/fa";
+import { LuArrowLeft } from "react-icons/lu";
 
 export type HTBData = {
   id: string;
@@ -16,22 +16,18 @@ export type HTBData = {
   active: boolean;
 };
 
-export function HTB({
-  name,
-  difficulty,
-  thumbnail,
-  os,
-  writeup,
-  active,
-}: HTBData) {
-  const [writeupModalOpen, setWriteupModalOpen] = useState(false);
+interface HTBProps extends HTBData {
+  onOpen?: () => void;
+}
+
+export function HTB({ name, difficulty, thumbnail, os, active, onOpen }: HTBProps) {
   const [showPrivate, setShowPrivate] = useState(false);
 
   if (!name) return null;
 
   function handleClick() {
     if (!active) {
-      setWriteupModalOpen(true);
+      onOpen?.();
       return;
     }
 
@@ -41,16 +37,6 @@ export function HTB({
 
   return (
     <article className="surface-panel relative overflow-hidden rounded-md text-white transition hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#211130]">
-      <WriteupModal
-        thumbnail={thumbnail}
-        name={name}
-        difficulty={difficulty}
-        os={os}
-        isOpen={writeupModalOpen}
-        writeup={writeup}
-        onClose={() => setWriteupModalOpen(false)}
-      />
-
       {showPrivate && (
         <div className="absolute inset-x-0 top-0 z-10 bg-[#8423d9] px-3 py-2 text-center text-sm font-bold text-white">
           Still active, notes stay private for now.
@@ -98,7 +84,7 @@ interface DifficultyProps {
   difficulty: "Easy" | "Medium" | "Hard" | "Insane" | string;
 }
 
-function Difficulty(props: DifficultyProps) {
+export function Difficulty(props: DifficultyProps) {
   let className = "font-semibold ";
   if (props.difficulty === "Easy") className += "text-[#77d28a]";
   if (props.difficulty === "Medium") className += "text-[#d8b6ff]";
@@ -107,40 +93,55 @@ function Difficulty(props: DifficultyProps) {
   return <span className={className}>{props.difficulty}</span>;
 }
 
-interface WriteupPasswordProps {
-  isOpen: boolean;
-  writeup: string;
-  thumbnail: string;
-  name: string;
-  difficulty: string;
-  os: string;
-  onClose: () => void;
-}
-
-function WriteupModal(props: WriteupPasswordProps) {
+export function HTBWriteupSpotlight({
+  writeup,
+  onBack,
+}: {
+  writeup: HTBData;
+  onBack: () => void;
+}) {
   return (
-    <Modal onClose={props.onClose} isOpen={props.isOpen}>
-      <section className="surface-panel max-h-[88svh] w-[min(92vw,72rem)] overflow-hidden rounded-md text-[#f4f0ff]">
-        <section className="flex items-center gap-4 border-b border-[color:var(--line)] p-4">
-          <Image
-            src={props.thumbnail}
-            alt={`${props.name} machine`}
-            width={72}
-            height={72}
-            className="h-16 w-16 rounded-md border border-[color:var(--line)] bg-[#09070d] object-contain p-2"
-          />
-          <div className="min-w-0">
-            <h1 className="truncate text-2xl font-black">{props.name}</h1>
-            <div className="mt-1 flex gap-5 text-sm text-[#b7abc9]">
-              <span>{props.os}</span>
-              <Difficulty difficulty={props.difficulty} />
+    <article className="surface-panel flex h-[calc(100svh-5.5rem)] animate-[spotlight-in_320ms_ease-out] flex-col overflow-hidden rounded-md text-[#f4f0ff]">
+      <header className="shrink-0 border-b border-[color:var(--line)] bg-[#09070d]/35 p-4 sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex min-w-0 items-center gap-4">
+            <Image
+              src={writeup.thumbnail}
+              alt={`${writeup.name} machine`}
+              width={92}
+              height={92}
+              className="h-16 w-16 shrink-0 rounded-md border border-[color:var(--line)] bg-[#09070d]/70 object-contain p-2 sm:h-20 sm:w-20"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#81758f]">
+                HackTheBox writeup
+              </p>
+              <h3 className="mt-2 truncate text-3xl font-black leading-none sm:text-5xl">
+                {writeup.name}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                <span className="rounded-md bg-[#181321] px-2.5 py-1 font-bold text-[#f4f0ff]">
+                  {writeup.os}
+                </span>
+                <span className="rounded-md bg-[#181321] px-2.5 py-1">
+                  <Difficulty difficulty={writeup.difficulty} />
+                </span>
+              </div>
             </div>
           </div>
-        </section>
-        <Markdown className="max-h-[72svh] p-4 sm:p-6">
-          {props.writeup}
+
+          <button type="button" className="btn-secondary" onClick={onBack}>
+            <LuArrowLeft />
+            All machines
+          </button>
+        </div>
+      </header>
+
+      <div className="min-h-0 flex-1">
+        <Markdown className="h-full min-h-0 rounded-none px-5 py-5 sm:px-7 lg:px-10">
+          {writeup.writeup}
         </Markdown>
-      </section>
-    </Modal>
+      </div>
+    </article>
   );
 }

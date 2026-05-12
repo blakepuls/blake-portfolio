@@ -3,8 +3,9 @@ import matter from "gray-matter";
 import path from "path";
 import fs from "fs";
 import Intro from "@/components/Intro";
-import { HTB, HTBData } from "@/components/HTB";
+import { HTBData } from "@/components/HTB";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
+import HTBShowcase from "@/components/HTBShowcase";
 
 async function getSortedProjectsData(): Promise<ProjectData[]> {
   const projectsDirectory = path.join(process.cwd(), "src/projects");
@@ -135,22 +136,7 @@ export default async function Home() {
               path is worth documenting.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {writeups.map((writeup) => {
-              return (
-                <HTB
-                  key={writeup.id}
-                  os={writeup.os}
-                  difficulty={writeup.difficulty}
-                  id={writeup.id}
-                  name={writeup.name}
-                  thumbnail={writeup.thumbnail}
-                  writeup={writeup.writeup}
-                  active={writeup.active}
-                />
-              );
-            })}
-          </div>
+          <HTBShowcase writeups={writeups} />
         </div>
       </section>
 

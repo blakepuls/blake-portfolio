@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls C:/Users/blake/htb-writeups/)",
+      "Read(//c/Users/blake/htb-writeups/**)"
+    ]
+  }
+}
