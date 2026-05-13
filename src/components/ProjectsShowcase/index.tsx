@@ -32,9 +32,11 @@ export default function ProjectsShowcase({
     [scrollToProjects]
   );
 
-  const showGrid = useCallback(() => {
+  const showGrid = useCallback((shouldScroll = true) => {
     setActiveProjectId(null);
-    requestAnimationFrame(scrollToProjects);
+    if (shouldScroll) {
+      requestAnimationFrame(scrollToProjects);
+    }
   }, [scrollToProjects]);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function ProjectsShowcase({
         return;
       }
 
-      showGrid();
+      showGrid(false);
     }
 
     document.addEventListener("click", handleOutsideClick);

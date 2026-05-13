@@ -31,9 +31,11 @@ export default function HTBShowcase({ writeups }: { writeups: HTBData[] }) {
     [scrollToShowcase]
   );
 
-  const showGrid = useCallback(() => {
+  const showGrid = useCallback((shouldScroll = true) => {
     setActiveWriteupId(null);
-    requestAnimationFrame(scrollToShowcase);
+    if (shouldScroll) {
+      requestAnimationFrame(scrollToShowcase);
+    }
   }, [scrollToShowcase]);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function HTBShowcase({ writeups }: { writeups: HTBData[] }) {
         return;
       }
 
-      showGrid();
+      showGrid(false);
     }
 
     document.addEventListener("click", handleOutsideClick);
