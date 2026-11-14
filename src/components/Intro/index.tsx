@@ -48,7 +48,7 @@ export default function Intro() {
 
           <div className="flex sm:flex-row flex-col gap-3 mt-8">
             <a
-              href="https://docs.google.com/document/d/1qraTguTjcw2sCoa9v0ebkUv0iGFVW3HRQYVhmkbmNcQ/export?format=pdf"
+              href="https://drive.google.com/uc?export=download&id=1RphyH19oXzo-pnnZ3TQUYtuQzTYg_hpq"
               className="btn-primary"
             >
               View resume
