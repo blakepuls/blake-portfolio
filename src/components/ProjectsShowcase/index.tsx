@@ -83,7 +83,7 @@ export default function ProjectsShowcase({
             <button
               type="button"
               className="text-sm font-bold text-[#d8b6ff] transition hover:text-[#f4f0ff]"
-              onClick={showGrid}
+              onClick={() => showGrid()}
             >
               Show grid
             </button>
