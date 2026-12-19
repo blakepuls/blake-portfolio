@@ -1,5 +1,6 @@
 ---
 title: LotusVPN
+summary: A freelance desktop app that put a custom interface on SoftEther VPN.
 thumbnail: /images/projects/lotusvpn.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: /blog/myproject

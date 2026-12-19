@@ -1,164 +1,99 @@
-import { ProjectData } from "@/components/Project";
-import matter from "gray-matter";
-import path from "path";
-import fs from "fs";
+import { HTBBoard } from "@/components/HTB";
 import Intro from "@/components/Intro";
-import { HTBData } from "@/components/HTB";
-import ProjectsShowcase from "@/components/ProjectsShowcase";
-import HTBShowcase from "@/components/HTBShowcase";
+import { FeaturedProject, ProjectPanel } from "@/components/Project";
+import { FEATURED } from "@/components/Project/mocks";
+import ProjectDetail from "@/components/ProjectDetail";
+import RevealGroup from "@/components/RevealGroup";
+import Showcase from "@/components/Showcase";
+import WriteupDetail from "@/components/WriteupDetail";
+import { getProjects, getPublishedWriteups, getWriteups } from "@/lib/content";
 
-async function getSortedProjectsData(): Promise<ProjectData[]> {
-  const projectsDirectory = path.join(process.cwd(), "src/projects");
-  const fileNames = fs.readdirSync(projectsDirectory);
-  const allProjectsData = await Promise.all(
-    fileNames.map(async (fileName) => {
-      const id = fileName.replace(/\.md$/, "");
-      const fullPath = path.join(projectsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-      const matterResult = matter(fileContents);
-      const order = matterResult.data.order ?? 999;
-
-      return {
-        id,
-        title: matterResult.data.title,
-        thumbnail: matterResult.data.thumbnail,
-        sourceCodeLink: matterResult.data.sourceCodeLink,
-        year: matterResult.data.year,
-        techUsed: matterResult.data.techUsed,
-        private: matterResult.data.private,
-        description: matterResult.content,
-        order,
-      } as ProjectData;
-    }),
-  );
-
-  // Sort by year, if it's "Current" then it's at the top, then by order. So current - 2024 - 2023 - 2022 - 2021
-  return allProjectsData.sort((a, b) => {
-    if (a.year === "Current" && b.year !== "Current") {
-      return -1;
-    } else if (a.year !== "Current" && b.year === "Current") {
-      return 1;
-    }
-
-    if (a.year < b.year) {
-      return 1;
-    } else if (a.year > b.year) {
-      return -1;
-    }
-
-    return a.order - b.order;
+export default function Home() {
+  const projects = getProjects();
+  const published = getPublishedWriteups();
+  const featured = FEATURED.flatMap(({ id, visual }) => {
+    const project = projects.find((item) => item.id === id);
+    return project ? [{ project, visual }] : [];
   });
-}
-
-async function getSortedHTBData(): Promise<HTBData[]> {
-  const projectsDirectory = path.join(process.cwd(), "src/writeups");
-  const fileNames = fs.readdirSync(projectsDirectory);
-  const allProjectsData = await Promise.all(
-    fileNames.map(async (fileName) => {
-      const id = fileName.replace(/\.md$/, "");
-      const fullPath = path.join(projectsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-      const matterResult = matter(fileContents);
-
-      return {
-        id,
-        writeup: matterResult.data.active ? undefined : matterResult.content,
-        ...matterResult.data,
-      } as HTBData;
-    }),
+  const others = projects.filter(
+    ({ id }) => !FEATURED.some((item) => item.id === id),
   );
-
-  // Sort by non active, then by difficulty
-  // Insane -> Hard -> Medium -> Easy
-  return allProjectsData.sort((a, b) => {
-    if (a.active && !b.active) {
-      return 1;
-    } else if (!a.active && b.active) {
-      return -1;
-    }
-
-    if (a.difficulty === "Insane" && b.difficulty !== "Insane") {
-      return -1;
-    } else if (a.difficulty !== "Insane" && b.difficulty === "Insane") {
-      return 1;
-    }
-
-    if (a.difficulty === "Hard" && b.difficulty !== "Hard") {
-      return -1;
-    } else if (a.difficulty !== "Hard" && b.difficulty === "Hard") {
-      return 1;
-    }
-
-    if (a.difficulty === "Medium" && b.difficulty !== "Medium") {
-      return -1;
-    } else if (a.difficulty !== "Medium" && b.difficulty === "Medium") {
-      return 1;
-    }
-
-    if (a.difficulty === "Easy" && b.difficulty !== "Easy") {
-      return -1;
-    } else if (a.difficulty !== "Easy" && b.difficulty === "Easy") {
-      return 1;
-    }
-
-    return 0;
-  });
-}
-
-export default async function Home() {
-  const posts = await getSortedProjectsData();
-  const writeups = await getSortedHTBData();
 
   return (
     <main className="w-full">
       <Intro />
 
-      <section id="work" className="section-band">
-        <div className="pt-12 sm:pt-16 section-shell">
-          <div className="section-heading">
+      <Showcase
+        id="work"
+        basePath="/projects"
+        details={Object.fromEntries(
+          projects.map((project) => [
+            project.id,
+            <ProjectDetail
+              key={project.id}
+              project={project}
+              projects={projects}
+            />,
+          ]),
+        )}
+      >
+        <div className="section-shell">
+          <div className="section-heading mb-11">
             <h2>Projects</h2>
-            <p>
-              Selected projects that I've worked on, showcasing my range of
-              skills
-            </p>
           </div>
 
-          <ProjectsShowcase projects={posts} />
-        </div>
-      </section>
+          <RevealGroup className="flex flex-col gap-10 sm:gap-12 lg:gap-14">
+            {featured.map(({ project, visual }, index) => (
+              <div
+                key={project.id}
+                className="reveal reveal-card border-[color:var(--line)] [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-10 sm:[&:not(:first-child)]:pt-12 lg:[&:not(:first-child)]:pt-14"
+              >
+                <FeaturedProject
+                  project={project}
+                  visual={visual}
+                  lead={index === 0}
+                />
+              </div>
+            ))}
+          </RevealGroup>
 
-      <section id="security" className="text-white section-band-muted">
+          <h3 className="mb-[18px] mt-14 text-[22px] font-extrabold lg:mt-[72px]">
+            More projects
+          </h3>
+          <RevealGroup>
+            <ProjectPanel projects={others} />
+          </RevealGroup>
+        </div>
+      </Showcase>
+
+      <Showcase
+        id="security"
+        basePath="/htb"
+        details={Object.fromEntries(
+          published.map((writeup) => [
+            writeup.id,
+            <WriteupDetail
+              key={writeup.id}
+              writeup={writeup}
+              published={published}
+            />,
+          ]),
+        )}
+      >
         <div className="section-shell">
-          <div className="section-heading">
+          <div className="section-heading mb-8">
             <h2>HackTheBox</h2>
             <p>
               A collection of writeups for HTB, a platform for practicing
               penetration testing and cybersecurity skills
             </p>
           </div>
-          <HTBShowcase writeups={writeups} />
-        </div>
-      </section>
 
-      <section id="contact" className="section-band">
-        <div className="section-shell">
-          <div className="lg:items-center gap-6 grid lg:grid-cols-[1fr_auto] p-6 sm:p-8 rounded-md surface-panel">
-            <div className="mb-0 section-heading">
-              <h2>Contact</h2>
-              <p className="max-w-2xl">
-                If you want to learn more about me or my workflow feel free to
-                reach out
-              </p>
-            </div>
-            <a
-              className="w-full sm:w-auto btn-primary"
-              href="mailto:blake.puls@outlook.com"
-            >
-              blake.puls@outlook.com
-            </a>
-          </div>
+          <RevealGroup>
+            <HTBBoard writeups={getWriteups()} />
+          </RevealGroup>
         </div>
-      </section>
+      </Showcase>
     </main>
   );
 }

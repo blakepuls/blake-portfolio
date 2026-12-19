@@ -1,5 +1,6 @@
 ---
 title: Axishop
+summary: A SaaS platform for game communities that runs on Discord. Players spend earned currency in a shop, and the items arrive on the game server.
 thumbnail: /images/projects/axishop.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: /blog/myproject
@@ -12,7 +13,7 @@ techUsed:
   - Postgres
   - Prisma
   - Redis
-  - tailwindcss
+  - Tailwind CSS
 year: "2023"
 ---
 

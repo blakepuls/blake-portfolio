@@ -1,5 +1,6 @@
 ---
 title: Portfolio
+summary: This site, with its three.js cubes and markdown-driven pages.
 thumbnail: /images/projects/portfolio.png
 sourceCodeLink: https://github.com/blakepuls/portfolio
 blogPostLink: /blog/myproject
@@ -8,7 +9,7 @@ techUsed:
   - TypeScript
   - React
   - Next.js
-  - tailwindcss
+  - Tailwind CSS
 year: "2023"
 ---
 

@@ -62,7 +62,7 @@ function Cube(props: CubeProps, ref: Ref<CubeHandle>) {
       onClick={props.onClick}
     >
       <boxGeometry args={[config.scale, config.scale, config.scale]} />
-      <meshBasicMaterial color={config.color} />
+      <meshLambertMaterial color={config.color} />
       <Edges threshold={15} scale={1.25} color={config.color} />
     </mesh>
   );

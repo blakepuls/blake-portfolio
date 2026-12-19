@@ -1,256 +1,148 @@
-"use client";
-
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { useState } from "react";
-import { AiFillGithub } from "react-icons/ai";
-import { LuArrowLeft, LuArrowUpRight, LuLock } from "react-icons/lu";
-import Markdown from "../Markdown";
+import Link from "next/link";
+import { LuArrowUpRight } from "react-icons/lu";
+import type { Project, Tech } from "@/lib/content";
+import CubeArt from "../CubeArt";
 
-export type ProjectData = {
-  id: string;
-  title: string;
-  thumbnail: string;
-  sourceCodeLink: string;
-  year: string;
-  techUsed: string[];
-  private: boolean;
-  description: string;
-  order: number;
-};
-
-interface ProjectProps {
-  project: ProjectData;
-  onOpen: () => void;
-}
-
-export function Project({ project, onOpen }: ProjectProps) {
-  const [showPrivate, setShowPrivate] = useState(false);
-  const hasThumbnail = Boolean(
-    project.thumbnail && project.thumbnail !== "N/A",
-  );
-
-  function repoClick(event: React.MouseEvent<HTMLButtonElement>, url: string) {
-    event.stopPropagation();
-
-    if (project.private) {
-      setShowPrivate(true);
-      setTimeout(() => setShowPrivate(false), 2400);
-      return;
-    }
-
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  function ellipsisText(text: string, wordCount: number) {
-    return (
-      text
-        .replace(/\s+/g, " ")
-        .trim()
-        .split(" ")
-        .slice(0, wordCount)
-        .join(" ") + "..."
-    );
-  }
-
+/**
+ * Text beside a large visual. The lead project is a size up from the rest.
+ * Small screens put the visual below the text.
+ */
+export function FeaturedProject({
+  project,
+  visual,
+  lead,
+}: {
+  project: Project;
+  visual: ReactNode;
+  lead?: boolean;
+}) {
   return (
-    <article
-      className="group flex min-h-full cursor-pointer flex-col overflow-hidden rounded-md transition duration-300 ease-out hover:-translate-y-1 hover:border-[color:var(--line-strong)] hover:bg-[#171121] surface-panel"
-      role="button"
-      tabIndex={0}
-      onClick={onOpen}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onOpen();
-        }
-      }}
-      aria-label={`Open ${project.title} project notes`}
-    >
-      <div className="relative bg-[#1d1428] aspect-[16/9] overflow-hidden">
-        {hasThumbnail ? (
-          <Image
-            src={project.thumbnail}
-            alt={`${project.title} screenshot`}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover group-hover:scale-[1.03] transition duration-500"
-          />
-        ) : (
-          <div className="flex justify-center items-center bg-[#100b18] p-8 h-full font-black text-[#f4f0ff] text-2xl text-center">
-            {project.title}
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09070d]/54 via-transparent to-transparent opacity-75 group-hover:opacity-45 transition" />
-        <div className="top-4 left-4 absolute project-date-badge">
-          {project.year}
-        </div>
-      </div>
-
-      <div className="flex flex-col flex-1 gap-4 p-4 sm:p-5">
-        <div className="flex justify-between items-start gap-4">
-          <div className="min-w-0">
-            <h3 className="font-black text-[#f4f0ff] text-2xl leading-tight">
-              {project.title}
-            </h3>
-            {showPrivate && (
-              <p className="mt-1 font-semibold text-[#d8b6ff] text-sm">
-                Source is private for this project.
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            aria-label={`Open ${project.title} source`}
-            className="inline-flex justify-center items-center bg-[#181321] hover:bg-[#241532] border border-[color:var(--line)] hover:border-[color:var(--line-strong)] rounded-md w-10 h-10 text-[#f4f0ff] text-xl transition shrink-0"
-            onClick={(event) => repoClick(event, project.sourceCodeLink)}
+    <article className="grid items-start gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+      <div className="flex flex-col items-start gap-[18px]">
+        <div className="flex flex-col gap-2.5">
+          {/* Pulled up by the space above the capitals, to meet the visual's top. */}
+          <h3
+            className={`font-black leading-[1.05] tracking-[-0.03em] lg:-mt-[0.2em] ${lead ? "text-5xl xl:text-[68px]" : "text-[38px] xl:text-5xl"}`}
           >
-            {project.private ? <LuLock /> : <AiFillGithub />}
-          </button>
+            {project.title}
+          </h3>
+          <p className="text-lg font-bold text-[color:var(--primary-bright)]">
+            {project.ongoing ? `Since ${project.year}` : project.year}
+          </p>
         </div>
-
-        <p className="text-[#b7abc9] text-sm leading-6">
-          {ellipsisText(project.description, 34)}
-        </p>
-
-        <div className="flex flex-wrap gap-2">
-          {project.techUsed.map((tech) => (
-            <Tech key={tech} tech={tech} />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="inline-flex justify-between items-center bg-[#1b1028] hover:bg-[#2a1240] mt-auto px-3 py-2 border border-[color:var(--line)] hover:border-[color:var(--line-strong)] rounded-md w-full font-bold text-[#f4f0ff] text-sm transition hover:-translate-y-0.5"
-          onClick={(event) => {
-            event.stopPropagation();
-            onOpen();
-          }}
+        <div
+          className={`flex flex-col gap-[18px] leading-[1.7] text-[color:var(--muted)] ${lead ? "text-lg" : "text-[17px]"}`}
         >
-          Read more
-          <LuArrowUpRight />
-        </button>
+          <p>{project.summary}</p>
+          {project.role && <p>{project.role}</p>}
+        </div>
+        <TechList tech={project.tech} />
+        <Link
+          href={`/projects/${project.id}`}
+          prefetch={false}
+          className="btn-primary"
+        >
+          Read about {project.title}
+          <span className="btn-icon">
+            <LuArrowUpRight aria-hidden="true" />
+          </span>
+        </Link>
       </div>
+      <div>{visual}</div>
     </article>
   );
 }
 
-export function ProjectSpotlight({
-  project,
-  onBack,
-}: {
-  project: ProjectData;
-  onBack: () => void;
-}) {
-  const [showPrivate, setShowPrivate] = useState(false);
-  const hasThumbnail = Boolean(
-    project.thumbnail && project.thumbnail !== "N/A",
-  );
-
-  function openSource() {
-    if (project.private) {
-      setShowPrivate(true);
-      setTimeout(() => setShowPrivate(false), 2400);
-      return;
-    }
-
-    window.open(project.sourceCodeLink, "_blank", "noopener,noreferrer");
-  }
-
+/**
+ * The smaller projects as photo-led cells in one glass panel: two large cells,
+ * then rows of three. Goes inside a RevealGroup.
+ */
+export function ProjectPanel({ projects }: { projects: Project[] }) {
   return (
-    <section className="rounded-md overflow-hidden text-[#f4f0ff] animate-[spotlight-in_320ms_ease-out] surface-panel">
-      <div className="p-5 sm:p-7 border-[color:var(--line)] border-b">
-        <div className="flex lg:flex-row flex-col lg:justify-between lg:items-start gap-5">
-          <div className="max-w-3xl">
-            <div className="mb-3 project-date-badge">{project.year}</div>
-            <h3 className="font-black text-4xl sm:text-5xl leading-none">
-              {project.title}
-            </h3>
-            {showPrivate && (
-              <p className="bg-[#09070d]/78 mt-3 px-3 py-2 border border-[color:var(--line)] rounded-md max-w-md font-semibold text-[#d8b6ff] text-sm">
-                Source is private for this project.
-              </p>
-            )}
-          </div>
-
-          <div className="flex sm:flex-row flex-col gap-3">
-            <button type="button" className="btn-secondary" onClick={onBack}>
-              <LuArrowLeft />
-              Back
-            </button>
-            <button type="button" className="btn-primary" onClick={openSource}>
-              {project.private ? "Private source" : "View source"}
-              {project.private ? <LuLock /> : <AiFillGithub />}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-2 mt-5">
-          {project.techUsed.map((tech) => (
-            <Tech key={tech} tech={tech} />
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <div className="min-w-0">
-          <div className="relative bg-[#09070d]/60 p-4 sm:p-6">
-            <div className="relative bg-[#0d0a12] mx-auto border border-[color:var(--line)] rounded-md max-h-[30rem] aspect-[16/9] overflow-hidden">
-              {hasThumbnail ? (
-                <Image
-                  src={project.thumbnail}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes="(min-width: 1024px) 72vw, 92vw"
-                  className="object-contain"
-                />
-              ) : (
-                <div className="flex justify-center items-center p-8 h-full font-black text-4xl text-center">
-                  {project.title}
+    <div className="glass overflow-hidden rounded-[5px]">
+      <div className="grid overflow-hidden sm:grid-cols-2 lg:grid-cols-6">
+        {projects.map((project, index) => {
+          const large = index < 2;
+          // On tablets the first of an odd number fills its row, so no cell is empty.
+          const wide = index === 0 && projects.length % 2 === 1;
+          return (
+            // The negative margin tucks the outermost lines under the panel edge.
+            <Link
+              key={project.id}
+              href={`/projects/${project.id}`}
+              prefetch={false}
+              className={`reveal reveal-cell -ml-px -mt-px flex flex-col border-l border-t border-[color:var(--line)] transition-colors duration-200 hover:bg-[color:var(--hover-wash)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus)] ${large ? "lg:col-span-3" : "lg:col-span-2"} ${wide ? "sm:max-lg:col-span-2" : ""}`}
+            >
+              <div
+                className={`relative aspect-video overflow-hidden ${large ? "lg:aspect-[1.91]" : ""}`}
+              >
+                {project.thumbnail ? (
+                  <Image
+                    src={project.thumbnail.src}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
+                    className="card-media object-cover object-left-top"
+                  />
+                ) : (
+                  <CubeArt className="h-full w-full bg-[color:var(--cube-art)]" />
+                )}
+              </div>
+              <div className="flex flex-col gap-2 px-[22px] pb-[22px] pt-[18px]">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h4 className="text-xl font-extrabold leading-snug tracking-tight">
+                    {project.title}
+                  </h4>
+                  <span className="text-[15px] font-semibold text-[color:var(--dim)]">
+                    {project.year === "Current" ? "Now" : project.year}
+                  </span>
                 </div>
-              )}
-            </div>
-          </div>
-
-          <Markdown className="px-5 sm:px-7 py-5 border-[color:var(--line)] border-t rounded-none max-h-[44rem] lg:max-h-[48rem]">
-            {project.description}
-          </Markdown>
-        </div>
+                <p className="mb-2 text-[15.5px] leading-normal text-[color:var(--muted)]">
+                  {project.summary}
+                </p>
+                <TechList tech={project.tech} />
+              </div>
+            </Link>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }
 
-interface TechProps {
-  tech: string;
-}
+/** Logos that need help on the dark chip: one is black, two have wide margins. */
+const ICON_FIXES: Record<string, string> = {
+  "Next.js": "invert",
+  Postgres: "scale-[1.9]",
+  MySQL: "scale-[1.35]",
+};
 
-export function Tech({ tech }: TechProps) {
-  const [showImage, setShowImage] = useState(true);
-
-  let imgSrc = tech;
-
-  switch (tech) {
-    case "C#":
-      imgSrc = "csharp";
-      break;
-    case ".NET":
-      imgSrc = "dotnet";
-      break;
-  }
-
+/** Chips split like the buttons: a lighter block for the logo, then the name. */
+export function TechList({ tech }: { tech: Tech[] }) {
   return (
-    <div className="flex justify-center items-center gap-1 bg-[#181321] px-2 border border-[color:var(--line)] rounded-md h-8">
-      {showImage && (
-        <Image
-          src={`/images/technology/${imgSrc}.svg`}
-          alt=""
-          width={20}
-          height={20}
-          onError={() => setShowImage(false)}
-          className="rounded-sm w-5 h-5"
-        />
-      )}
-      <span className="font-semibold text-[#c9bed8] text-xs">{tech}</span>
-    </div>
+    <ul className="flex flex-wrap gap-[7px]">
+      {tech.map(({ name, icon }) => (
+        <li
+          key={name}
+          className="inline-flex h-[30px] items-center overflow-hidden whitespace-nowrap rounded-[5px] bg-[color:var(--chip)] text-[13.5px] font-semibold text-[color:var(--chip-text)]"
+        >
+          {icon && (
+            <span className="flex h-full w-[30px] items-center justify-center bg-[color:var(--chip-icon)]">
+              <Image
+                src={icon}
+                alt=""
+                width={17}
+                height={17}
+                data-tech={name}
+                className={`tech-icon h-[17px] w-[17px] object-contain ${ICON_FIXES[name] ?? ""}`}
+              />
+            </span>
+          )}
+          <span className="px-2.5">{name}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -1,5 +1,6 @@
 ---
 title: MyMediaList
+summary: A tracker and ranked list for TV, movies, anime, and books.
 thumbnail: /images/projects/mymedialist.png
 sourceCodeLink: https://github.com/blakepuls/my-media-list
 blogPostLink: /blog/mymedialist
@@ -7,8 +8,8 @@ private: false
 techUsed:
   - Next.js
   - React
-  - supabase
-  - tailwindcss
+  - Supabase
+  - Tailwind CSS
 year: "2023"
 ---
 MyMediaList is a media tracker for TV, movies, anime, and books. Users can keep a watchlist, mark titles as `watching`, `watchlist`, or `dropped`, and rank finished media with a more detailed rating system than a simple star score.

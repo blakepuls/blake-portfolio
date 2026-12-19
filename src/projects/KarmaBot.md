@@ -1,6 +1,7 @@
 ---
 title: Karma Bot
-thumbnail: /images/projects/karmagaming.png
+summary: Support, moderation, and an economy for a network of over 8,000 players.
+thumbnail: /images/projects/karmabot.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: /blog/myproject
 private: true

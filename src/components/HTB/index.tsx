@@ -1,147 +1,212 @@
-"use client";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { LuArrowUpRight, LuLock } from "react-icons/lu";
+import { DIFFICULTIES, type Writeup } from "@/lib/content";
 
-import Image from "next/image";
-import { useState } from "react";
-import Markdown from "../Markdown";
-import { FaLock, FaUnlock } from "react-icons/fa";
-import { LuArrowLeft } from "react-icons/lu";
+const HTB_PROFILE_URL =
+  "https://profile.hackthebox.com/profile/019e1ab1-d81b-7265-9251-30c18979c57e";
 
-export type HTBData = {
-  id: string;
-  name: string;
-  difficulty: string;
-  thumbnail: string;
-  writeup: string;
-  os: string;
-  active: boolean;
+type CubeStyle = {
+  text: string;
+  /** Top, left and right face colours. */
+  faces: [string, string, string];
+  /** One cube per difficulty step, back to front. */
+  cubes: [number, number][];
 };
 
-interface HTBProps extends HTBData {
-  onOpen?: () => void;
-}
+const DIFFICULTY_STYLES: Record<string, CubeStyle> = {
+  Easy: {
+    text: "text-[color:var(--easy)]",
+    faces: ["#77d28a", "#2f7a42", "#4fa864"],
+    cubes: [[18, 16]],
+  },
+  Medium: {
+    text: "text-[color:var(--medium)]",
+    faces: ["#d8b6ff", "#7d56ab", "#a983d6"],
+    cubes: [[5, 16], [31, 16]],
+  },
+  Hard: {
+    text: "text-[color:var(--hard)]",
+    faces: ["#ff9a8e", "#a33c31", "#d95f51"],
+    cubes: [[18, 5], [5, 27], [31, 27]],
+  },
+  Insane: {
+    text: "text-[color:var(--insane)]",
+    faces: ["#b777ff", "#4b1283", "#8423d9"],
+    cubes: [[18, 8], [4, 16], [32, 16], [18, 24]],
+  },
+};
 
-export function HTB({ name, difficulty, thumbnail, os, active, onOpen }: HTBProps) {
-  const [showPrivate, setShowPrivate] = useState(false);
-
-  if (!name) return null;
-
-  function handleClick() {
-    if (!active) {
-      onOpen?.();
-      return;
-    }
-
-    setShowPrivate(true);
-    setTimeout(() => setShowPrivate(false), 2600);
-  }
-
+export function Difficulty({ difficulty }: { difficulty: string }) {
   return (
-    <article className="surface-panel relative overflow-hidden rounded-md text-white transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[color:var(--line-strong)] hover:bg-[#211130]">
-      {showPrivate && (
-        <div className="absolute inset-x-0 top-0 z-10 bg-[#8423d9] px-3 py-2 text-center text-sm font-bold text-white">
-          Still active, notes stay private for now.
-        </div>
-      )}
-
-      <button
-        type="button"
-        className="flex h-full w-full items-center gap-4 p-4 text-left"
-        onClick={handleClick}
-      >
-        <Image
-          src={thumbnail}
-          alt={`${name} machine`}
-          width={76}
-          height={76}
-          className="h-16 w-16 shrink-0 rounded-md border border-[color:var(--line)] bg-[#09070d]/70 object-contain p-2 sm:h-20 sm:w-20"
-        />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="truncate text-lg font-bold">{name}</h3>
-            {active ? (
-              <FaLock className="mt-1 shrink-0 text-[#b777ff]" />
-            ) : (
-              <FaUnlock className="mt-1 shrink-0 text-[#77d28a]" />
-            )}
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-            <div>
-              <span className="block text-[#81758f]">OS</span>
-              <span className="font-semibold">{os}</span>
-            </div>
-            <div>
-              <span className="block text-[#81758f]">Difficulty</span>
-              <Difficulty difficulty={difficulty} />
-            </div>
-          </div>
-        </div>
-      </button>
-    </article>
+    <span
+      className={`font-semibold ${DIFFICULTY_STYLES[difficulty]?.text ?? ""}`}
+    >
+      {difficulty}
+    </span>
   );
 }
 
-interface DifficultyProps {
-  difficulty: "Easy" | "Medium" | "Hard" | "Insane" | string;
-}
-
-export function Difficulty(props: DifficultyProps) {
-  let className = "font-semibold ";
-  if (props.difficulty === "Easy") className += "text-[#77d28a]";
-  if (props.difficulty === "Medium") className += "text-[#d8b6ff]";
-  if (props.difficulty === "Hard") className += "text-[#ff7d6e]";
-  if (props.difficulty === "Insane") className += "text-[#b777ff]";
-  return <span className={className}>{props.difficulty}</span>;
-}
-
-export function HTBWriteupSpotlight({
-  writeup,
-  onBack,
+/** One cube for Easy up to four for Insane. Decorative: pair with the text. */
+export function DifficultyCubes({
+  difficulty,
+  className,
 }: {
-  writeup: HTBData;
-  onBack: () => void;
+  difficulty: string;
+  className?: string;
 }) {
+  const style = DIFFICULTY_STYLES[difficulty];
+  if (!style) return null;
+  const [top, left, right] = style.faces;
+
   return (
-    <article className="surface-panel flex h-[calc(100svh-5.5rem)] animate-[spotlight-in_320ms_ease-out] flex-col overflow-hidden rounded-md text-[#f4f0ff]">
-      <header className="shrink-0 border-b border-[color:var(--line)] bg-[#09070d]/35 p-4 sm:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex min-w-0 items-center gap-4">
-            <Image
-              src={writeup.thumbnail}
-              alt={`${writeup.name} machine`}
-              width={92}
-              height={92}
-              className="h-16 w-16 shrink-0 rounded-md border border-[color:var(--line)] bg-[#09070d]/70 object-contain p-2 sm:h-20 sm:w-20"
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 60"
+      className={`shrink-0 overflow-visible ${className}`}
+    >
+      {style.cubes.map(([x, y], index) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+          {/* CSS transforms replace the attribute above, so they go here. */}
+          <g className="cube" style={{ "--cube": index } as CSSProperties}>
+            <path d="M12 0 24 7 12 14 0 7Z" fill={top} />
+            <path d="M0 7 12 14V28L0 21Z" fill={left} />
+            <path d="M24 7 12 14V28L24 21Z" fill={right} />
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Writeups as cells split by hairlines. Goes inside a glass panel. */
+export function WriteupGrid({ writeups }: { writeups: Writeup[] }) {
+  return (
+    <div className="grid overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+      {writeups.map((writeup) => (
+        // The negative margin tucks the outermost lines under the panel edge.
+        <Link
+          key={writeup.id}
+          href={`/htb/${writeup.id}`}
+          prefetch={false}
+          className="reveal reveal-cell -ml-px -mt-px flex flex-col gap-2.5 border-l border-t border-[color:var(--line)] px-[22px] pb-5 pt-[18px] transition-colors duration-200 hover:bg-[color:var(--hover-wash)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus)]"
+        >
+          <div className="flex items-center gap-3.5">
+            <DifficultyCubes
+              difficulty={writeup.difficulty}
+              className="h-[54px] w-[54px]"
             />
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#81758f]">
-                HackTheBox writeup
-              </p>
-              <h3 className="mt-2 truncate text-3xl font-black leading-none sm:text-5xl">
+              <h3 className="text-[18.5px] font-bold leading-tight">
                 {writeup.name}
               </h3>
-              <div className="mt-3 flex flex-wrap gap-3 text-sm">
-                <span className="rounded-md bg-[#181321] px-2.5 py-1 font-bold text-[#f4f0ff]">
-                  {writeup.os}
-                </span>
-                <span className="rounded-md bg-[#181321] px-2.5 py-1">
-                  <Difficulty difficulty={writeup.difficulty} />
-                </span>
-              </div>
+              <p className="text-[14.5px] text-[color:var(--muted)]">
+                {writeup.os}, <Difficulty difficulty={writeup.difficulty} />
+              </p>
             </div>
           </div>
+          {writeup.sections.length > 0 && (
+            <p className="text-[14.5px] leading-snug text-[color:var(--dim)]">
+              {writeup.sections.map((section) => section.title).join(", ")}
+            </p>
+          )}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
-          <button type="button" className="btn-secondary" onClick={onBack}>
-            <LuArrowLeft />
-            All machines
-          </button>
-        </div>
-      </header>
+/** Rank, what has been written up at each difficulty, and the profile link. */
+function Profile({ writeups }: { writeups: Writeup[] }) {
+  const tally = DIFFICULTIES.map((difficulty) => ({
+    difficulty,
+    count: writeups.filter((writeup) => writeup.difficulty === difficulty)
+      .length,
+  }))
+    .filter(({ count }) => count > 0)
+    .reverse();
 
-      <div className="min-h-0 flex-1">
-        <Markdown className="h-full min-h-0 rounded-none px-5 py-5 sm:px-7 lg:px-10">
-          {writeup.writeup}
-        </Markdown>
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-[18px] px-6 py-5">
+      <div>
+        <p className="text-[14.5px] text-[color:var(--dim)]">HackTheBox rank</p>
+        <p className="text-[26px] font-extrabold leading-snug tracking-tight">
+          Pro Hacker
+        </p>
       </div>
-    </article>
+
+      <ul
+        aria-label="Writeups by difficulty"
+        className="flex flex-wrap gap-x-8 gap-y-3 text-[15px]"
+      >
+        {tally.map(({ difficulty, count }) => (
+          <li key={difficulty} className="reveal reveal-item flex items-center gap-2.5">
+            <DifficultyCubes difficulty={difficulty} className="h-10 w-10" />
+            <span>
+              <strong className="mr-2 text-lg">{count}</strong>
+              <Difficulty difficulty={difficulty} />
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={HTB_PROFILE_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="btn-secondary"
+      >
+        View profile
+        <span className="btn-icon">
+          <LuArrowUpRight aria-hidden="true" />
+        </span>
+      </a>
+    </div>
+  );
+}
+
+function ActiveMachines({ writeups }: { writeups: Writeup[] }) {
+  return (
+    <div className="flex flex-col gap-x-10 gap-y-4 border-t border-[color:var(--line)] px-6 pb-[22px] pt-5 lg:flex-row">
+      <div className="lg:flex-1">
+        <h3 className="flex items-center gap-2 text-[18.5px] font-bold">
+          <LuLock
+            aria-hidden="true"
+            className="text-base text-[color:var(--dim)]"
+          />
+          Active machines
+        </h3>
+        <p className="mt-1 text-[14.5px] text-[color:var(--dim)]">
+          Notes stay private while a machine is still active.
+        </p>
+      </div>
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-[15px] text-[color:var(--list)] sm:grid-cols-4 lg:w-[700px]">
+        {writeups.map((writeup) => (
+          <li key={writeup.id} className="reveal reveal-item flex items-center gap-2">
+            <DifficultyCubes
+              difficulty={writeup.difficulty}
+              className="h-[30px] w-[30px]"
+            />
+            {writeup.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Everything about HackTheBox in a single panel. */
+export function HTBBoard({ writeups }: { writeups: Writeup[] }) {
+  const published = writeups.filter((writeup) => !writeup.active);
+  const active = writeups.filter((writeup) => writeup.active);
+
+  return (
+    <div className="glass overflow-hidden rounded-[5px]">
+      <Profile writeups={published} />
+      <div className="border-t border-[color:var(--line)]">
+        <WriteupGrid writeups={published} />
+      </div>
+      {active.length > 0 && <ActiveMachines writeups={active} />}
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 ---
 title: Skyrim Mod Loader
-thumbnail: N/A
+summary: A mod loader and modpack builder that never touches the game install.
+thumbnail: /images/projects/skyrim-logo-dark.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: N/A
 private: true

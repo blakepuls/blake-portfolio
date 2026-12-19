@@ -110,6 +110,10 @@ export default function FloatingCubes(props: {
 
   return (
     <Canvas color={props.background || "transparent"}>
+      {/* Lit from the upper left so each face of a cube gets its own shade. */}
+      <ambientLight intensity={1.1} />
+      <directionalLight position={[-4, 8, 7]} intensity={2.6} />
+
       {cubes.map((cube) => {
         return cube.component;
       })}

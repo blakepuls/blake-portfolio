@@ -1,7 +1,7 @@
 "use client";
 
 import FloatingCubes from "@/components/FloatingCubes";
-import { BsArrowDown, BsFileEarmarkText } from "react-icons/bs";
+import { LuArrowDown, LuFileText } from "react-icons/lu";
 
 export default function Intro() {
   function scrollToWork() {
@@ -11,8 +11,8 @@ export default function Intro() {
   }
 
   return (
-    <section className="isolate relative border-[color:var(--line)] border-b min-h-[calc(100svh-4rem)] overflow-hidden">
-      <div className="lg:right-0 bottom-[-6svh] lg:left-auto absolute inset-x-0 lg:inset-y-0 opacity-30 lg:opacity-100 lg:w-[52%] h-[62svh] sm:h-[64svh] lg:h-auto pointer-events-none [mask-image:linear-gradient(to_top,black_12%,rgba(0,0,0,0.82)_34%,rgba(0,0,0,0.42)_68%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.28)_14%,rgba(0,0,0,0.72)_34%,black_56%)]">
+    <section className="isolate relative lg:min-h-[calc(100svh-4rem)] overflow-hidden">
+      <div className="absolute inset-0 lg:left-auto opacity-40 lg:opacity-100 lg:w-[52%] pointer-events-none hero-cubes">
         <FloatingCubes
           background="transparent"
           camera={[0, 0, 20]}
@@ -30,53 +30,52 @@ export default function Intro() {
           }}
         />
       </div>
-      <div className="bottom-0 absolute inset-x-0 bg-gradient-to-t from-[#09070d] via-[#09070d]/70 to-transparent h-64" />
 
-      <div className="relative items-center gap-10 grid lg:grid-cols-[0.9fr_1.1fr] py-12 min-h-[calc(100svh-4rem)] section-shell">
+      <div className="relative items-center gap-10 grid lg:grid-cols-[0.9fr_1.1fr] py-14 sm:py-20 lg:py-12 lg:min-h-[calc(100svh-4rem)] section-shell">
         <div className="max-w-3xl">
-          <p className="text-sm sm:text-base eyebrow">Blake Puls</p>
-          <h1 className="mt-5 font-black text-[#f4f0ff] text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-normal">
+          <h1 className="font-black text-[color:var(--text)] text-5xl sm:text-7xl lg:text-8xl leading-[0.98] tracking-[-0.02em]">
             Software Engineer
           </h1>
-          <p className="mt-6 max-w-2xl text-[#c9bed8] text-lg sm:text-xl leading-8">
+          <p className="mt-8 max-w-2xl text-[color:var(--lead)] text-lg sm:text-xl leading-8">
             I've been building software since 2018, chasing hard problems from
             first sketch to working system. What began as curiosity became my
             profession, and the habit stuck: learn quickly, build carefully, and
-            keep pushing until the thing works. Here I showcase the projects,
-            writeups, and systems from the years I've spent building.
+            keep pushing until the thing works.
           </p>
 
-          <div className="flex sm:flex-row flex-col gap-3 mt-8">
+          <div className="flex flex-wrap gap-3 mt-8">
             <a
               href="https://drive.google.com/uc?export=download&id=1RphyH19oXzo-pnnZ3TQUYtuQzTYg_hpq"
               className="btn-primary"
             >
               View resume
-              <BsFileEarmarkText />
+              <span className="btn-icon">
+                <LuFileText aria-hidden="true" />
+              </span>
             </a>
 
             <button className="btn-secondary" onClick={scrollToWork}>
               View work
-              <BsArrowDown />
+              <span className="btn-icon">
+                <LuArrowDown aria-hidden="true" />
+              </span>
             </button>
           </div>
 
-          <dl className="gap-3 grid grid-cols-2 sm:grid-cols-3 mt-10 max-w-2xl">
+          <dl className="grid grid-cols-3 mt-10 max-w-xl">
             {[
-              ["Since 2018", "building software"],
-              ["Full-stack", "systems shipped"],
-              ["8k+", "players supported"],
+              ["Since 2018", "Building software"],
+              ["Full-stack", "Systems shipped"],
+              ["Pro Hacker", "HackTheBox rank"],
             ].map(([value, label]) => (
               <div
-                className="bg-[#09070d]/78 shadow-[0_16px_50px_-38px_rgba(132,35,217,0.9),inset_0_1px_0_rgba(183,119,255,0.08)] backdrop-blur-md p-3 border border-[color:var(--line)] rounded-md"
                 key={label}
+                className="px-3 sm:px-[22px] first:pl-0 border-[color:var(--line)] border-l first:border-l-0"
               >
-                <dt className="font-black text-[#f4f0ff] text-xl sm:text-2xl">
+                <dt className="font-extrabold text-base sm:text-[21px] whitespace-nowrap">
                   {value}
                 </dt>
-                <dd className="font-semibold text-[#81758f] text-xs uppercase tracking-wide">
-                  {label}
-                </dd>
+                <dd className="mt-0.5 text-[color:var(--dim)] text-[13px] sm:text-[14.5px]">{label}</dd>
               </div>
             ))}
           </dl>
