@@ -14,6 +14,8 @@ export type Project = {
   /** Undefined when the source is private. */
   sourceUrl?: string;
   thumbnail?: Thumbnail;
+  /** Optional variant shown in light mode in place of `thumbnail`. */
+  thumbnailLight?: Thumbnail;
   /** Frontmatter `summary`, or the opening of the body. */
   summary: string;
   /** What I do on it. */
@@ -99,6 +101,7 @@ export function getProjects(): Project[] {
       tech: (data.techUsed ?? []).map(readTech),
       sourceUrl: data.private ? undefined : data.sourceCodeLink,
       thumbnail: readThumbnail(data.thumbnail),
+      thumbnailLight: readThumbnail(data.thumbnailLight),
       summary: data.summary ?? getSummary(body),
       role: data.role,
       ongoing: Boolean(data.ongoing),

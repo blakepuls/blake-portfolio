@@ -79,13 +79,24 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
                 className={`relative aspect-video overflow-hidden ${large ? "lg:aspect-[1.91]" : ""}`}
               >
                 {project.thumbnail ? (
-                  <Image
-                    src={project.thumbnail.src}
-                    alt={`${project.title} screenshot`}
-                    fill
-                    sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
-                    className="card-media object-cover object-left-top"
-                  />
+                  <>
+                    <Image
+                      src={project.thumbnail.src}
+                      alt={`${project.title} screenshot`}
+                      fill
+                      sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
+                      className={`card-media object-cover object-left-top ${project.thumbnailLight ? "thumb-dark" : ""}`}
+                    />
+                    {project.thumbnailLight && (
+                      <Image
+                        src={project.thumbnailLight.src}
+                        alt={`${project.title} screenshot`}
+                        fill
+                        sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
+                        className="thumb-light card-media object-cover object-left-top"
+                      />
+                    )}
+                  </>
                 ) : (
                   <CubeArt className="h-full w-full bg-[color:var(--cube-art)]" />
                 )}

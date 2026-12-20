@@ -77,7 +77,17 @@ export default function ProjectDetail({
             height={project.thumbnail.height}
             sizes="(min-width: 1280px) 716px, (min-width: 1024px) 60vw, 100vw"
             preload
-            className="h-auto w-full rounded-[5px] lg:mt-3"
+            className={`h-auto w-full rounded-[5px] lg:mt-3 ${project.thumbnailLight ? "thumb-dark" : ""}`}
+          />
+        )}
+        {project.thumbnailLight && (
+          <Image
+            src={project.thumbnailLight.src}
+            alt={`${project.title} screenshot`}
+            width={project.thumbnailLight.width}
+            height={project.thumbnailLight.height}
+            sizes="(min-width: 1280px) 716px, (min-width: 1024px) 60vw, 100vw"
+            className="thumb-light h-auto w-full rounded-[5px] lg:mt-3"
           />
         )}
       </header>

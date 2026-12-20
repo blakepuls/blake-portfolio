@@ -2,6 +2,7 @@
 title: Portfolio
 summary: This site, with its three.js cubes and markdown-driven pages.
 thumbnail: /images/projects/portfolio.png
+thumbnailLight: /images/projects/portfolio-light.png
 sourceCodeLink: https://github.com/blakepuls/portfolio
 blogPostLink: /blog/myproject
 private: false

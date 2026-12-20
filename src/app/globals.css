@@ -119,6 +119,16 @@
   display: block;
 }
 
+/* Projects with a `thumbnailLight` swap screenshots with the theme. */
+.thumb-light,
+:root[data-theme="light"] .thumb-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .thumb-light {
+  display: block;
+}
+
 /* Logos drawn for a dark tile: Next.js is inverted for dark mode, Prisma is pale grey. */
 :root[data-theme="light"] .tech-icon[data-tech="Next.js"] {
   filter: none;
