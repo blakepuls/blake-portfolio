@@ -1,6 +1,7 @@
 ---
 title: Axishop
-summary: A SaaS platform for game communities that runs on Discord. Players spend earned currency in a shop, and the items arrive on the game server.
+summary: A SaaS platform that lets game communities run an in-game store from Discord, built on a bot framework I designed for multi-step, stateful interactions.
+role: I designed and built the whole product, from the Discord bot and its framework to the dashboard, API, database, and deployment.
 thumbnail: /images/projects/axishop.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: /blog/myproject
@@ -14,48 +15,140 @@ techUsed:
   - Prisma
   - Redis
   - Tailwind CSS
+  - Docker
 year: "2023"
 ---
 
-Axishop is a SaaS platform for game communities that runs on Discord. Server owners hook up a Minecraft, CS:GO, Rust, or Arma 3 server, set up shops in Discord, and players spend currency they've earned (from games, work commands, daily rewards, or real money via Stripe) on in-game items. When someone buys something, the bot fires the right RCON commands at the game server and the item shows up.
+Axishop turns a Discord server into a storefront for a game server. Owners connect their Minecraft, CS:GO, Rust, or Arma 3 servers and build shops in a web dashboard. Players earn currency by chatting, working, and playing mini-games, or buy it through Stripe. When a player buys something, the bot sends the right console commands to the game server, and the item shows up in their inventory a few seconds later.
 
-I built it as a full product instead of just a bot. Most of the engineering effort went into the layers underneath the slash commands.
+It's a TypeScript monorepo of about 19,000 lines across five packages: a Discord bot, a Next.js dashboard, an Express API, a shared library, and a docs site.
 
-## How the pieces fit together
+Discord.js gives you events and nothing else. Every click is a fresh event with no memory of the last one, and every handler has to do its own permission checks, cooldowns, and cache bookkeeping. Rather than repeat that in every feature, I wrote a small framework on top of it. Most of this page is about that framework, because it's what made the product possible to build alone.
 
-The codebase is a Yarn monorepo with five packages. The **discord** bot handles every player-facing interaction. The **api** is an internal Express service that the dashboard and the bot lean on for things one of them can't do alone (sending Discord messages, fulfilling Stripe webhooks). The **web** dashboard is a Next.js app where server owners configure their shops, modules, and Stripe subscription. The **docs** site is Docusaurus. The **lib** package holds everything the others share: the Prisma client, the Redis-backed cache, the RCON layer, types, and the leveling system.
+## Highlights
 
-Postgres is the source of truth for guilds, users, shops, items, orders, and logs. Redis carries everything that's per-interaction or hot: session state, cooldowns, balance locks, cached guild lookups. The bot and API run as Docker images on a DigitalOcean droplet behind Caddy; the dashboard is on Vercel. A player in Discord talks to the bot, which reads from Postgres and Redis and pushes commands out to a game server over RCON. A server owner in the dashboard talks to the API, which writes to Postgres and invalidates the relevant Redis keys.
+- **A bot framework.** Features are typed modules discovered at startup. A single dispatcher routes every interaction and enforces cooldowns, wallet locks, and premium checks before any feature code runs.
+- **A `useState` hook for Discord.** Multi-step interactions keep typed state in Redis behind a React-style API, with sliding expiry and cleanup callbacks.
+- **A no-code item builder.** Server owners write a command template with `{{placeholders}}`. The bot turns it into a Discord form and runs the finished command on the game server.
+- **One interface for four game protocols.** Valve RCON, Rust's WebSocket RCON, and BattlEye all sit behind the same `connect / send / disconnect` API.
+- **A typed data layer** shared by the bot, API, and dashboard, with a fluent repository and a cache keyed by a single type map.
 
-## The module loader
+## The product
 
-Every Discord feature lives in a file ending in `.module.ts` somewhere under `src/modules/`. On boot, the bot globs them up, type-discriminates each export as `command | button | select | modal | event`, and registers it. There's no central command list to keep in sync; dropping a new file in the right directory is the whole act of adding a feature.
+### The item builder
 
-Each module type has its own factory, and the generic signature carries the state type through:
+Most game-server bots either hard-code their items or make the server owner write code. I wanted owners to be able to sell anything the game's console can do, without code and without changes to the bot.
+
+In the dashboard, an item is a name, a price, and one or more command templates. Each `{{variable}}` in a template gets a prompt for the player to answer:
+
+![The item editor. The command "inventory.giveto {{steamid}} stones 10000" is being edited, with "steamid" mapped to the prompt "What is your steam64 ID?"](/images/projects/axishop/shop.png)
+
+When a player buys the item, the bot reads that schema at runtime and opens a Discord form with one field per prompt. It substitutes the answers into the templates and sends the finished commands over RCON. The same format works for Minecraft `give`, Rust `inventory.giveto`, or anything else the game's console accepts.
+
+An item can run several commands, for example to hand out a kit. The bot then adds Previous and Next buttons, keeps answers as the player moves between commands, and only enables Purchase once every prompt is filled in.
+
+The rest of the economy is set up on the same page: which channels the shop and orders use, the maximum bet for games, and how fast players level up.
+
+![The economy settings page, with a list of shops, shop and order channel pickers, a max bet for games, and an XP multiplier slider](/images/projects/axishop/economy.png)
+
+### The checkout flow
+
+When a player clicks Open Shop, the bot creates a private thread that only they can see and walks them through it:
+
+1. **Pick a shop and an item** from two dropdowns.
+2. **Answer the prompts** in a Discord form.
+3. **Confirm** on a summary card.
+4. **Pay and deliver.** The bot checks the balance again, charges it, connects to the game server, sends every command in parallel, and disconnects. The purchase is logged with the exact commands that ran. If any command fails, the player is told to contact support and their wallet is unlocked.
+5. **Manual fallback.** If the shop has no RCON credentials, the purchase becomes an order in a staff-only channel, with the commands ready to run and buttons to complete or refund it.
+
+The private thread keeps public channels clean, and the forms mean the player never leaves Discord. The whole flow is five modules sharing one piece of state, which is where the framework comes in.
+
+## The framework
+
+### Features are files
+
+Every feature is a file ending in `.module.ts`. At startup the bot finds them all, reads every export that has an `execute` function, sorts them into commands, buttons, dropdowns, forms, and events, and registers slash commands with Discord. In development, commands register to a single test server so changes show up instantly. There's no central list to keep in sync: adding a feature means adding a file, and disabling one is a flag.
+
+Each kind of module has its own factory:
 
 ```ts
-export function createCommandModule<State = unknown>(options: {
-  command: Discord.SlashCommandBuilder;
+export function createButtonModule<State = unknown>(options: {
+  button: Discord.ButtonBuilder;
   state?: State;
-  cooldown?: Cooldown;
-  balanceLock?: boolean;
-  premium?: boolean;
+  cooldown?: Cooldown;     // e.g. { type: 'gambling', duration: 30_000 }
+  balanceLock?: boolean;   // refuse if the user's wallet is locked
+  premium?: boolean;       // only on servers with a subscription
   execute: (
     props: BaseExecuteProperties & { state: UseState<ExtractStateData<State>> },
-    interaction: Discord.CommandInteraction,
+    interaction: Discord.ButtonInteraction,
   ) => Discord.Awaitable<void>;
-}): CommandModule;
+}): ButtonModule;
 ```
 
-A few cross-cutting concerns live on the module options. `cooldown: { type: 'gambling', duration: 30_000 }` gets enforced by the dispatcher with a Redis hash. `balanceLock: true` makes the dispatcher reject other commands that would touch the same user's wallet until this one finishes. `premium: true` blocks the command on servers without an active subscription. The `execute` body only runs once those checks pass, which means a feature author writes the happy path and gets all of that behavior for free.
+One detail I like here: the `ButtonBuilder` a module declares is both the UI component and its route. The factory reads the button's `custom_id` and uses it as the module's ID. Any feature that wants to show that button imports the same builder, so the button and its handler can't drift apart.
 
-Event modules are deduped on registration: one Discord listener per event name, fanning out to every module that subscribed.
+Event modules are deduplicated as well. If three modules listen for the same Discord event, the bot registers one listener and fans the event out to all three.
 
-## A useState hook for Discord interactions
+### One pipeline for every interaction
 
-A blackjack hand spans `/blackjack`, then a Hit button, then maybe a Double, then a Stand. They all share one game. Most bots end up doing cache reads and writes scattered across each handler, which gets messy fast, so I built something closer to React's `useState`.
+Every command, click, dropdown, and form submission goes through the same dispatcher, in this order:
 
-Each interaction module declares its state once: a cache key, a TTL, optional `get`/`set` serializers, and an optional `onExpire` callback. When an interaction comes in, the dispatcher pulls that state out of Redis and hands the handler an object with `.set()`, `.end()`, and `.getExpires()` already attached. The handler reads and writes it like a normal object:
+1. **In-flight guard.** If the user is already running this command, refuse. This stops double-submits from impatient clicking.
+2. **Route** the interaction to its module by command name or `custom_id`.
+3. **Cooldown.** Check the user's cooldown for this category in a Redis hash. Cooldowns are grouped by category, so related commands can share one timer.
+4. **Load state** for this user and module (more on this below).
+5. **Load context:** the guild's config, the user's record, and an economy object bound to both.
+6. **Premium check** against the guild's subscription.
+7. **Wallet check.** If the module touches money and the user's wallet is locked, refuse.
+8. **Run** the module's `execute`, then set the cooldown. On an error, log it with the full interaction, reply with a friendly message, and clear the in-flight guard.
+
+A feature author writes only the success path. Every cross-cutting rule lives in one place, so it can't be forgotten in one feature and enforced in another.
+
+### State across clicks: a `useState` for Discord
+
+This is the part of Axishop I'm proudest of.
+
+A blackjack hand is several separate interactions: `/blackjack`, then Hit, maybe Double, then Stand. Each arrives as a new event with no memory of the others, and the bot may have restarted in between. The usual approach is to scatter cache reads and writes through every handler, which buries the game logic under bookkeeping. I wanted handlers to read like React components: declare the state once, then just use it.
+
+#### Declaring state
+
+A state is declared once, next to the feature, and shared by every module in that flow:
+
+```ts
+export const blackjackState = createState({
+  cache: 'blackjack',   // key into the typed cache map
+  expires: 5 * 60,      // seconds of inactivity before the game ends
+
+  // Stored form → working form. Rebuild the live Game from its saved snapshot.
+  get: async (stored) => ({
+    ...stored,
+    game: stored.gameState ? Game.loadState(stored.gameState) : undefined,
+  }),
+
+  // Working form → stored form. Snapshot the Game back into plain JSON.
+  set: async (state) => ({
+    guildId: state.guildId,
+    channelId: state.channelId,
+    messageId: state.messageId,
+    bet: state.bet,
+    gameState: state.game?.saveState(),
+  }),
+
+  // Runs when the TTL lapses: swap the game's buttons for an "expired" notice.
+  onExpire: async (state) => { /* edit the original message */ },
+});
+```
+
+The key idea is that **state has two forms**. The stored form is plain JSON that Redis can hold. The working form is whatever is easiest to program against. `get` and `set` convert between the two, so the conversion lives in exactly one place.
+
+That split pays off differently in each feature:
+
+- **Blackjack** stores a snapshot of the deck and hands, and the handler gets a live `Game` object with methods like `drawCard()`.
+- **The shop** stores only IDs and looks up the shop and item through the repository on every click. Dashboard edits clear the cached shops, so if an owner changes a price mid-checkout, the player sees the new price. The balance is stored as a string, because JSON can't hold a `BigInt`, and turned back into a `BigInt` on the way in.
+
+#### Using it
+
+Handlers receive the working form with three methods attached: `set`, `end`, and `getExpires`. The Hit button is just game logic:
 
 ```ts
 export const blackjackHit = createButtonModule({
@@ -77,21 +170,48 @@ export const blackjackHit = createButtonModule({
 });
 ```
 
-The handler never touches Redis directly. Things that don't serialize cleanly (like the live `Game` instance with its shuffled deck) go through the user-supplied `get`/`set` hooks, so the deck round-trips through `Game.saveState()` and `Game.loadState()` without leaking serialization concerns into the gameplay code. A side effect of this design: any interaction can be resumed after a Discord client refresh, because the state lives in Redis, not in the running process.
+There are no cache keys, no JSON parsing, and no expiry handling in that code.
 
-## Cleanup via Redis keyspace events
+#### What happens on each click
 
-State TTLs do double duty as cleanup triggers. The cache layer subscribes to `__keyevent@0__:expired` and routes expirations through a callback registry. When a blackjack game expires, its `onExpire` fires, grabs the original Discord message, and swaps the buttons out for an "expired" notice. When a shop checkout expires, its thread gets deleted and the user's balance lock is released. No cron job, no polling. Players never see a stale "Hit" button on a game that's already been forgotten.
+When an interaction arrives for a module with state, the dispatcher:
 
-## Race-safe economy
+1. Reads the stored form from Redis, keyed by the state's cache name and the user's ID.
+2. Resets the TTL, so the timeout is measured from the user's last click, not from when the game started.
+3. Registers the state's `onExpire` callback for that key.
+4. Runs `get` to build the working form, attaches `set`, `end`, and `getExpires`, and passes it to the handler.
 
-Two commands can race for the same coins, and only one of them should win. `GuildEconomy.reward()` and `punish()` run inside Prisma `$transaction`s. The Redis-backed `balanceLock` prevents other commands from running against the same user mid-flight. There's also an in-process `ongoingCommands` set that stops users from spamming the same slash command before the previous one has replied. Balances are `BigInt` from the schema all the way through the embeds, after I once watched a high-roller's wallet wrap around `Int32`.
+Because state is keyed by user and lives in Redis, two players can run their own games side by side, and a game in progress survives a bot restart.
 
-`LevelProgressionSystem` is its own class with a configurable XP curve, level cap, milestone bonuses, and an `onLevelUp` callback. `GuildEconomy` extends it, so every reward also checks whether the user just leveled up and surfaces a "Level up available, use /levelup" hint without the command author having to think about it. Players have to claim the level-up themselves with `/levelup`, which is a deliberate UX choice: it puts the milestone in their hands instead of firing a noisy auto-announcement on every reward.
+#### Types that flow end to end
 
-## RCON, four games, one interface
+Every cache entry is declared once, in a single `CacheTypes` map in the shared library. `createState` takes a key from that map, and the types follow from there. The stored form comes from the map, the working form is inferred from what `get` returns, and the module factories pull it back out with a conditional type:
 
-CS:GO and Minecraft use Valve's RCON. Rust uses WebRCON over WebSockets. Arma 3 uses BattlEye. The bot doesn't care about any of this.
+```ts
+type ExtractStateData<T> = T extends State<any, infer D> ? D : unknown;
+```
+
+So inside the Hit handler, `state.game` is a `Game` and `state.bet` is a `number`, with no annotations in the feature code. Rename a field in the stored type and every module that uses it fails to compile.
+
+#### Cleanup on expiry
+
+The TTL also drives cleanup. The cache subscribes to Redis key-expiry notifications and routes each one to the matching `onExpire` callback. When a blackjack game times out, its buttons are replaced with an "expired" notice. When a checkout times out, its private thread is deleted. There's no cron job and no polling, and players never see a button for a game that no longer exists.
+
+There's a catch: Redis expiry events contain only the key, not the value, because the data is already gone when the event fires. So the callback can't look anything up. My answer was a callback registry keyed by `cache:id`, which is refreshed every time the state is touched, so the latest callback is always ready when the key expires.
+
+### A typed cache
+
+The cache sits behind the same `CacheTypes` map. Each entry also declares how it's stored: game and session state go into RedisJSON, while cooldowns and wallet locks are plain Redis hashes, so checking one is a single `HGET` or `HEXISTS`. Callers don't need to know which: `cache.get('blackjack', id)` returns a `BlackjackState`, and passing the wrong shape to `cache.set` is a compile error.
+
+### The economy
+
+Money flows through one `GuildEconomy` class with `reward`, `punish`, and `charge`, each running inside a Prisma transaction. Commands that touch money take a per-user lock in a Redis hash, and the dispatcher refuses other money commands while it's held. Balances are stored as `BigInt`.
+
+Leveling is built into the same path. `GuildEconomy` extends a `LevelProgressionSystem` with a configurable XP curve, level cap, and level-up hook. Every reward pays a bonus scaled by the player's level, checks whether they can level up, and tells them to claim it with `/levelup`. Command authors get all of this by calling `economy.reward()`.
+
+### One interface for four games
+
+Each game speaks a different protocol. Minecraft and CS:GO use Valve RCON, Rust uses RCON over WebSockets, and Arma 3 uses BattlEye. The rest of the code doesn't need to know which one it's talking to:
 
 ```ts
 const rcon = new RCON("rust");
@@ -99,43 +219,13 @@ await rcon.connect({ host, port, password });
 await rcon.send('inventory.giveto "Player" rifle.ak 1');
 ```
 
-There's a `Game` interface with `connect / send / disconnect`, and one implementation per protocol behind it. The dashboard's shop editor doesn't need to know either; it just stores a game name on the server record. Adding a new game is one file plus an entry in a map, and every existing shop UI works against it on day one.
+Each protocol is one class behind a shared `Game` interface, chosen from a typed map. The dashboard stores only the game's name on the server record. Supporting a new game means adding one class and one map entry, and every existing shop works with it right away.
 
-## Parametric RCON commands: from dashboard to player form
+## The platform
 
-This is the piece that turns the bot into a real product. Most game-server bots either ship hard-coded item commands or require the server owner to write code. I wanted server owners to be able to wire up any RCON-driven action, with any number of player inputs, without touching the bot.
+![The dashboard home for a Rust community, with a Discord webhook URL and three connected game servers with live status indicators](/images/projects/axishop/dashboard.png)
 
-In the dashboard, an item is just a name, a price, and one or more command templates with `{{variable}}` placeholders, plus a list of prompt strings for each variable:
-
-```
-Command:  give {{player}} {{rifle_id}} {{amount}}
-Prompts:  ["Your in-game username", "Which rifle?", "How many?"]
-```
-
-The bot reads that schema at runtime. When a player buys the item, the bot opens a Discord modal with one text input per prompt, validates that every prompt across every command has an answer, substitutes the answers back into the templates, and fires the result over RCON. The server owner never writes a parser. The player never leaves Discord. The same template format works for Minecraft `give`, CS:GO `mp_give`, Rust `inventory.giveto`, or anything else the game's RCON understands.
-
-Items can have multiple commands (handing out a kit, for example), in which case the bot adds Prev/Next buttons and gates the final Purchase button until every prompt across every command is filled. Answers persist into shop state as the player navigates, so going back and forth doesn't lose work.
-
-## The shop checkout flow
-
-The configured items drive the player-facing flow. The UX choices here were deliberate.
-
-When a player clicks "Open Shop" in a public channel, the bot creates a private Discord thread, adds only that player, and walks them through:
-
-1. **Pick a shop and an item.** Two select menus. State captures the user's balance at session start, so the price check at the end is honest.
-2. **Fill out the prompts.** A Discord modal opens with the inputs described above. Multi-command items show Prev/Next; Submit stays disabled until every required prompt across every command has an answer.
-3. **Confirm.** A summary embed and a final Purchase button.
-4. **Charge and execute.** `economy.charge()` deducts the price inside a Prisma transaction. The bot opens an RCON connection, fires the substituted commands in parallel with `Promise.allSettled`, and disconnects. Success logs a `SHOP / PURCHASE` entry with the literal commands run. A partial failure surfaces a "contact support" message and the user's balance lock is released so they can try again.
-5. **Manual fallback.** If the shop wasn't configured with RCON credentials, the purchase turns into an order in a staff-only channel with the item details and the literal commands queued, plus Complete and Refund buttons for staff to act on.
-
-The private-thread choice keeps public channels clean and makes the conversation feel personal. The modal-based prompts keep the player inside Discord (no browser handoff for "go finish your purchase on a webpage"). The balance lock and `BigInt` math mean someone trying to race a refund against another purchase can't end up with a negative balance or a stuck wallet.
-
-## Shared clients across the monorepo
-
-Discord, Prisma, and Redis clients are managed by a single `getClients()` helper that lazy-creates singletons on `globalThis`. The API opts in to the Discord client; serverless contexts skip it; a CLI script can use just Prisma. Each service asks for what it needs and doesn't have to know how to set up the others.
-
-Above that sits a fluent repository: `guilds(guildId).users(userId).update({ balance })`, `guilds(guildId).shops(shopId).items(itemId)`, `guilds(guildId).logs('SHOP').create(...)`. Each chain returns a scoped helper that handles caching, validation, and any premium gating that applies. Reads go through the cache layer with a typed `CacheTypes` map, so `cache.get('blackjack', id)` returns `BlackjackState` instead of `unknown`.
-
-## Monorepo and deployment
-
-TypeScript path aliases (`@lib/...`, `@config`, `@/...`) keep imports tidy across the five-workspace seam. The bot and API ship as Docker images. CircleCI builds them, the droplet pulls them, and Caddy fronts the API with automatic HTTPS and HSTS. Express runs Helmet's CSP and an API-key check on every route except the Stripe webhook, which is signature-verified instead. The Next.js dashboard deploys to Vercel and talks to the droplet over that gated surface. Stripe's `customer.subscription` events flip a `premiumUserId` on the guild record, which is what the bot reads to unlock premium-only commands.
+- **One shared library.** The bot, API, and dashboard all import the same Prisma client, typed cache, RCON layer, and data helpers. A `getClients()` helper lazily creates each client once and stores it on `globalThis`. The bot asks for a Discord connection, while serverless routes skip it.
+- **A fluent repository.** Data access reads like the domain: `guilds(id).users(userId).get()`, `guilds(id).shops(shopId).items(itemId)`, `guilds(id).logs('SHOP').create(...)`. Each step handles caching, so features never decide whether to hit Redis or Postgres.
+- **Postgres** stores guilds, users, shops, items, orders, and audit logs. **Redis** holds anything short-lived: state, cooldowns, locks, and cached guild config.
+- **Deployment.** The bot and API ship as Docker images built by CircleCI and run behind Caddy, which handles HTTPS. The API uses Helmet and requires an API key on every route except the Stripe webhook, which verifies Stripe's signature instead. The dashboard runs on Vercel. Stripe subscription events mark a guild as premium, which is the flag the dispatcher's premium check reads.
