@@ -73,6 +73,7 @@ export default function ProjectDetail({
           <Image
             src={project.thumbnail.src}
             alt={`${project.title} screenshot`}
+            quality={100}
             width={project.thumbnail.width}
             height={project.thumbnail.height}
             sizes="(min-width: 1280px) 716px, (min-width: 1024px) 60vw, 100vw"
@@ -84,6 +85,7 @@ export default function ProjectDetail({
           <Image
             src={project.thumbnailLight.src}
             alt={`${project.title} screenshot`}
+            quality={100}
             width={project.thumbnailLight.width}
             height={project.thumbnailLight.height}
             sizes="(min-width: 1280px) 716px, (min-width: 1024px) 60vw, 100vw"

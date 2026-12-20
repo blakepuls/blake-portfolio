@@ -73,8 +73,15 @@ function readTech(name: string): Tech {
 // Reads the size from the file header. Some ".png" thumbnails are really WebP.
 function readThumbnail(src?: string): Thumbnail | undefined {
   if (!src || src === "N/A") return undefined;
+  return readImageSize(src) ?? { src, width: 1600, height: 900 };
+}
 
-  const file = fs.readFileSync(PUBLIC_DIR + src);
+/** Size of an image under public/, or undefined if it can't be read. */
+export function readImageSize(src: string): Thumbnail | undefined {
+  const fullPath = PUBLIC_DIR + src;
+  if (!fs.existsSync(fullPath)) return undefined;
+
+  const file = fs.readFileSync(fullPath);
   if (file.toString("latin1", 1, 4) === "PNG") {
     return { src, width: file.readUInt32BE(16), height: file.readUInt32BE(20) };
   }
@@ -85,7 +92,7 @@ function readThumbnail(src?: string): Thumbnail | undefined {
       height: file.readUInt16LE(28) & 0x3fff,
     };
   }
-  return { src, width: 1600, height: 900 };
+  return undefined;
 }
 
 const yearRank = (year: string) =>

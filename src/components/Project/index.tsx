@@ -83,6 +83,7 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
                     <Image
                       src={project.thumbnail.src}
                       alt={`${project.title} screenshot`}
+                      quality={100}
                       fill
                       sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
                       className={`card-media object-cover object-left-top ${project.thumbnailLight ? "thumb-dark" : ""}`}
@@ -91,6 +92,7 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
                       <Image
                         src={project.thumbnailLight.src}
                         alt={`${project.title} screenshot`}
+                        quality={100}
                         fill
                         sizes={`(min-width: 1280px) ${large ? 608 : 406}px, (min-width: 1024px) ${large ? 50 : 34}vw, (min-width: 640px) 50vw, 100vw`}
                         className="thumb-light card-media object-cover object-left-top"
