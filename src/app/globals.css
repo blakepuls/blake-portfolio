@@ -212,9 +212,27 @@ html {
   }
 }
 
-@keyframes reveal-settle {
+@keyframes reveal-front {
   from {
-    transform: scale(1.1);
+    opacity: 0;
+    transform: translateY(72px);
+  }
+}
+
+/* Uncovers left to right behind a slanted edge, like the side of a cube. */
+@keyframes reveal-wipe {
+  from {
+    clip-path: polygon(-30% 0, 0 0, -30% 100%, -30% 100%);
+  }
+  to {
+    clip-path: polygon(-30% 0, 130% 0, 100% 100%, -30% 100%);
+  }
+}
+
+@keyframes reveal-lift {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 
@@ -766,13 +784,28 @@ html {
       animation: reveal-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay) backwards;
     }
 
-    .reveal-card[data-reveal="in"] .card-media {
-      animation: reveal-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay) backwards;
+    /* The front window follows its card in. Never put this on a .thumb-* image:
+       switching theme shows those again, which would replay the animation. */
+    .reveal-card[data-reveal="in"] .reveal-front {
+      animation: reveal-front 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--reveal-delay) + 300ms) backwards;
     }
 
     .reveal-item[data-reveal="in"],
     .reveal-cell[data-reveal="in"] > * {
       animation: reveal-fade 360ms ease-out var(--reveal-delay) backwards;
+    }
+
+    /* Project cells: the picture wipes in, then the text rises under it. */
+    .project-cell[data-reveal="in"] {
+      --cell-delay: calc(var(--reveal-delay) * 1.8);
+    }
+
+    .project-cell[data-reveal="in"] > :first-child {
+      animation: reveal-wipe 580ms cubic-bezier(0.25, 0.6, 0.3, 1) var(--cell-delay) backwards;
+    }
+
+    .project-cell[data-reveal="in"] > :last-child {
+      animation: reveal-lift 500ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--cell-delay) + 120ms) backwards;
     }
 
     .reveal[data-reveal="in"] .cube {

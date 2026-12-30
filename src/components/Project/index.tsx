@@ -73,7 +73,7 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
               key={project.id}
               href={`/projects/${project.id}`}
               prefetch={false}
-              className={`reveal reveal-cell -ml-px -mt-px flex flex-col border-l border-t border-[color:var(--line)] transition-colors duration-200 hover:bg-[color:var(--hover-wash)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus)] ${large ? "lg:col-span-3" : "lg:col-span-2"} ${wide ? "sm:max-lg:col-span-2" : ""}`}
+              className={`reveal reveal-cell project-cell -ml-px -mt-px flex flex-col border-l border-t border-[color:var(--line)] transition-colors duration-200 hover:bg-[color:var(--hover-wash)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus)] ${large ? "lg:col-span-3" : "lg:col-span-2"} ${wide ? "sm:max-lg:col-span-2" : ""}`}
             >
               <div
                 className={`relative aspect-video overflow-hidden ${large ? "lg:aspect-[1.91]" : ""}`}

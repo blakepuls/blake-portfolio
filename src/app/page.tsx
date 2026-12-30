@@ -60,7 +60,7 @@ export default function Home() {
           <h3 className="mb-[18px] mt-14 text-[22px] font-extrabold lg:mt-[72px]">
             More projects
           </h3>
-          <RevealGroup>
+          <RevealGroup threshold={0.1}>
             <ProjectPanel projects={others} />
           </RevealGroup>
         </div>

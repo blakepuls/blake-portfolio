@@ -30,11 +30,11 @@ function SportsIQShots() {
             fill
             quality={100}
             sizes="(min-width: 1280px) 730px, (min-width: 1024px) 60vw, 100vw"
-            className={`thumb-${theme} card-media object-cover object-left-top`}
+            className={`thumb-${theme} object-cover object-left-top`}
           />
         ))}
       </div>
-      <div className={`absolute bottom-0 right-0 aspect-[558/1258] w-[27%] lg:right-auto lg:w-[26%] ${FRONT_WINDOW}`}>
+      <div className={`reveal-front absolute bottom-0 right-0 aspect-[558/1258] w-[27%] lg:right-auto lg:w-[26%] ${FRONT_WINDOW}`}>
         {(["dark", "light"] as const).map((theme) => (
           <Image
             key={theme}

@@ -14,9 +14,12 @@ const MAX_STAGGER_STEPS = 8;
 export default function RevealGroup({
   children,
   className,
+  threshold = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  /** How much of an item must be showing before it plays, from 0 to 1. */
+  threshold?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -38,7 +41,7 @@ export default function RevealGroup({
             observer.unobserve(item);
           });
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      { rootMargin: "0px 0px -12% 0px", threshold },
     );
 
     items.forEach((item) => {
@@ -50,7 +53,7 @@ export default function RevealGroup({
       observer.disconnect();
       items.forEach((item) => delete item.dataset.reveal);
     };
-  }, []);
+  }, [threshold]);
 
   // Opening a writeup hides the grid, and CSS animations restart when their
   // element is shown again. Entrances that have played must not play twice.
