@@ -5,8 +5,6 @@ role: I'm one of a small team of engineers behind it. I work across the whole pr
 ongoing: true
 thumbnail: /images/projects/sportsiq/calendar-dark.png
 thumbnailLight: /images/projects/sportsiq/calendar-light.png
-sourceCodeLink: https://github.com/username/myproject
-blogPostLink: /blog/myproject
 private: true
 techUsed:
   - C#
@@ -23,13 +21,13 @@ year: "2024"
 
 It's Saturday at a sports facility. A tournament has two of the courts, a youth league has the turf, and there's a birthday party at 1:30. Someone is at the desk asking if they can rent a court tonight, and a parent wants to know why they got a bill.
 
-A lot of facilities run a day like that on a spreadsheet, a paper calendar, and a few apps that don't talk to each other. SportsIQ replaces all of that with one system for the staff, the players, and everyone in between.
+A lot of facilities run a day like that on a spreadsheet, a paper calendar, and a few apps that don't talk to each other. SportsIQ replaces all of that with one system for staff and players.
 
 ## The calendar
 
 Everything that happens in the building ends up on the calendar at the top of this page. Games, rentals, clinics, parties, and time that's still for sale sit next to each other, with a column for each court or field. When a game goes on the schedule, that court stops being for sale.
 
-It looks simple, and it should. Underneath, a booking can run past midnight, or fall on the night the clocks change, or be made by someone in another time zone. "Saturday at 6" has to mean the same thing on every screen, every invoice, and every reminder.
+A booking can run past midnight, or fall on the night the clocks change, or be made by someone in another time zone. "Saturday at 6" has to mean the same thing on every screen, every invoice, and every reminder.
 
 ## Self-service booking
 
@@ -37,7 +35,7 @@ An empty court makes no money, and filling it by phone takes up someone's whole 
 
 ![Self-service hours for a court. A weekly grid shows weekday mornings, weekday evenings, and weekend evenings, next to a list of the rules behind them](/images/projects/sportsiq/self-service-hours-dark.png)
 
-Those blocks are rules, not a pile of saved time slots. The open times are worked out at the moment someone looks, minus whatever has been booked since. Nobody has to keep a list up to date, and the grid never promises a court that's already gone.
+Those blocks are saved as rules. The open times are worked out when someone looks, minus whatever has been booked since. Nobody has to keep a list up to date, and the grid never promises a court that's already gone.
 
 On the other side, a player picks a day, a time, and a length, and sees the full price before they commit. The same portal shows what they owe, when they play next, and what they've booked.
 
@@ -80,7 +78,7 @@ That means the owner can see the whole business at once: what came in, what's st
 
 ![The invoice dashboard, with revenue and outstanding totals, monthly trends, and breakdowns by category and payment type](/images/projects/sportsiq/invoice-dashboard-dark.png)
 
-The desk needs to know who's coming in today and who hasn't paid. Daily Open is that list, and nothing else.
+The desk needs to know who's coming in today and who hasn't paid. Daily Open is that list.
 
 ![The Daily Open report for a Saturday, listing 13 bookings with their times, customers, invoice numbers, and unpaid balances](/images/projects/sportsiq/daily-open-dark.png)
 
@@ -94,11 +92,11 @@ The people running the building are in SportsIQ too. Staff clock in and out for 
 
 ![The staff hours report for two weeks, with total hours, a chart of hours per day, and a list of employees](/images/projects/sportsiq/staff-hours-dark.png)
 
-The details matter when it's someone's pay. A shift that runs past midnight stays with the day it started, and a very long one is flagged in case somebody forgot to clock out.
+A shift that runs past midnight stays with the day it started, and a very long one is flagged in case somebody forgot to clock out.
 
 ## Websites
 
-Every organization also needs a public website, so they can build that from SportsIQ too. The hard part is giving someone who runs a sports club, not a web agency, a site they can change themselves.
+Every organization also needs a public website, so they can build that from SportsIQ too. The hard part is giving someone who runs a sports club a site they can change themselves.
 
 The first version was our own fork of Plasmic, an open-source visual editor. We ran it ourselves and made it part of SportsIQ: our branding, one sign-in, and starter templates for each organization. Staff put their pages together by dragging pieces into place. Pressing publish built the site and put it live, with the progress shown right in the editor and a retry if something failed.
 
@@ -108,6 +106,6 @@ Running a whole website editor is a product of its own, though. Websites have si
 
 Organizations email their members, run reports, and connect their own tools through a public API. Screens in the lobby show what's on next.
 
-Each of those could be its own product, and for many facilities it used to be. The value is in having them together: one set of customers, one schedule, and one place to see who owes what.
+Many facilities used to have a separate product for each of these. With SportsIQ, they have one set of customers, one schedule, and one place to see who owes what.
 
 *The screenshots use a made-up facility and made-up people.*
