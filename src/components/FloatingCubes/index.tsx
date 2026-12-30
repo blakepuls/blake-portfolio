@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type ReactElement } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 // import { EffectComposer } from "./three"
@@ -55,6 +55,20 @@ export default function FloatingCubes(props: {
   background?: string;
 }) {
   const config = { ...DefaultConfig, ...props.config };
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+
+  // Nothing renders while the cubes are scrolled out of view.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const observer = new IntersectionObserver((entries) =>
+      setOnScreen(entries[entries.length - 1].isIntersecting),
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
   const cubes = useMemo(() => {
     const generatedCubes: Cube[] = [];
     const xRange = config.xRange ?? config.range;
@@ -109,7 +123,11 @@ export default function FloatingCubes(props: {
   ]);
 
   return (
-    <Canvas color={props.background || "transparent"}>
+    <Canvas
+      ref={canvasRef}
+      color={props.background || "transparent"}
+      frameloop={onScreen ? "always" : "never"}
+    >
       {/* Lit from the upper left so each face of a cube gets its own shade. */}
       <ambientLight intensity={1.1} />
       <directionalLight position={[-4, 8, 7]} intensity={2.6} />

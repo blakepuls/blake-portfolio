@@ -1,9 +1,14 @@
 "use client";
 
 import FloatingCubes from "@/components/FloatingCubes";
+import Link from "next/link";
+import { useRef } from "react";
 import { LuArrowDown, LuFileText } from "react-icons/lu";
+import HeaderGlow from "./HeaderGlow";
 
 export default function Intro() {
+  const cubesRef = useRef<HTMLDivElement>(null);
+
   function scrollToWork() {
     document.getElementById("work")?.scrollIntoView({
       behavior: "smooth",
@@ -11,8 +16,9 @@ export default function Intro() {
   }
 
   return (
-    <section className="isolate relative lg:min-h-[calc(100svh-4rem)] overflow-hidden">
-      <div className="absolute inset-0 lg:left-auto opacity-40 lg:opacity-100 lg:w-[52%] pointer-events-none hero-cubes">
+    <section className="isolate relative lg:min-h-[calc(100svh-4rem)]">
+      {/* Reaches up behind the translucent header. */}
+      <div ref={cubesRef} className="absolute inset-x-0 top-[calc(-1*var(--header-height,4rem))] bottom-0 lg:left-auto opacity-40 lg:opacity-100 lg:w-[52%] pointer-events-none hero-cubes">
         <FloatingCubes
           background="transparent"
           camera={[0, 0, 20]}
@@ -30,6 +36,7 @@ export default function Intro() {
           }}
         />
       </div>
+      <HeaderGlow cubes={cubesRef} />
 
       <div className="relative items-center gap-10 grid lg:grid-cols-[0.9fr_1.1fr] py-14 sm:py-20 lg:py-12 lg:min-h-[calc(100svh-4rem)] section-shell">
         <div className="max-w-3xl">
@@ -37,22 +44,19 @@ export default function Intro() {
             Software Engineer
           </h1>
           <p className="mt-8 max-w-2xl text-[color:var(--lead)] text-lg sm:text-xl leading-8">
-            I've been building software since 2018, chasing hard problems from
-            first sketch to working system. What began as curiosity became my
-            profession, and the habit stuck: learn quickly, build carefully, and
-            keep pushing until the thing works.
+            I learned to code by building whatever sounded interesting, usually
+            before I knew how, and banging my head against the wall until the
+            thing worked. Each project taught me enough to try a harder one.
+            What started as a passion is now my profession.
           </p>
 
           <div className="flex flex-wrap gap-3 mt-8">
-            <a
-              href="https://drive.google.com/uc?export=download&id=1RphyH19oXzo-pnnZ3TQUYtuQzTYg_hpq"
-              className="btn-primary"
-            >
+            <Link href="/resume" className="btn-primary">
               View resume
               <span className="btn-icon">
                 <LuFileText aria-hidden="true" />
               </span>
-            </a>
+            </Link>
 
             <button className="btn-secondary" onClick={scrollToWork}>
               View work
@@ -64,8 +68,8 @@ export default function Intro() {
 
           <dl className="grid grid-cols-3 mt-10 max-w-xl">
             {[
+              ["SportsIQ", "Software engineer"],
               ["Since 2018", "Building software"],
-              ["Full-stack", "Systems shipped"],
               ["Pro Hacker", "HackTheBox rank"],
             ].map(([value, label]) => (
               <div
