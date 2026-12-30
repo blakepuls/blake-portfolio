@@ -1,9 +1,10 @@
 ---
 title: SportsIQ
-summary: Clubs, leagues, and facilities use SportsIQ to take registrations, run competitions, and book their courts and fields.
-role: I'm on the engineering team, building features from the database up to the screens people use every day.
+summary: SportsIQ runs a sports facility on one system, from bookings, leagues, and tournaments to payments, concessions, and the player's phone.
+role: I'm one of a small team of engineers behind it. I work across the whole product, and I take features from the first design through the database, the API, and the screens people use every day.
 ongoing: true
-thumbnail: /images/projects/sportsiq/admin-dashboard-calendar.png
+thumbnail: /images/projects/sportsiq/calendar-dark.png
+thumbnailLight: /images/projects/sportsiq/calendar-light.png
 sourceCodeLink: https://github.com/username/myproject
 blogPostLink: /blog/myproject
 private: true
@@ -20,46 +21,93 @@ techUsed:
 year: "2024"
 ---
 
-SportsIQ is a sports management platform for clubs, leagues, and facilities. Organizations use it to take registrations and payments, run leagues and tournaments, and book and schedule facilities. I joined the engineering team in mid-2024 and have worked across the whole stack since: the .NET APIs, the web apps, the database, and the delivery pipelines. I'm the author of roughly a third of the commits in the monorepo.
+It's Saturday at a sports facility. A tournament has two of the courts, a youth league has the turf, and there's a birthday party at 1:30. Someone is at the desk asking if they can rent a court tonight, and a parent wants to know why they got a bill.
 
-## How it's built
+A lot of facilities run a day like that on a spreadsheet, a paper calendar, and a few apps that don't talk to each other. SportsIQ replaces all of that with one system for the staff, the players, and everyone in between.
 
-The system is a monorepo of several services and apps:
+## The calendar
 
-- **Three .NET APIs** (Management, Leagues, and a Public data API), plus Azure Functions for notifications and messaging, all on SQL Server.
-- **Four web apps** that share a UI package: an admin dashboard for organizations, a league management app, a player registration portal, and an operations app for facility staff.
-- **Infrastructure and operations code** for containers, observability, and deploys, living alongside the product code.
+Everything that happens in the building ends up on the calendar at the top of this page. Games, rentals, clinics, parties, and time that's still for sale sit next to each other, with a column for each court or field. When a game goes on the schedule, that court stops being for sale.
 
-## What I've built
+It looks simple, and it should. Underneath, a booking can run past midnight, or fall on the night the clocks change, or be made by someone in another time zone. "Saturday at 6" has to mean the same thing on every screen, every invoice, and every reminder.
 
-I tend to get the work that cuts across layers, where a rule has to hold in the database, the API, and the UI at once.
+## Self-service booking
 
-**Facility waivers and contracts.** A customer organization can't be invited, and a renter can't pay, until the right waiver is signed. I built the shared check, the refusal shape the APIs return, and a "Sign now" component the apps drop in wherever that refusal can happen, so the rule lives in one place instead of being re-implemented per screen. It also covers the awkward edge cases, like links that were already sent before the rule existed and payers who aren't the renter.
+An empty court makes no money, and filling it by phone takes up someone's whole afternoon. So staff draw the hours they want to open on a weekly grid, and players book themselves in.
 
-**Bookings and scheduling.** I worked on timeslots, schedule blocks, and play-area pricing. That includes bookings that run past midnight, a date and time model for the block form, scheduled rates that apply to timeslots, and a CSV import for existing bookings. Dates and time zones are where scheduling software quietly goes wrong, so a lot of this work was about boundaries, such as an event staying open through its last day and a facility move rechecking competition days.
+![Self-service hours for a court. A weekly grid shows weekday mornings, weekday evenings, and weekend evenings, next to a list of the rules behind them](/images/projects/sportsiq/self-service-hours-dark.png)
 
-Staff see everything on one calendar, with filters by facility and play area:
+Those blocks are rules, not a pile of saved time slots. The open times are worked out at the moment someone looks, minus whatever has been booked since. Nobody has to keep a list up to date, and the grid never promises a court that's already gone.
 
-![Admin dashboard in week view, showing a calendar of bookings across several courts and a turf field](/images/projects/sportsiq/admin-dashboard-calendar.png)
+On the other side, a player picks a day, a time, and a length, and sees the full price before they commit. The same portal shows what they owe, when they play next, and what they've booked.
 
-Self-service booking lets players reserve time themselves. Staff define the bookable hours as rules on a weekly grid, each with its own booking lengths, rates, and advance-booking window:
+![Booking a court on a phone. A 6 to 8 PM slot is selected, with a button that reads "Book for $180.00"](/images/projects/sportsiq/book-a-court-phone-dark.png) ![The player portal home on a phone, with a balance due, upcoming games, and reservations](/images/projects/sportsiq/portal-home-phone-dark.png)
 
-![Admin self-service hours editor for a court, with a weekly grid of colour-coded rules and a rule list](/images/projects/sportsiq/self-service-hours-admin.png)
+If the facility needs a signed waiver first, the player signs it and comes back to the time they had picked.
 
-Players then pick a day, a space, a start time, and a length, and see the exact price before they commit:
+## Registration
 
-![Player portal "Book a space" page with a calendar, available start times, a length picker, and a price preview](/images/projects/sportsiq/self-service-timeslot-wizard.png)
+Camps, clinics, tryouts, and leagues all start the same way: a lot of parents filling in a form. But every program asks for something different, so organizations design the form themselves. They drag in the questions they need, split them across pages, and add choices that change the price. Then they can preview it and do a test run before any parent sees it.
 
-**Leagues and tournaments.** Team join links, player invites, divisions, a granular tournament builder, and a portal team page with a waiver step at join and a roster view for directors. Entry fees are charged per accepted team, and a registrant who names another manager gets them listed as a second manager.
+![The registration form designer, with a palette of question types, a youth soccer form being edited, and a settings panel](/images/projects/sportsiq/form-designer-dark.png)
 
-**Registration and payments.** Family and household registration, with members, a split-payment prompt, and discounts that survive the payment page remounting, plus payment flows for scheduled and pay-later bookings. Organizations build their own registration forms in a visual designer, with pages, field types, and a preview mode:
+Parents sign up several kids at once, sign the waiver, and pay in one go. A camp can be split into sessions, each with its own ages, price, and limit, and when one fills up the next family goes on its waitlist.
 
-![Registration form designer for a youth soccer registration, with a field palette and a multi-page form](/images/projects/sportsiq/registration-builder.png)
+Once it's open, staff share a link or a QR code and watch it fill. They can move people off the waitlist, sign someone up over the phone, and email everyone who registered.
 
-**Public API.** I designed the contract for the Public data API and built its delivery pipeline, including verifying the image it ships.
+![The registration page for a summer camp, showing 112 of 140 spots filled, each session's numbers, and the most recent sign-ups](/images/projects/sportsiq/event-registration-dark.png)
 
-**Frontend platform work.** A generic setup-wizard kit for guided setups, a show-once "What's new" backed by the APIs, and rebuilds of core Management screens like the user portal and the organization picker.
 
-## Quality and delivery
+## Leagues and tournaments
 
-The repository enforces its own standards. Pull requests are gated by a build-validation policy that diffs the change and runs only the stages for the areas it touches: .NET build, unit and integration tests with coverage thresholds, and for the frontend a full chain of formatting, lint, type-check, unit tests, mocked end-to-end tests with Playwright, and a build of every app. Gates expire when `main` moves, so the commit that merges is the commit that was tested.
+Plenty of people sign up for a league without a team. Someone has to turn that list into fair teams, usually the week before the season starts. The team builder keeps everyone still waiting on one side and the teams on the other, and directors drag people across until the list is empty.
+
+![The league team builder, with 13 players waiting for a team on the left and six teams on the right, one of them opened to show its roster](/images/projects/sportsiq/league-team-builder-dark.png)
+
+Tournaments squeeze a whole season into a weekend. Each one has its own age groups, divisions, fees, and schedule, and every director has their own idea of how a tie should be broken. They choose the rules, and the standings follow as scores come in.
+
+![Tournament standings for two age divisions, with points, goal difference, and the tiebreak rules shown above the tables](/images/projects/sportsiq/tournament-standings-dark.png)
+
+## Clubs and teams
+
+Clubs run on seasons more than single days. SportsIQ keeps their teams, divisions, rosters, coaches, and games together. Coaches and managers look after their own teams, families see their schedules, and everyone can message each other without swapping phone numbers.
+
+## Payments and the front desk
+
+Everything above ends in a payment, and not everyone pays the same way. Some pay in full, some split it, some pay in installments, and some are sent a link to pay later. It all lands on the same set of invoices, whether it was a camp, a team fee, or an hour on Court 2.
+
+That means the owner can see the whole business at once: what came in, what's still owed, which programs earn the most, and how people pay.
+
+![The invoice dashboard, with revenue and outstanding totals, monthly trends, and breakdowns by category and payment type](/images/projects/sportsiq/invoice-dashboard-dark.png)
+
+The desk needs to know who's coming in today and who hasn't paid. Daily Open is that list, and nothing else.
+
+![The Daily Open report for a Saturday, listing 13 bookings with their times, customers, invoice numbers, and unpaid balances](/images/projects/sportsiq/daily-open-dark.png)
+
+The same desk sells water, hot dogs, and jerseys, so the point of sale is part of SportsIQ too. Its catalog, stock, and gift cards live alongside everything else.
+
+![The point of sale catalog, showing ten products with pictures and prices, including a basketball, a jersey, coffee, and pizza](/images/projects/sportsiq/pos-products-dark.png)
+
+## Staff hours
+
+The people running the building are in SportsIQ too. Staff clock in and out for the facility they're working at, and managers see the hours by day and by person, ready to export for payroll.
+
+![The staff hours report for two weeks, with total hours, a chart of hours per day, and a list of employees](/images/projects/sportsiq/staff-hours-dark.png)
+
+The details matter when it's someone's pay. A shift that runs past midnight stays with the day it started, and a very long one is flagged in case somebody forgot to clock out.
+
+## Websites
+
+Every organization also needs a public website, so they can build that from SportsIQ too. The hard part is giving someone who runs a sports club, not a web agency, a site they can change themselves.
+
+The first version was our own fork of Plasmic, an open-source visual editor. We ran it ourselves and made it part of SportsIQ: our branding, one sign-in, and starter templates for each organization. Staff put their pages together by dragging pieces into place. Pressing publish built the site and put it live, with the progress shown right in the editor and a retry if something failed.
+
+Running a whole website editor is a product of its own, though. Websites have since moved to Duda, a hosted builder. SportsIQ still creates each site from a template, controls who can edit it, and opens the editor without another password. Every new tournament even gets its own website, published automatically when it's created.
+
+## The rest of the platform
+
+Organizations email their members, run reports, and connect their own tools through a public API. Screens in the lobby show what's on next.
+
+Each of those could be its own product, and for many facilities it used to be. The value is in having them together: one set of customers, one schedule, and one place to see who owes what.
+
+*The screenshots use a made-up facility and made-up people.*

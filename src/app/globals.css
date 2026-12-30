@@ -584,6 +584,25 @@ html {
   background: var(--md-img);
 }
 
+/* Outranks the display above, so only the current theme's screenshot shows. */
+.markdown .thumb-light {
+  display: none;
+}
+
+/* Phone screenshots written on one line sit side by side. */
+.markdown p:has(> .phone) {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.75rem, 4vw, 2.5rem);
+}
+
+.markdown .phone {
+  min-width: 0;
+  width: 280px;
+  flex: 0 1 280px;
+  align-self: flex-start;
+}
+
 @layer components {
   .btn-primary,
   .btn-secondary {

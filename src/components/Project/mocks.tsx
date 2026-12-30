@@ -17,26 +17,35 @@ const BACK_WINDOW = "mr-[7%] rounded-md lg:mr-0";
 const FRONT_WINDOW =
   "overflow-hidden rounded-md shadow-[var(--window-shadow)] lg:-left-9";
 
+/** The admin calendar with the player's phone in front, each in both themes. */
 function SportsIQShots() {
   return (
     <div className="relative pb-[12%] lg:pb-[10%]">
       <div className={`relative aspect-[16/10] overflow-hidden ${BACK_WINDOW}`}>
-        <Image
-          src="/images/projects/sportsiq/admin-dashboard-calendar.png"
-          alt="SportsIQ admin calendar in week view"
-          fill
-          sizes="(min-width: 1280px) 730px, (min-width: 1024px) 60vw, 100vw"
-          className="card-media object-cover object-left-top"
-        />
+        {(["dark", "light"] as const).map((theme) => (
+          <Image
+            key={theme}
+            src={`/images/projects/sportsiq/calendar-${theme}.png`}
+            alt="SportsIQ admin calendar, a full Saturday across six courts and turf fields"
+            fill
+            quality={100}
+            sizes="(min-width: 1280px) 730px, (min-width: 1024px) 60vw, 100vw"
+            className={`thumb-${theme} card-media object-cover object-left-top`}
+          />
+        ))}
       </div>
-      <div className={`absolute bottom-0 right-0 aspect-[16/10] w-[62%] lg:right-auto lg:w-[57%] ${FRONT_WINDOW}`}>
-        <Image
-          src="/images/projects/sportsiq/booking-panel.png"
-          alt="SportsIQ player portal, picking a time slot and booking a court"
-          fill
-          sizes="(min-width: 1280px) 420px, (min-width: 1024px) 34vw, 62vw"
-          className="object-cover"
-        />
+      <div className={`absolute bottom-0 right-0 aspect-[558/1258] w-[27%] lg:right-auto lg:w-[26%] ${FRONT_WINDOW}`}>
+        {(["dark", "light"] as const).map((theme) => (
+          <Image
+            key={theme}
+            src={`/images/projects/sportsiq/book-a-court-phone-${theme}.png`}
+            alt="SportsIQ player portal on a phone, picking a time and booking a court"
+            fill
+            quality={100}
+            sizes="(min-width: 1024px) 190px, 27vw"
+            className={`thumb-${theme} object-cover`}
+          />
+        ))}
       </div>
     </div>
   );

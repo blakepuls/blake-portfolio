@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowUpRight, LuLock } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 import BackLink from "@/components/BackLink";
 import NotesBody from "@/components/NotesBody";
 import { TechList } from "@/components/Project";
@@ -45,8 +45,8 @@ export default function ProjectDetail({
             <Fact label="Built">
               {project.year === "Current" ? "In progress" : builtIn(project)}
             </Fact>
-            <Fact label="Source">
-              {project.sourceUrl ? (
+            {project.sourceUrl && (
+              <Fact label="Source">
                 <a
                   href={project.sourceUrl}
                   target="_blank"
@@ -56,13 +56,8 @@ export default function ProjectDetail({
                   View on GitHub
                   <LuArrowUpRight aria-hidden="true" />
                 </a>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <LuLock aria-hidden="true" />
-                  Private
-                </span>
-              )}
-            </Fact>
+              </Fact>
+            )}
             <Fact label="Stack">
               <TechList tech={project.tech} />
             </Fact>

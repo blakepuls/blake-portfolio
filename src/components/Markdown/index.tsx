@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Image from "next/image";
 import { isValidElement } from "react";
 import ReactMarkdown from "react-markdown";
@@ -66,15 +67,36 @@ export default function Markdown(props: MarkdownProps) {
               return <img src={src as string} alt={alt ?? ""} />;
             }
 
+            // A "-dark" screenshot with a "-light" twin swaps with the theme.
+            const light = size.src.includes("-dark.")
+              ? readImageSize(size.src.replace("-dark.", "-light."))
+              : undefined;
+            const phone = size.height > size.width;
+
             return (
-              <Image
-                src={size.src}
-                alt={alt ?? ""}
-                width={size.width}
-                height={size.height}
-                sizes="(min-width: 1024px) 832px, 100vw"
-                quality={100}
-              />
+              <>
+                {[size, light].map(
+                  (image) =>
+                    image && (
+                      <Image
+                        key={image.src}
+                        src={image.src}
+                        alt={alt ?? ""}
+                        width={image.width}
+                        height={image.height}
+                        sizes={
+                          phone ? "280px" : "(min-width: 1024px) 832px, 100vw"
+                        }
+                        quality={100}
+                        className={clsx(
+                          phone && "phone",
+                          light &&
+                            (image === light ? "thumb-light" : "thumb-dark"),
+                        )}
+                      />
+                    ),
+                )}
+              </>
             );
           },
           pre({ children }) {
