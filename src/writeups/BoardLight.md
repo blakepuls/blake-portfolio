@@ -6,7 +6,9 @@ thumbnail: https://labs.hackthebox.com/storage/avatars/7768afed979c9abe917b0c20d
 active: false
 ---
 
-Start off with an nmap:
+BoardLight is an Easy Linux box. A Dolibarr instance with default admin credentials gives code execution, its config file leaks a database password that a user has reused for SSH, and a SUID binary from the Enlightenment desktop (CVE-2022-37706) finishes the job as root.
+
+Start with an nmap scan:
 ```bash
 $ nmap -sV -sC -vv -p- -oA nmap/boardlight boardlight.htb
 ```
@@ -26,9 +28,9 @@ PORT   STATE SERVICE REASON  VERSION
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
-If we go and visit [http://boardlight.htb](http://boardlight.htb), perform some basic enumeration we eventually find at the bottom: `© 2020 All Rights Reserved By Board.htb`.
+Visiting [http://boardlight.htb](http://boardlight.htb) and reading through the page, the footer gives something away: `© 2020 All Rights Reserved By Board.htb`.
 
-We can add this domain to our `/etc/hosts` and start doing more enumeration. If we run a vHost fuzz we can find a subdomain:
+Add `board.htb` to `/etc/hosts` and fuzz for virtual hosts, which turns up a subdomain:
 ```bash
 $ ffuf -u http://board.htb/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/raft-medium-directories-lowercase.txt -o ffuf.out -H "Host: FUZZ.board.htb" -fc 301 -ac
 
@@ -36,9 +38,9 @@ crm                     [Status: 200, Size: 6360, Words: 397, Lines: 150, Durati
 cig-bin                 [Status: 200, Size: 0, Words: 1, Lines: 1, Duration: 57ms]
 ```
 
-[http://crm.board.htb](http://crm.board.htb) brings us to a login panel for something called `Dolibarr v17.0.0`. The credentials are simply `admin` `admin`.
+[http://crm.board.htb](http://crm.board.htb) is a login panel for `Dolibarr 17.0.0`, an ERP/CRM suite. It still has the default `admin` / `admin` credentials.
 
-Theres not many things to interact with, but getting an RCE is pretty straight forward.
+There isn't much to interact with, but code execution is straightforward. Dolibarr's website builder lets you write page content as HTML, and PHP tags slip past its filter when you capitalize them:
 
 1. Create new website
 2. Add a new page
@@ -54,9 +56,9 @@ Theres not many things to interact with, but getting an RCE is pretty straight f
 
 # User www-data
 
-Now that we have a shell we can start with running linpeas. We don't find a whole lot, there is a mysql db running.
+With a shell as `www-data`, run linpeas. Nothing jumps out except a running MySQL database.
 
-After a lot of enumerating and trying different greps, we can find a user/pass in `/var/www/html/crm.board.htb/htdocs/conf/conf.php`
+Dolibarr keeps its database credentials in `/var/www/html/crm.board.htb/htdocs/conf/conf.php`:
 ```bash
 $dolibarr_main_db_host='localhost';
 $dolibarr_main_db_port='3306';
@@ -68,16 +70,16 @@ $dolibarr_main_db_pass='serverfun2$2023!!'
 
 # User larissa
 
-With these credentials we can ssh into `larissa@boardlight.htb`
+The database password is reused for the `larissa` user, so it works over SSH:
 
 ```bash
 $ ssh larissa@boardlight.htb
 larissa@boardlight.htb's password: serverfun2$2023!!
 ```
 
-When you run linpeas you won't find a whole lot, sudo is on a version vulnerable to "Baron Samedit" but its been patched already.
+linpeas is quiet again. The sudo version is the one tied to "Baron Samedit" (CVE-2021-3156), but it's already patched here.
 
-If we grep for "light" in linpeas, you'll find these root binaries:
+Grepping linpeas for "light" surfaces a set of root-owned SUID binaries:
 ```bash
 $ grep -i "light" ./linpeas.out
 -rwsr-xr-x 1 root root 27K Jan 29  2020 /usr/lib/x86_64-linux-gnu/enlightenment/utils/enlightenment_sys (Unknown SUID binary!)
@@ -87,9 +89,9 @@ $ grep -i "light" ./linpeas.out
 type=EXECVE msg=audit(1716882284.112:387890): argc=3 a0="ls" a1="-lahtr" a2="/usr/lib/x86_64-linux-gnu/enlightenment/utils/enlightenment_ckpasswd"
 ```
 
-If you look up "enlightenment" you'll find CVE-2022-37706 with a POC available: [https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit](https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit)
+These belong to Enlightenment, a desktop environment, and this version is vulnerable to CVE-2022-37706. There's a public PoC: [https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit](https://github.com/MaherAzzouzi/CVE-2022-37706-LPE-exploit)
 
-With this we can escalate our privlidges
+Running it escalates straight to root:
 ```bash
 $ ./exploit.sh
 CVE-2022-37706
