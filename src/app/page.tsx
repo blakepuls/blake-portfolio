@@ -3,6 +3,7 @@ import Intro from "@/components/Intro";
 import { FeaturedProject, ProjectPanel } from "@/components/Project";
 import { FEATURED } from "@/components/Project/mocks";
 import ProjectDetail from "@/components/ProjectDetail";
+import ResumeDetail from "@/components/ResumeDetail";
 import RevealGroup from "@/components/RevealGroup";
 import Showcase from "@/components/Showcase";
 import WriteupDetail from "@/components/WriteupDetail";
@@ -21,14 +22,15 @@ export default function Home() {
 
   return (
     <main className="w-full">
-      <Intro />
+      <Showcase bare details={{ "/resume": <ResumeDetail /> }}>
+        <Intro />
+      </Showcase>
 
       <Showcase
         id="work"
-        basePath="/projects"
         details={Object.fromEntries(
           projects.map((project) => [
-            project.id,
+            `/projects/${project.id}`,
             <ProjectDetail
               key={project.id}
               project={project}
@@ -68,10 +70,9 @@ export default function Home() {
 
       <Showcase
         id="security"
-        basePath="/htb"
         details={Object.fromEntries(
           published.map((writeup) => [
-            writeup.id,
+            `/htb/${writeup.id}`,
             <WriteupDetail
               key={writeup.id}
               writeup={writeup}

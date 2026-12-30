@@ -46,28 +46,26 @@ function nameTitle(title: HTMLElement) {
  */
 export default function Showcase({
   id,
-  basePath,
   details,
+  bare = false,
   children,
 }: {
-  id: string;
-  /** Links to `basePath/<item>` inside the section open that item in place. */
-  basePath: string;
+  id?: string;
+  /** Items by path. Links to these inside the section open them in place. */
   details: Record<string, ReactNode>;
+  /** Leaves the section unstyled until something is open. */
+  bare?: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const pathId = pathname.startsWith(`${basePath}/`)
-    ? pathname.slice(basePath.length + 1)
-    : "";
-  const isActive = pathId in details;
+  const isActive = pathname in details;
 
   // What is shown trails the URL, so that the change can be animated.
-  const targetId = isActive ? pathId : "";
+  const targetId = isActive ? pathname : "";
   const [itemId, setItemId] = useState(targetId);
   const detail = details[itemId];
   const isOpen = Boolean(detail);
-  const isReading = isActive && itemId === pathId;
+  const isReading = isActive && itemId === pathname;
 
   const sectionRef = useRef<HTMLElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
@@ -194,8 +192,10 @@ export default function Showcase({
   useEffect(() => {
     if (!isReading) return;
     const pageTitle = document.title;
-    const heading = detailRef.current?.querySelector("h1")?.textContent;
-    if (heading) document.title = `${heading} | Blake Puls`;
+    const heading = detailRef.current?.querySelector("h1");
+    // The resume's heading is a name, so it says what to call the page.
+    const name = heading?.dataset.title ?? heading?.textContent;
+    if (name) document.title = `${name} | Blake Puls`;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") window.history.back();
@@ -220,8 +220,7 @@ export default function Showcase({
       return;
     }
 
-    if (!href.startsWith(`${basePath}/`)) return;
-    if (!details[href.slice(basePath.length + 1)]) return;
+    if (!details[href]) return;
     event.preventDefault();
     wentBackRef.current = false;
     if (!isOpen) {
@@ -244,7 +243,7 @@ export default function Showcase({
     <section
       ref={sectionRef}
       id={id}
-      className="section tint"
+      className={bare && !isOpen ? undefined : "section tint"}
       onClickCapture={handleClick}
     >
       <div hidden={isOpen}>{children}</div>
