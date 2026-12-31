@@ -1,26 +1,42 @@
 ---
 title: Karma Bot
-summary: Support, moderation, and an economy for a network of over 8,000 players.
-thumbnail: /images/projects/karmabot.png
-sourceCodeLink: https://github.com/username/myproject
-blogPostLink: /blog/myproject
-private: true
+summary: A Discord bot that verified members, tracked VIP, and listed live game servers for a network of over 8,000 players.
+thumbnail: /images/projects/karma-gaming/karma-logo-dark.png
+thumbnailLight: /images/projects/karma-gaming/karma-logo-light.png
+sourceCodeLink: https://github.com/blakepuls/karma-bot
+private: false
 techUsed:
   - TypeScript
   - Node.js
-  - MySQL
+  - Postgres
+  - Prisma
 year: "2021"
 ---
-Karma Bot was built for the [Karma Gaming](https://karma-gaming.net/) community, a gaming network with over **8,000 players**. It tied Discord accounts to in-game accounts and handled the day-to-day tools the community needed in one place.
-## User Verification
-Users could link their Discord account to their in-game accounts through a captcha-protected website.
-## Ticket System
-Players could open support tickets from Discord, and staff could manage them from a web interface.
-## Moderation System
-The bot handled message logging, warnings, and moderation commands for staff.
-## Donation Processing
-Donation events could deliver perks to linked in-game accounts and send confirmation messages back through Discord.
-## Log Parsing and Uploading
-The bot parsed CS:GO server logs and uploaded useful events to the database for review.
-## Economy System
-Players could earn virtual currency through community games and spend it in an integrated shop.
+
+I built Karma Bot for [Karma Gaming](https://karma-gaming.net/), a gaming network with over 8,000 players. It checked new members, kept track of who had VIP, and showed what was happening on the game servers.
+
+The original was JavaScript and MySQL. In 2026 I rebuilt it in TypeScript on a smaller version of the framework I wrote for [Axishop](/projects/axishop), and that's the version described here.
+
+## Verifying members
+
+New members press a button and get a link to a captcha that only they can see. The link has a random key in it and lasts three minutes. The captcha page and the bot share a database, so when someone finishes, the page marks their row and the bot gives them the role a few seconds later.
+
+Accounts more than 30 days old skip the captcha. Anyone who leaves and comes back with a newer account has to do it again.
+
+The captcha page also saves a hash of the visitor's IP address. If it matches another member's, the bot sends staff a list of the accounts and how old each one is.
+
+The original started a separate timer for every person verifying, so a restart lost track of anyone partway through. Now a single loop reads the pending requests from the database, and a restart doesn't matter.
+
+## VIP
+
+Staff give someone VIP with `/vip add`, and the bot shows the end date and asks them to confirm. It messages the member a day before their VIP runs out. When the time is up, it takes the role away and tells staff.
+
+`/permissions` sets which staff groups can use commands like that one.
+
+## The server board
+
+The bot keeps one Discord message listing 14 servers. For the six Counter-Strike 2 servers it can query, it shows the current map and how many people are on.
+
+Every ten seconds it moves to the next server in the list, queries it and edits the message, so it never hits them all at once. If a server doesn't answer, the board keeps the last result it had.
+
+`/populate` helps fill an empty server by pinging a role to come and play. It works once every 15 minutes in a channel, so nobody can spam it. The bot also posts new alerts from Karma's forum in Discord.
