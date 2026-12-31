@@ -1,6 +1,6 @@
 ---
 title: Karma Bot
-summary: A Discord bot that verified members, tracked VIP, and listed live game servers for a network of over 8,000 players.
+summary: A Discord bot that ran verification and VIP for a network of over 8,000 players.
 thumbnail: /images/projects/karma-gaming/karma-logo-dark.png
 thumbnailLight: /images/projects/karma-gaming/karma-logo-light.png
 sourceCodeLink: https://github.com/blakepuls/karma-bot
