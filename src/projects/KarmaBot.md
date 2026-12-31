@@ -39,4 +39,4 @@ The bot keeps one Discord message listing 14 servers. For the six Counter-Strike
 
 Every ten seconds it moves to the next server in the list, queries it and edits the message, so it never hits them all at once. If a server doesn't answer, the board keeps the last result it had.
 
-`/populate` helps fill an empty server by pinging a role to come and play. It works once every 15 minutes in a channel, so nobody can spam it. The bot also posts new alerts from Karma's forum in Discord.
+`/populate` helps fill an empty server by pinging a role to come and play. Each role has its own cooldown, 15 minutes by default, so nobody can spam it. The bot also posts new alerts from Karma's forum in Discord.
