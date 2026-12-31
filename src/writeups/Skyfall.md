@@ -4,6 +4,7 @@ difficulty: Insane
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/e43c6cdfe71e56188e5c2c4f39f5c180.png
 active: false
+summary: A 403 bypass exposes a MinIO server, where old file versions leak an SSH key and a Vault token.
 ---
 
 Skyfall is an Insane Linux box built around a MinIO object storage backend and a HashiCorp Vault server. The chain runs from a 403 bypass that leaks internal credentials, through versioned S3 objects that give up an SSH key and a Vault token, to a misconfigured `vault-unseal` binary that hands over root.

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { LuArrowUpRight, LuLock } from "react-icons/lu";
+import { LuArrowUpRight } from "react-icons/lu";
 import { DIFFICULTIES, type Writeup } from "@/lib/content";
 
 const HTB_PROFILE_URL =
@@ -105,9 +105,9 @@ export function WriteupGrid({ writeups }: { writeups: Writeup[] }) {
               </p>
             </div>
           </div>
-          {writeup.sections.length > 0 && (
+          {writeup.summary && (
             <p className="text-[14.5px] leading-snug text-[color:var(--dim)]">
-              {writeup.sections.map((section) => section.title).join(", ")}
+              {writeup.summary}
             </p>
           )}
         </Link>
@@ -165,20 +165,11 @@ function Profile({ writeups }: { writeups: Writeup[] }) {
   );
 }
 
-function ActiveMachines({ writeups }: { writeups: Writeup[] }) {
+function OtherMachines({ writeups }: { writeups: Writeup[] }) {
   return (
     <div className="flex flex-col gap-x-10 gap-y-4 border-t border-[color:var(--line)] px-6 pb-[22px] pt-5 lg:flex-row">
       <div className="lg:flex-1">
-        <h3 className="flex items-center gap-2 text-[18.5px] font-bold">
-          <LuLock
-            aria-hidden="true"
-            className="text-base text-[color:var(--dim)]"
-          />
-          Active machines
-        </h3>
-        <p className="mt-1 text-[14.5px] text-[color:var(--dim)]">
-          Notes stay private while a machine is still active.
-        </p>
+        <h3 className="text-[18.5px] font-bold">Other machines</h3>
       </div>
       <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-[15px] text-[color:var(--list)] sm:grid-cols-4 lg:w-[700px]">
         {writeups.map((writeup) => (
@@ -206,7 +197,7 @@ export function HTBBoard({ writeups }: { writeups: Writeup[] }) {
       <div className="border-t border-[color:var(--line)]">
         <WriteupGrid writeups={published} />
       </div>
-      {active.length > 0 && <ActiveMachines writeups={active} />}
+      {active.length > 0 && <OtherMachines writeups={active} />}
     </div>
   );
 }

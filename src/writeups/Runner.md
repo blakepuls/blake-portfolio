@@ -4,6 +4,7 @@ difficulty: Medium
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/029d258b4444bc4226b90b1f8f27d086.png
 active: false
+summary: A TeamCity login bypass gives up a backup full of credentials, and Portainer mounts the host's disk.
 ---
 
 Runner is a Medium Linux box. A TeamCity server on a hidden subdomain is vulnerable to CVE-2023-42793, which mints an admin token; a backup dump then leaks user hashes and an SSH key for `john`. From there a Portainer instance, reachable with the same cracked password, is abused to bind-mount the host's filesystem into a container and read `root.txt`.

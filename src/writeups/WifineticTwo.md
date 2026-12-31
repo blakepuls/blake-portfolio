@@ -4,6 +4,7 @@ difficulty: Medium
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/16c5889acc1ca177c6b343c76bebcdaf.png
 active: false
+summary: Default OpenPLC credentials give a shell, and a WPS attack gets onto the router's Wi-Fi.
 ---
 
 WifineticTwo is a Medium Linux box with a wireless twist. An OpenPLC panel with default credentials runs attacker-supplied C++ for the first shell. From there the host can see a WPS-enabled access point, and a Pixie Dust attack recovers its WPA key; connecting to that network puts you on the internal segment with the router as the final target.

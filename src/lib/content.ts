@@ -34,6 +34,8 @@ export type Writeup = {
   os: string;
   /** Active machines can't be written about publicly, so they have no body. */
   active: boolean;
+  /** Frontmatter `summary`, or the section titles. */
+  summary: string;
   sections: Section[];
   body: string;
 };
@@ -127,16 +129,24 @@ export function getProjects(): Project[] {
 export function getWriteups(): Writeup[] {
   return readMarkdown("writeups")
     .filter(({ data }) => data.name)
-    .map(({ id, data, body }) => ({
-      id,
-      name: data.name,
-      difficulty: data.difficulty,
-      os: data.os,
-      active: Boolean(data.active),
+    .map(({ id, data, body }) => {
       // Never let an active machine's notes reach a page.
-      sections: data.active ? [] : getSections(body),
-      body: data.active ? "" : body,
-    }))
+      const active = Boolean(data.active);
+      const sections = active ? [] : getSections(body);
+
+      return {
+        id,
+        name: data.name,
+        difficulty: data.difficulty,
+        os: data.os,
+        active,
+        summary: active
+          ? ""
+          : data.summary ?? sections.map(({ title }) => title).join(", "),
+        sections,
+        body: active ? "" : body,
+      };
+    })
     .sort(
       (a, b) =>
         DIFFICULTIES.indexOf(b.difficulty) - DIFFICULTIES.indexOf(a.difficulty),

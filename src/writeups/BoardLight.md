@@ -4,6 +4,7 @@ difficulty: Easy
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/7768afed979c9abe917b0c20df49ceb8.png
 active: false
+summary: Dolibarr with default credentials, a reused password, and a SUID bug in the Enlightenment desktop.
 ---
 
 BoardLight is an Easy Linux box. A Dolibarr instance with default admin credentials gives code execution, its config file leaks a database password that a user has reused for SSH, and a SUID binary from the Enlightenment desktop (CVE-2022-37706) finishes the job as root.

@@ -4,6 +4,7 @@ difficulty: Medium
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/d2ddffcb2eced6a4d5486dc99d440d1a.png
 active: false
+summary: RCEs in CraftCMS and ZoneMinder, then a Perl script that runs injected commands as root.
 ---
 
 Surveillance is a Medium Linux box that chains two CVEs in monitoring software. An unauthenticated RCE in CraftCMS (CVE-2023-41892) gives the first shell, a leaked database backup cracks to a user's SSH password, and a second unauthenticated RCE in ZoneMinder (CVE-2023-26035) plus a `sudo` Perl script that injects into `qx()` finishes as root.

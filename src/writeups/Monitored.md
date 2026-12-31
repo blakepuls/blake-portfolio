@@ -4,6 +4,7 @@ difficulty: Medium
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/d4988810825d26acb2e84ca0ac9feaf4.png
 active: false
+summary: SNMP leaks a Nagios XI login, and SQL injection turns it into an admin API key.
 ---
 
 Monitored is a Medium Linux box running Nagios XI. SNMP leaks a service account, which bootstraps a Nagios API token and then an admin API key through a SQL injection (CVE-2023-40931). The admin API creates a privileged user for code execution, and a writable `nagios` binary that root restarts through a `sudo` script gives the last step.

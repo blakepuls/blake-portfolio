@@ -4,6 +4,7 @@ difficulty: Hard
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/464537cc0d3e9962fc598767bff7b1f1.png
 active: false
+summary: Stolen admin cookies and an SSRF leak FTP logins, ending in command injection through Ansible.
 ---
 
 Intuition is a Hard Linux box, and a long one. It opens with stored XSS and a forged admin cookie on an internal dashboard, pivots through an SSRF that reads the app's source and leaks FTP credentials, and from there works through an encrypted SSH key, cracked database hashes, a password caught in Suricata logs, and finally a command injection in a `sudo` Ansible runner to reach root.

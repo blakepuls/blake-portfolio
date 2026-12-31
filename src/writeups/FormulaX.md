@@ -4,6 +4,7 @@ difficulty: Hard
 os: Linux
 thumbnail: https://labs.hackthebox.com/storage/avatars/897faece9f60bf69d8e109833f63da48.png
 active: false
+summary: XSS in a support chat reveals a hidden Git tool, and a LibreOffice macro gets root.
 ---
 
 FormulaX is a Hard Linux box that chains a run of web bugs. Stored XSS against a support chat leaks the admin's socket traffic and a hidden dev subdomain, a vulnerable `simple-git` call there gives the first shell, and from there it runs through cracked Mongo and LibreNMS credentials to a `sudo` LibreOffice macro that executes code as root.
