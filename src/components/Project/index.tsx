@@ -76,7 +76,7 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
               className={`reveal reveal-cell project-cell -ml-px -mt-px flex flex-col border-l border-t border-[color:var(--line)] transition-colors duration-200 hover:bg-[color:var(--hover-wash)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--focus)] ${large ? "lg:col-span-3" : "lg:col-span-2"} ${wide ? "sm:max-lg:col-span-2" : ""}`}
             >
               <div
-                className={`relative aspect-video overflow-hidden ${large ? "lg:aspect-[1.91]" : ""}`}
+                className={`project-media relative aspect-video overflow-hidden ${large ? "lg:aspect-[1.91]" : ""}`}
               >
                 {project.thumbnail ? (
                   <>
@@ -105,7 +105,7 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
               </div>
               <div className="flex flex-col gap-2 px-[22px] pb-[22px] pt-[18px]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h4 className="text-xl font-extrabold leading-snug tracking-tight">
+                  <h4 className="project-title text-xl font-extrabold leading-snug tracking-tight">
                     {project.title}
                   </h4>
                   <span className="text-[15px] font-semibold text-[color:var(--dim)]">
@@ -125,11 +125,11 @@ export function ProjectPanel({ projects }: { projects: Project[] }) {
   );
 }
 
-/** Logos that need help on the dark chip: one is black, two have wide margins. */
+/** Logos that need help on the dark chip: two are black, one has wide margins. */
 const ICON_FIXES: Record<string, string> = {
   "Next.js": "invert",
   Postgres: "scale-[1.9]",
-  MySQL: "scale-[1.35]",
+  "three.js": "invert",
 };
 
 /** Chips split like the buttons: a lighter block for the logo, then the name. */

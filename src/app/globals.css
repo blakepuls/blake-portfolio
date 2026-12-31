@@ -130,7 +130,7 @@
 }
 
 /* Logos drawn for a dark tile: Next.js is inverted for dark mode, Prisma is pale grey. */
-:root[data-theme="light"] .tech-icon[data-tech="Next.js"] {
+:root[data-theme="light"] .tech-icon:is([data-tech="Next.js"], [data-tech="three.js"]) {
   filter: none;
 }
 
@@ -787,6 +787,37 @@ html {
     transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
+  /* Pointing at a project draws a line under its picture, from the middle out.
+     Leaving plays it back faster. */
+  .project-media::after {
+    @apply absolute inset-x-0 bottom-0 h-[3px] origin-center bg-[#8423d9];
+    content: "";
+    transform: scaleX(0);
+  }
+
+  .project-cell:focus-visible .project-media::after {
+    transform: none;
+  }
+
+  .project-cell:focus-visible .project-title {
+    color: var(--accent);
+  }
+
+  /* Touch screens keep :hover after a tap, so they don't get it. */
+  @media (hover: hover) {
+    .project-cell:hover .project-media::after {
+      transform: none;
+    }
+
+    .project-cell:hover .project-title {
+      color: var(--accent);
+    }
+  }
+
+  .project-title {
+    transition: color 200ms ease;
+  }
+
   .cube {
     transition: transform 220ms cubic-bezier(0.3, 1.6, 0.6, 1);
     transition-delay: calc(var(--cube) * 45ms);
@@ -801,6 +832,14 @@ html {
 
     a:hover .cube {
       transform: translateY(-4px);
+    }
+
+    .project-media::after {
+      transition: transform 200ms ease-out;
+    }
+
+    .project-cell:is(:hover, :focus-visible) .project-media::after {
+      transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
     .reveal[data-reveal="wait"]:not(.reveal-cell),
