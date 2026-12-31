@@ -8,7 +8,7 @@ private: false
 techUsed:
   - TypeScript
   - Node.js
-  - Postgres
+  - MySQL
   - Prisma
 year: "2021"
 ---
